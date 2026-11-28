@@ -55,6 +55,7 @@ in
     onlyoffice-desktopeditors
     pavucontrol # ses aygıtlarını ve programların sesini ayrıntılı ayarlama penceresi
     vlc
+    ytmdesktop
 
     # --- Geliştirme
     nodejs
@@ -79,6 +80,7 @@ in
     tree
     python3 # (desk de kuruyor; terminalde kendin kullandığın için burada da)
     gh # GitHub komut satırı
+    kalker # Hesap makinesi
     # gcc, rustc gibi derleyiciler sisteme değil, projeye özel `nix develop` ortamlarına
   ];
 
