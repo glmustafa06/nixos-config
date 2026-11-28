@@ -41,6 +41,19 @@ let
   # servislerin içinde; profile konmaz (home.nix'teki python3'le çakışmasın).
   agentPython = pkgs.python3.withPackages (ps: [ ps.dbus-next ]);
 
+  # Nix logosu: barın sol üstü ve Ayarlar → Hakkında (components/NixLogo.qml).
+  # Kaynak: nixpkgs'teki nixos-icons (NixOS/nixos-artwork, CC BY 4.0; bkz. desk/LICENSE-nix-logo).
+  # scripts/split_nix_logo.py logoyu koyu ve açık kollar diye iki beyaz SVG'ye ayırır; desk onları
+  # vurgu renginin iki tonuna boyar. Ne zaman: updatenix sırasında, bir kez.
+  # Ayırma başarısız olursa (ileride logo dosyası değişirse) kurulum durmaz: klasör boş kalır,
+  # bar logonun yerine eski dört noktayı gösterir.
+  nixLogo = pkgs.runCommand "desk-nix-logo" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+    mkdir -p $out
+    python3 ${../scripts/split_nix_logo.py} \
+      ${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg $out \
+      || echo "desk: Nix logosu ayrılamadı; bar dört noktayı gösterecek" >&2
+  '';
+
   # Ayarlar penceresinin dosyası: desk'in klasörünün yanında (~/nixos-config/desk-ayarlar.json),
   # git'te durur. desk (settings/Settings.qml) ve betikler DESK_SETTINGS'ten okur.
   settingsFile = "${dirOf cfg.source}/desk-ayarlar.json";
@@ -49,6 +62,7 @@ let
     export PATH=${lib.makeBinPath runtime}:$PATH
     export DESK_PYTHON=${agentPython}/bin/python3
     export DESK_SETTINGS=${lib.escapeShellArg settingsFile}
+    export DESK_NIX_LOGO=${nixLogo}
     exec ${command}
   '';
 

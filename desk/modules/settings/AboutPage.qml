@@ -59,7 +59,7 @@ SettingsPage {
             xe: "Intel"
         })
 
-    // Üstte: bilgisayarın adı ve modeli
+    // Üstte: Nix logosu (vurgu renginde), bilgisayarın adı ve modeli, sistemin sürümü
     Item {
         Layout.fillWidth: true
         implicitHeight: 96
@@ -74,8 +74,17 @@ SettingsPage {
             border.width: 1
             border.color: Colors.settingsCardBorder
 
+            NixLogo {
+                id: logo
+                anchors.centerIn: parent
+                visible: ready
+                size: 40
+                color: Colors.accent
+            }
+            // Logo yüklenemezse (desk servisin dışında başlatıldıysa) eski dizüstü simgesi
             Icon {
                 anchors.centerIn: parent
+                visible: !logo.ready
                 name: "laptop"
                 size: 34
                 strokeWidth: 1.8
@@ -109,7 +118,8 @@ SettingsPage {
                 font.pixelSize: Typography.body - 1
             }
             Text {
-                text: "desk · Hyprland ve Quickshell üstünde"
+                // "NixOS 26.11 (Xantusia) · desk" gibi; sürüm /etc/os-release'ten (scripts/sysinfo.sh)
+                text: [page.info.os, "desk"].filter(s => s).join("  ·  ")
                 color: Colors.textFaint
                 font.family: Typography.family
                 font.pixelSize: Typography.small

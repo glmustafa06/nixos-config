@@ -96,7 +96,8 @@ qs ipc -c desk call settings open dock     # bölümle: appearance, windows, bar
 
 ## Bar
 
-- Solda dört nokta (tıklayınca arama), uygulamanın adı ve menüleri; ortada ada (çalışma alanı noktaları, düzen simgesi — adı üstüne gelince
+- Solda Nix logosu (vurgu renginin iki tonunda; tıklayınca sistem menüsü: Hakkında, Ayarlar, Arama, Uyku, Kilitle,
+  Yeniden başlat / Kapat), uygulamanın adı ve menüleri; ortada ada (çalışma alanı noktaları, düzen simgesi — adı üstüne gelince
   açılır —, çalarken kapak ve dalga); sağda macOS'taki sırayla, gruplar arasında biraz boşlukla:
   tepsi · klavye dili · Bluetooth, ses, pil, Wi-Fi · arama, kontrol merkezi · tarih ve saat.
   Sağdakilerin sırası ve hangilerinin görüneceği Ayarlar → Üst bar'da (kontrol merkezi ve saat hep görünür).
@@ -139,7 +140,7 @@ Alt+Tab eskisi gibi sıradaki pencereye geçer (`services/Switcher.qml`, `module
 
 ## Arama
 
-Super+Boşluk, bardaki dört nokta ya da büyüteç açar.
+Super+Boşluk, bardaki büyüteç ya da Nix logosunun menüsündeki "Arama" açar.
 
 - Uygulamalar, ayarlar ("wifi", "ses", "pil" kontrol merkezinin sayfasını açar) ve hızlı işlemler ("gece ışığı",
   "kilitle", "uyku", "güç modu", "düzen"). Yeniden başlatma ve kapatma onay isteyen güç sayfasını açar.
@@ -356,9 +357,9 @@ Barda `Colors.text` değil `Colors.barText`, `barTextMuted`, `barAccent` kullan�
 |---|---|
 | `shell.qml` | giriş noktası |
 | `theme/` | renkler, ölçüler, yazı tipleri (tek yerden yönetilir) |
-| `components/` | her yerde kullanılan parçalar (simgeler, kapak resmi, dalga, cam kenarı) |
+| `components/` | her yerde kullanılan parçalar (simgeler, Nix logosu, kapak resmi, dalga, cam kenarı) |
 | `services/` | sistemden bilgi okuyan tekil nesneler (pil, ağ, ses, Hyprland, müzik) |
-| `modules/bar/` | üst bar, ada, uygulama / Pencere / Düzen menüleri, sistem tepsisi |
+| `modules/bar/` | üst bar, ada, sistem (Nix logosu) / uygulama / Pencere / Düzen menüleri, sistem tepsisi |
 | `modules/menu/` | açılır menü bileşeni (bar, tepsi ve ileride dock kullanır) |
 | `modules/controlcenter/` | kontrol merkezi: Wi-Fi, Bluetooth, güç modu, sürgüler, müzik, güç |
 | `modules/osd/` | ses ve parlaklık göstergesi |
@@ -379,6 +380,10 @@ Barda `Colors.text` değil `Colors.barText`, `barTextMuted`, `barAccent` kullan�
 | `scripts/` | yardımcı betikler |
 
 Kod İngilizce, açıklamalar Türkçe.
+
+Başkalarından alınanlar: simgelerin çoğu Lucide'den (ISC, `LICENSE-lucide`); Nix logosu NixOS/nixos-artwork'ten
+(CC BY 4.0, `LICENSE-nix-logo`). Logo dosyaya kopyalanmaz: kurulumda nixpkgs'in `nixos-icons` paketinden alınıp
+iki parçaya ayrılır (`scripts/split_nix_logo.py`, `nix/home.nix` → `nixLogo`).
 
 ## Hyprland tarafı
 

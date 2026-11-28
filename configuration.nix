@@ -64,7 +64,7 @@
   # En yeni çekirdeğe büyük sürüm geldiğinde sürücü bazen birkaç gün derlenmiyor ve updatenix hata
   # veriyor. LTS'te bu nadir; bu donanıma (Ryzen 4000, RTX 2060) en yeni çekirdeğin getirdiği bir şey yok.
   # Ne zaman: bir sonraki açılışta.   Kontrol: uname -r
-  boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # ---------------------------------------------------------------
   # Diskler

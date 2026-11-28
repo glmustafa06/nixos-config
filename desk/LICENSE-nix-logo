@@ -1,0 +1,11 @@
+Nix logosu (Nix snowflake)
+
+Kaynak:   https://github.com/NixOS/nixos-artwork/tree/master/logo
+          (nixpkgs'te "nixos-icons" paketi olarak gelir)
+Tasarım:  Simon Frankau; düzenleyen Tim Cuthbertson (bkz. nixos-artwork/logo/README.md, "Credits")
+Lisans:   Creative Commons Attribution 4.0 International (CC BY 4.0)
+          https://creativecommons.org/licenses/by/4.0/
+
+desk'teki değişiklik: logo kurulum sırasında iki parçaya ayrılır (koyu ve açık kollar,
+scripts/split_nix_logo.py) ve ekranda vurgu renginin iki tonuna boyanır (components/NixLogo.qml).
+Logonun dosyası bu depoda tutulmaz.

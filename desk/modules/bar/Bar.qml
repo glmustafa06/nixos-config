@@ -11,7 +11,7 @@ import qs.modules.controlcenter
 import qs.modules.notifications
 import qs.settings
 
-// Üst bar: solda dört nokta (arama), uygulama adı ve menüler; ortada ada; sağda tepsi, durum simgeleri ve saat.
+// Üst bar: solda Nix logosu (sistem menüsü), uygulama adı ve menüler; ortada ada; sağda tepsi, durum simgeleri ve saat.
 // Renkleri duvar kâğıdına uyar: açık duvar kâğıdında koyu yazı (Colors.bar*, scripts/bar_tone.py).
 // Pencere bardan uzun, çünkü ada açılınca aşağı taşıyor. Boş kısım saydam ve
 // tıklamaları alttaki pencerelere geçirir (mask). Pencereler yine barın altından başlar.
@@ -181,7 +181,7 @@ PanelWindow {
             }
         }
 
-        // --- Sol: dört nokta (arama), uygulama adı, Pencere, Düzen
+        // --- Sol: Nix logosu (sistem menüsü), uygulama adı, Pencere, Düzen
         RowLayout {
             anchors {
                 left: parent.left
@@ -190,12 +190,23 @@ PanelWindow {
             }
             spacing: Metrics.barItemSpacing
 
-            // Sol üst: dört nokta (barın yazı renginde); tıklayınca arama
-            BarItem {
+            // Sol üst: Nix logosu, vurgu renginin iki tonunda; tıklayınca sistem menüsü (SystemMenu.qml).
+            // Logo yüklenemezse (desk servisin dışında başlatıldıysa) yerinde eski dört nokta durur.
+            MenuTitle {
+                id: systemTitle
+                bar: root
+                menuKey: "system"
                 padding: 8
-                onClicked: Ui.searchRequested()
+
+                NixLogo {
+                    id: nixLogo
+                    visible: ready
+                    size: Metrics.barIconSize + 1
+                    color: Colors.barAccent
+                }
 
                 Grid {
+                    visible: !nixLogo.ready
                     columns: 2
                     spacing: 3
 
@@ -209,6 +220,12 @@ PanelWindow {
                             color: Colors.barText
                         }
                     }
+                }
+
+                SystemMenu {
+                    controller: root
+                    menuKey: systemTitle.menuKey
+                    anchorItem: systemTitle
                 }
             }
 
