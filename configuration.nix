@@ -308,6 +308,7 @@
   # (/lib64/ld-linux…) bulamaz. nix-ld o yolda bir yükleyici sağlar. Gerekenler: uv ile kurulan
   # Python paketlerinin içindeki derlenmiş parçalar, VS Code eklentilerinin indirdiği programlar.
   programs.nix-ld.enable = true;
+  environment.localBinInPath = true;
 
   # Oyunlar Windows'ta. Steam gerekirse aç; 40 GB'a dikkat (plan: Sorun 43).
   # programs.steam.enable = true;
