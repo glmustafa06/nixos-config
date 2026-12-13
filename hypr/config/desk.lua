@@ -4,7 +4,7 @@
 
 desk = desk or {}
 
--- Pilde hafif görünüm (plan, Aşama 9): ekran 60 Hz, bulanıklık tek geçiş, animasyonlar %20 kısa.
+-- Pilde hafif görünüm (plan, Aşama 9): animasyonlar %20 kısa.
 -- Şarja takınca hepsi geri gelir.
 function desk.set_power(on_battery)
     desk.set_refresh(desk.laptop.refresh)
@@ -67,5 +67,9 @@ function desk.apply_settings(s)
         ["general.col.active_border"] = s.active_border,
         ["general.col.inactive_border"] = s.inactive_border,
     })
+    if s.workspace_style ~= previous.workspace_style then
+        desk.workspace_style = s.workspace_style
+        desk.apply_animations(desk.animation_scale or 1)
+    end
     desk.applied = s
 end

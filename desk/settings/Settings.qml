@@ -32,7 +32,9 @@ Singleton {
                 rounding: 0,
                 dimInactive: true,
                 dimStrength: 0.15,
-                shadow: false
+                shadow: false,
+                borderSize: 1,
+                workspaceAnimation: "fade"   // fade (solma) · slide (kayma)
             },
             bar: {
                 // Sağdaki öğeler soldan sağa ve gizlenenler (kontrol merkezi ve saat gizlenemez)
@@ -42,7 +44,9 @@ Singleton {
                 date: true,
                 seconds: false,
                 batteryPercent: true,
-                menus: true                 // solda Pencere ve Düzen menüleri
+                menus: true,                // solda Pencere ve Düzen menüleri
+                workspaces: true,
+                media: true
             },
             dock: {
                 pinned: null,               // null: eski dock.json'daki liste (DockApps)
@@ -66,7 +70,7 @@ Singleton {
                 nightTo: 420
             },
             power: {
-                batteryLite: true,          // pilde 60 Hz, tek geçişli bulanıklık, kısa animasyonlar
+                batteryLite: true,          // pilde kısa animasyonlar
                 batteryDim: 3,              // 0: hiçbir zaman
                 batteryLock: 5,
                 batterySuspend: 15,

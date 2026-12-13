@@ -49,13 +49,8 @@ SettingsPage {
     }
 
     SettingsSection {
-        title: "Saydamlık ve hareket"
+        title: "Hareket"
 
-        SwitchRow {
-            title: "Saydamlığı azalt"
-            subtitle: "Menüler, dock ve bar daha koyu ve örtücü olur; arkadaki pencere daha az görünür"
-            setting: "appearance.reduceTransparency"
-        }
         SwitchRow {
             title: "Hareketi azalt"
             subtitle: "Pencere animasyonları kapanır, desk'teki geçişler kısalır"

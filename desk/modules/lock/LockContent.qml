@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
@@ -8,12 +7,11 @@ import qs.theme
 import qs.components
 import qs.services
 
-// Kilit ekranının içeriği (maketteki gibi, macOS düzeni). Kilitte LockSurface.qml'in,
-// deneme hâlinde (DESK_LOCK_TEST=1) sıradan bir pencerenin içinde durur.
-//   üstte tarih ve büyük saat; çalıyorsa altında müzik
-//   altta kişi, şifre kutusu ve uyarı satırı (Caps Lock, yanlış şifre)
-//   sağ üstte klavye düzeni, Wi-Fi, pil; sağ altta uyku, yeniden başlat, kapat
-// Arka plan: duvar kâğıdının bulanık, kararmış hâli.
+// Kilit ekranının içeriği. Kilitte LockSurface.qml'in, deneme hâlinde (DESK_LOCK_TEST=1)
+// sıradan bir pencerenin içinde durur.
+//   üstte duvar kâğıdı (net, hafifçe karartılmış)
+//   altta opak şerit, ince çizgilerle ayrılmış hücreler:
+//     saat ve tarih | kişi, şifre kutusu, uyarı satırı | klavye düzeni, ağ, pil, müzik | uyku, yeniden başlat, kapat
 Item {
     id: root
 
@@ -43,6 +41,13 @@ Item {
         precision: SystemClock.Minutes
     }
 
+    Binding {
+        target: Media
+        property: "trackPosition"
+        value: true
+        when: root.visible && Media.active && Media.hasPosition
+    }
+
     // Kişinin adı (getent'teki tam ad; yoksa kullanıcı adı) ve resmi (~/.face, varsa)
     property bool hasFace: false
     Process {
@@ -65,58 +70,25 @@ Item {
         }
     }
 
-    // ---------- Arka plan ----------
-    Item {
-        id: background
-        anchors.fill: parent
+    function upper(text) {
+        return text.replace(/i/g, "İ").toUpperCase();
+    }
 
-        // Küçük çözülüp bulanıklaştırılır: hem hızlı hem yumuşak
+    // ---------- Arka plan ----------
+    Rectangle {
+        anchors.fill: parent
+        color: Colors.lockFallback
+
         Image {
-            id: wallpaper
             anchors.fill: parent
             source: Wallpaper.fileUrl(Wallpaper.current)
-            sourceSize: Qt.size(Math.round(root.width / 4), Math.round(root.height / 4))
+            sourceSize: Qt.size(root.width, root.height)
             fillMode: Image.PreserveAspectCrop
             asynchronous: false // kilit ilk karede hazır olsun
-            visible: false
-        }
-        MultiEffect {
-            anchors.fill: parent
-            source: wallpaper
-            visible: wallpaper.status === Image.Ready
-            blurEnabled: true
-            blur: 1
-            blurMax: 48
-            autoPaddingEnabled: false
-            saturation: 0.1
-        }
-        // Karartma duvar kâğıdına göre (Colors.lockDim: açık resimde daha çok).
-        // Üst ve alt kenarlar ayrıca koyulaşır: küçük yazılar (durum, ad, uyarı) oralarda.
-        // Ölçüler scripts/themelib.py → LOCK_ZONES; bembeyaz duvar kâğıdı contrast.py'de denetlenir.
-        Rectangle {
-            anchors.fill: parent
-            color: Colors.lockShade
         }
         Rectangle {
             anchors.fill: parent
-            gradient: Gradient {
-                GradientStop {
-                    position: 0
-                    color: Colors.lockEdge
-                }
-                GradientStop {
-                    position: Metrics.lockEdgeTop
-                    color: "transparent"
-                }
-                GradientStop {
-                    position: Metrics.lockEdgeBottom
-                    color: "transparent"
-                }
-                GradientStop {
-                    position: 1
-                    color: Colors.lockEdge
-                }
-            }
+            color: Qt.rgba(0, 0, 0, Colors.lockDimMin)
         }
     }
 
@@ -135,466 +107,515 @@ Item {
         }
 
         // Deneme hâlinde sol üstte küçük bir not
-        Text {
-            visible: root.lock.testMode
-            anchors {
-                top: parent.top
-                left: parent.left
-                margins: 22
-            }
-            text: "Deneme: ekran kilitli değil · boşken Esc kapatır"
-            color: Colors.lockText
-            font.family: Typography.family
-            font.pixelSize: 13
-        }
-
-        // ---------- Sağ üst: klavye düzeni, Wi-Fi, pil ----------
-        RowLayout {
-            anchors {
-                top: parent.top
-                right: parent.right
-                margins: 22
-            }
-            spacing: 16
-            layer.enabled: true
-            layer.effect: TextShadow {}
-
-            Text {
-                text: KeyboardLayout.code
-                color: Colors.lockText
-                font.family: Typography.family
-                font.pixelSize: 14
-                font.weight: Font.DemiBold
-            }
-            WifiIcon {
-                visible: NetworkStatus.kind === "wifi"
-                strength: NetworkStatus.strength
-                size: 17
-                color: Colors.lockText
-            }
-            RowLayout {
-                visible: BatteryStatus.present
-                spacing: 6
-
-                Text {
-                    text: Math.round(BatteryStatus.level * 100) + "%"
-                    color: Colors.lockText
-                    font.family: Typography.family
-                    font.pixelSize: 14
-                    font.features: {
-                        "tnum": 1
-                    }
-                }
-                BatteryIcon {
-                    level: BatteryStatus.level
-                    charging: BatteryStatus.charging
-                    color: Colors.lockText
-                }
-            }
-        }
-
-        // ---------- Tarih ve saat ----------
-        Column {
-            id: clockColumn
-
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: Math.round(parent.height * 0.12)
-            spacing: 4
-
-            layer.enabled: true
-            layer.effect: TextShadow {}
-
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: Qt.locale("tr_TR").toString(clock.date, "dddd, d MMMM").replace(/i/g, "İ").toUpperCase()
-                color: Colors.lockText
-                font.family: Typography.mono
-                font.pixelSize: 18
-                font.weight: Font.Medium
-                font.letterSpacing: 2
-            }
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: Qt.formatTime(clock.date, "HH:mm")
-                color: Colors.lockText
-                font.family: Typography.family
-                font.pixelSize: 150
-                font.weight: Font.Medium
-                font.features: {
-                    "tnum": 1
-                }
-            }
-        }
-
-        // ---------- Müzik (çalıyorsa) ----------
         Rectangle {
-            anchors {
-                horizontalCenter: parent.horizontalCenter
-                top: clockColumn.bottom
-                topMargin: 28
-            }
-            visible: Media.active
-            width: Metrics.lockMusicWidth
-            height: 76
-            radius: 0
-            color: Colors.glass
+            visible: root.lock.testMode
+            x: 22
+            y: 22
+            width: testNote.implicitWidth + 20
+            height: 26
+            color: Colors.panel
             border.width: 1
             border.color: Colors.panelBorder
+
+            Text {
+                id: testNote
+                anchors.centerIn: parent
+                text: "Deneme: ekran kilitli değil · boşken Esc kapatır"
+                color: Colors.text
+                font.family: Typography.family
+                font.pixelSize: 12
+            }
+        }
+
+        // ---------- Alt şerit ----------
+        Rectangle {
+            id: strip
+
+            anchors {
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+            }
+            height: 133
+            color: Colors.panel
+
+            Rectangle {
+                width: parent.width
+                height: 1
+                color: Colors.panelBorder
+            }
 
             RowLayout {
                 anchors {
                     fill: parent
-                    margins: 12
-                    rightMargin: 16
+                    topMargin: 1
                 }
-                spacing: 12
+                spacing: 0
 
-                AlbumArt {
-                    source: Media.artUrl
-                    size: 52
+                // ---------- Saat ve tarih ----------
+                Item {
+                    Layout.preferredWidth: 340
+                    Layout.fillHeight: true
+
+                    Column {
+                        anchors {
+                            left: parent.left
+                            leftMargin: 32
+                            verticalCenter: parent.verticalCenter
+                        }
+                        spacing: 2
+
+                        Text {
+                            text: Qt.formatTime(clock.date, "HH:mm")
+                            color: Colors.text
+                            font.family: Typography.family
+                            font.pixelSize: 68
+                            font.weight: Font.Medium
+                            font.features: {
+                                "tnum": 1
+                            }
+                        }
+                        Text {
+                            text: root.upper(Qt.locale("tr_TR").toString(clock.date, "dddd, d MMMM"))
+                            color: Colors.textMuted
+                            font.family: Typography.mono
+                            font.pixelSize: 12
+                            font.letterSpacing: 2
+                        }
+                    }
                 }
-                ColumnLayout {
+
+                VLine {}
+
+                // ---------- Kişi ve şifre ----------
+                Item {
                     Layout.fillWidth: true
-                    spacing: 1
+                    Layout.preferredWidth: 600
+                    Layout.fillHeight: true
 
-                    Text {
-                        Layout.fillWidth: true
-                        text: Media.title
-                        color: Colors.text
-                        font.family: Typography.family
-                        font.pixelSize: 14
-                        font.weight: Font.DemiBold
-                        elide: Text.ElideRight
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        visible: text !== ""
-                        text: Media.artist
-                        color: Colors.textMuted
-                        font.family: Typography.family
-                        font.pixelSize: 13
-                        elide: Text.ElideRight
-                    }
-                }
-                MediaButton {
-                    icon: "skip-back"
-                    onClicked: Media.previous()
-                }
-                MediaButton {
-                    icon: Media.playing ? "pause" : "play"
-                    filled: true
-                    onClicked: Media.togglePlaying()
-                }
-                MediaButton {
-                    icon: "skip-forward"
-                    onClicked: Media.next()
-                }
-            }
-        }
-
-        // ---------- Kişi ve şifre ----------
-        Column {
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: Math.round(parent.height * Metrics.lockUserTop)
-            spacing: 12
-
-            // Resim (~/.face) ya da adın baş harfi
-            Rectangle {
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: 76
-                height: 76
-                radius: 0
-                color: Colors.lockField
-                border.width: 1
-                border.color: Colors.lockFieldBorder
-
-                Text {
-                    anchors.centerIn: parent
-                    visible: face.status !== Image.Ready
-                    text: root.userName.charAt(0)
-                    color: Colors.lockText
-                    font.family: Typography.family
-                    font.pixelSize: 32
-                    font.weight: Font.DemiBold
-                }
-                ClippingRectangle {
-                    anchors.fill: parent
-                    radius: 0
-                    color: "transparent"
-                    visible: face.status === Image.Ready
-
-                    Image {
-                        id: face
-                        anchors.fill: parent
-                        source: root.hasFace ? Wallpaper.fileUrl(Quickshell.env("HOME") + "/.face") : ""
-                        sourceSize: Qt.size(152, 152)
-                        fillMode: Image.PreserveAspectCrop
-                    }
-                }
-            }
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: root.userName
-                color: Colors.lockText
-                font.family: Typography.family
-                font.pixelSize: 17
-                font.weight: Font.DemiBold
-            }
-
-            // Şifre kutusu: yazılanlar nokta olarak; Enter ya da ok doğrular
-            Rectangle {
-                id: field
-
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: Metrics.lockFieldWidth
-                height: 40
-                radius: 0
-                color: Colors.lockField
-                border.width: 1
-                border.color: root.lock.failure !== "" ? Colors.lockError : Colors.lockFieldBorder
-
-                // Yanlış şifrede sağa sola sallanır
-                property real shift: 0
-                transform: Translate {
-                    x: field.shift
-                }
-                SequentialAnimation {
-                    id: shakeAnimation
-                    loops: 1
-                    NumberAnimation {
-                        target: field
-                        property: "shift"
-                        to: -10
-                        duration: 50
-                    }
-                    NumberAnimation {
-                        target: field
-                        property: "shift"
-                        to: 10
-                        duration: 70
-                    }
-                    NumberAnimation {
-                        target: field
-                        property: "shift"
-                        to: -6
-                        duration: 70
-                    }
-                    NumberAnimation {
-                        target: field
-                        property: "shift"
-                        to: 0
-                        duration: 60
-                    }
-                }
-                Connections {
-                    target: root.lock
-                    function onShakeChanged() {
-                        shakeAnimation.restart();
-                    }
-                }
-
-                TextInput {
-                    id: input
-
-                    anchors {
-                        fill: parent
-                        leftMargin: 18
-                        rightMargin: 44
-                    }
-                    verticalAlignment: TextInput.AlignVCenter
-                    // Gerçek yazı görünmez; noktaları aşağıdaki satır çizer (boyutu sabit, ortalı değil)
-                    color: "transparent"
-                    selectionColor: "transparent"
-                    selectedTextColor: "transparent"
-                    cursorDelegate: Item {} // imleç yok: noktaları aşağıdaki satır çiziyor
-                    echoMode: TextInput.Password
-                    font.pixelSize: 15
-                    focus: true
-                    // Doğrulanırken yazı değişmez ama odak kutuda kalır (enabled: false odağı düşürürdü)
-                    readOnly: root.lock.busy
-                    text: root.lock.password
-                    onActiveFocusChanged: {
-                        if (!activeFocus && root.windowActive)
-                            Qt.callLater(root.focusInput);
-                    }
-                    onTextEdited: {
-                        root.lock.password = text;
-                        if (root.lock.failure === "wrong")
-                            root.lock.failure = "";
-                    }
-
-                    Keys.onPressed: event => {
-                        if (event.key === Qt.Key_CapsLock) {
-                            capsTimer.restart();
-                        } else if (event.key === Qt.Key_Escape) {
-                            if (root.lock.busy) {
-                                event.accepted = true;
-                                return;
-                            }
-                            if (root.lock.password === "")
-                                root.lock.cancel();
-                            root.lock.password = "";
-                            event.accepted = true;
-                        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                            root.lock.submit();
-                            event.accepted = true;
+                    ColumnLayout {
+                        anchors {
+                            left: parent.left
+                            right: parent.right
+                            leftMargin: 28
+                            rightMargin: 28
+                            verticalCenter: parent.verticalCenter
                         }
-                    }
-                    Keys.onReleased: event => {
-                        if (event.key === Qt.Key_CapsLock)
-                            capsTimer.restart();
-                    }
-                }
+                        spacing: 10
 
-                // Noktalar (en çok kutuya sığan kadar)
-                Row {
-                    anchors {
-                        left: parent.left
-                        leftMargin: 18
-                        verticalCenter: parent.verticalCenter
-                    }
-                    spacing: 7
-                    visible: !root.lock.busy
+                        RowLayout {
+                            spacing: 10
 
-                    Repeater {
-                        model: Math.min(root.lock.password.length, 18)
+                            // Resim (~/.face) ya da adın baş harfi
+                            Rectangle {
+                                implicitWidth: 28
+                                implicitHeight: 28
+                                color: "transparent"
+                                border.width: 1
+                                border.color: Colors.panelBorder
 
-                        Rectangle {
-                            width: 9
-                            height: 9
-                            radius: 0
-                            color: Colors.lockText
-                        }
-                    }
-                }
-                Text {
-                    anchors {
-                        left: parent.left
-                        leftMargin: 18
-                        verticalCenter: parent.verticalCenter
-                    }
-                    visible: root.lock.password === "" && !root.lock.busy
-                    text: "Şifre"
-                    color: Colors.lockFaint
-                    font.family: Typography.family
-                    font.pixelSize: 14
-                }
-                // Doğrulanırken üç nokta yanıp söner
-                Row {
-                    anchors.centerIn: parent
-                    spacing: 8
-                    visible: root.lock.busy
-
-                    Repeater {
-                        model: 3
-
-                        Rectangle {
-                            id: dot
-                            required property int index
-                            width: 8
-                            height: 8
-                            radius: 0
-                            color: Colors.lockText
-                            opacity: 0.3
-
-                            SequentialAnimation on opacity {
-                                running: root.lock.busy
-                                loops: Animation.Infinite
-                                PauseAnimation {
-                                    duration: dot.index * 150
+                                Text {
+                                    anchors.centerIn: parent
+                                    visible: face.status !== Image.Ready
+                                    text: root.userName.charAt(0)
+                                    color: Colors.text
+                                    font.family: Typography.mono
+                                    font.pixelSize: 13
                                 }
-                                NumberAnimation {
-                                    to: 1
-                                    duration: 300
-                                }
-                                NumberAnimation {
-                                    to: 0.3
-                                    duration: 300
-                                }
-                                PauseAnimation {
-                                    duration: (2 - dot.index) * 150
+                                ClippingRectangle {
+                                    anchors.fill: parent
+                                    color: "transparent"
+                                    visible: face.status === Image.Ready
+
+                                    Image {
+                                        id: face
+                                        anchors.fill: parent
+                                        source: root.hasFace ? Wallpaper.fileUrl(Quickshell.env("HOME") + "/.face") : ""
+                                        sourceSize: Qt.size(56, 56)
+                                        fillMode: Image.PreserveAspectCrop
+                                    }
                                 }
                             }
+                            Text {
+                                text: root.userName
+                                color: Colors.text
+                                font.family: Typography.family
+                                font.pixelSize: 15
+                                font.weight: Font.DemiBold
+                            }
+                        }
+
+                        // Şifre kutusu: yazılanlar kare noktalar olarak; Enter ya da ok doğrular
+                        Rectangle {
+                            id: field
+
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: 420
+                            implicitHeight: 36
+                            color: "#0f0e0d"
+                            border.width: 1
+                            border.color: root.lock.failure !== "" ? Colors.lockError : input.activeFocus ? Colors.accent : Colors.panelBorder
+
+                            // Yanlış şifrede sağa sola sallanır
+                            property real shift: 0
+                            transform: Translate {
+                                x: field.shift
+                            }
+                            SequentialAnimation {
+                                id: shakeAnimation
+                                loops: 1
+                                NumberAnimation {
+                                    target: field
+                                    property: "shift"
+                                    to: -10
+                                    duration: 50
+                                }
+                                NumberAnimation {
+                                    target: field
+                                    property: "shift"
+                                    to: 10
+                                    duration: 70
+                                }
+                                NumberAnimation {
+                                    target: field
+                                    property: "shift"
+                                    to: -6
+                                    duration: 70
+                                }
+                                NumberAnimation {
+                                    target: field
+                                    property: "shift"
+                                    to: 0
+                                    duration: 60
+                                }
+                            }
+                            Connections {
+                                target: root.lock
+                                function onShakeChanged() {
+                                    shakeAnimation.restart();
+                                }
+                            }
+
+                            TextInput {
+                                id: input
+
+                                anchors {
+                                    fill: parent
+                                    leftMargin: 14
+                                    rightMargin: 40
+                                }
+                                verticalAlignment: TextInput.AlignVCenter
+                                // Gerçek yazı görünmez; noktaları aşağıdaki satır çizer
+                                color: "transparent"
+                                selectionColor: "transparent"
+                                selectedTextColor: "transparent"
+                                cursorDelegate: Item {}
+                                echoMode: TextInput.Password
+                                font.pixelSize: 15
+                                focus: true
+                                // Doğrulanırken yazı değişmez ama odak kutuda kalır (enabled: false odağı düşürürdü)
+                                readOnly: root.lock.busy
+                                text: root.lock.password
+                                onActiveFocusChanged: {
+                                    if (!activeFocus && root.windowActive)
+                                        Qt.callLater(root.focusInput);
+                                }
+                                onTextEdited: {
+                                    root.lock.password = text;
+                                    if (root.lock.failure === "wrong")
+                                        root.lock.failure = "";
+                                }
+
+                                Keys.onPressed: event => {
+                                    if (event.key === Qt.Key_CapsLock) {
+                                        capsTimer.restart();
+                                    } else if (event.key === Qt.Key_Escape) {
+                                        if (root.lock.busy) {
+                                            event.accepted = true;
+                                            return;
+                                        }
+                                        if (root.lock.password === "")
+                                            root.lock.cancel();
+                                        root.lock.password = "";
+                                        event.accepted = true;
+                                    } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                                        root.lock.submit();
+                                        event.accepted = true;
+                                    }
+                                }
+                                Keys.onReleased: event => {
+                                    if (event.key === Qt.Key_CapsLock)
+                                        capsTimer.restart();
+                                }
+                            }
+
+                            // Noktalar (en çok kutuya sığan kadar)
+                            Row {
+                                anchors {
+                                    left: parent.left
+                                    leftMargin: 14
+                                    verticalCenter: parent.verticalCenter
+                                }
+                                spacing: 6
+                                visible: !root.lock.busy
+
+                                Repeater {
+                                    model: Math.min(root.lock.password.length, 24)
+
+                                    Rectangle {
+                                        width: 8
+                                        height: 8
+                                        color: Colors.text
+                                    }
+                                }
+                            }
+                            Text {
+                                anchors {
+                                    left: parent.left
+                                    leftMargin: 14
+                                    verticalCenter: parent.verticalCenter
+                                }
+                                visible: root.lock.password === "" && !root.lock.busy
+                                text: "Şifre"
+                                color: Colors.textFaint
+                                font.family: Typography.family
+                                font.pixelSize: 14
+                            }
+                            // Doğrulanırken üç nokta yanıp söner
+                            Row {
+                                anchors.centerIn: parent
+                                spacing: 8
+                                visible: root.lock.busy
+
+                                Repeater {
+                                    model: 3
+
+                                    Rectangle {
+                                        id: dot
+                                        required property int index
+                                        width: 8
+                                        height: 8
+                                        color: Colors.text
+                                        opacity: 0.3
+
+                                        SequentialAnimation on opacity {
+                                            running: root.lock.busy
+                                            loops: Animation.Infinite
+                                            PauseAnimation {
+                                                duration: dot.index * 150
+                                            }
+                                            NumberAnimation {
+                                                to: 1
+                                                duration: 300
+                                            }
+                                            NumberAnimation {
+                                                to: 0.3
+                                                duration: 300
+                                            }
+                                            PauseAnimation {
+                                                duration: (2 - dot.index) * 150
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Ok: doğrula
+                            Rectangle {
+                                anchors {
+                                    right: parent.right
+                                    top: parent.top
+                                    bottom: parent.bottom
+                                    margins: 1
+                                }
+                                visible: root.lock.password !== "" && !root.lock.busy
+                                width: 34
+                                color: submitMouse.containsMouse ? Colors.hover : "transparent"
+
+                                Rectangle {
+                                    width: 1
+                                    height: parent.height
+                                    color: Colors.panelBorder
+                                }
+                                Icon {
+                                    anchors.centerIn: parent
+                                    name: "chevron-right"
+                                    size: 15
+                                    strokeWidth: 2.6
+                                    color: Colors.text
+                                }
+                                MouseArea {
+                                    id: submitMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: root.lock.submit()
+                                }
+                            }
+                            // Kutuya tıklanınca yazı yeniden buraya
+                            MouseArea {
+                                anchors.fill: parent
+                                z: -1
+                                onClicked: input.forceActiveFocus()
+                            }
+                        }
+
+                        // Uyarı satırı: yanlış şifre > Caps Lock (kutunun kırmızı kenarı ve sallanması da söyler)
+                        RowLayout {
+                            implicitHeight: 14
+                            spacing: 8
+
+                            Lamp {
+                                visible: warning.text !== ""
+                                color: root.lock.failure !== "" ? Colors.lockError : Colors.accent
+                            }
+                            Text {
+                                id: warning
+                                text: root.lock.failure !== "" ? root.upper(root.lock.failureText) : KeyboardLayout.capsLock ? "CAPS LOCK AÇIK" : ""
+                                color: Colors.textMuted
+                                font.family: Typography.mono
+                                font.pixelSize: 11
+                                font.letterSpacing: 1
+                            }
                         }
                     }
                 }
 
-                // Ok: doğrula
-                Rectangle {
-                    anchors {
-                        right: parent.right
-                        rightMargin: 5
-                        verticalCenter: parent.verticalCenter
-                    }
-                    visible: root.lock.password !== "" && !root.lock.busy
-                    width: 30
-                    height: 30
-                    radius: 0
-                    color: submitMouse.containsMouse ? Colors.lockButtonHover : Colors.lockButton
+                VLine {}
 
-                    Icon {
-                        anchors.centerIn: parent
-                        name: "chevron-right"
-                        size: 16
-                        strokeWidth: 2.6
-                        color: Colors.lockText
-                    }
-                    MouseArea {
-                        id: submitMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.lock.submit()
+                // ---------- Klavye düzeni, ağ, pil, müzik ----------
+                Item {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 600
+                    Layout.fillHeight: true
+
+                    ColumnLayout {
+                        anchors {
+                            left: parent.left
+                            right: parent.right
+                            leftMargin: 28
+                            rightMargin: 28
+                            verticalCenter: parent.verticalCenter
+                        }
+                        spacing: 14
+
+                        RowLayout {
+                            spacing: 14
+
+                            Text {
+                                text: KeyboardLayout.code
+                                color: Colors.text
+                                font.family: Typography.mono
+                                font.pixelSize: 12
+                                font.weight: Font.DemiBold
+                            }
+                            Text {
+                                Layout.maximumWidth: 220
+                                text: root.upper(NetworkStatus.summary)
+                                color: Colors.textMuted
+                                font.family: Typography.mono
+                                font.pixelSize: 11
+                                font.letterSpacing: 1
+                                elide: Text.ElideRight
+                            }
+                            RowLayout {
+                                visible: BatteryStatus.present
+                                spacing: 8
+
+                                BatteryIcon {
+                                    level: BatteryStatus.level
+                                    charging: BatteryStatus.charging
+                                    color: Colors.text
+                                }
+                                Text {
+                                    text: "%" + Math.round(BatteryStatus.level * 100)
+                                    color: Colors.textMuted
+                                    font.family: Typography.mono
+                                    font.pixelSize: 11
+                                }
+                            }
+                        }
+
+                        // Müzik (çalıyorsa): şarkı, tuşlar, ilerleme çizgisi
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            visible: Media.active
+                            spacing: 8
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 0
+
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: Media.artist !== "" ? `${Media.title} — ${Media.artist}` : Media.title
+                                    color: Colors.text
+                                    font.family: Typography.family
+                                    font.pixelSize: 13
+                                    elide: Text.ElideRight
+                                }
+                                MediaKey {
+                                    icon: "skip-back"
+                                    onClicked: Media.previous()
+                                }
+                                MediaKey {
+                                    icon: Media.playing ? "pause" : "play"
+                                    onClicked: Media.togglePlaying()
+                                }
+                                MediaKey {
+                                    icon: "skip-forward"
+                                    onClicked: Media.next()
+                                }
+                            }
+                            Item {
+                                Layout.fillWidth: true
+                                implicitHeight: 2
+                                visible: Media.hasPosition
+
+                                Rectangle {
+                                    anchors.fill: parent
+                                    color: Colors.panelBorder
+                                }
+                                Rectangle {
+                                    width: parent.width * Math.min(1, Media.position / Media.length)
+                                    height: parent.height
+                                    color: Colors.accent
+                                }
+                            }
+                        }
                     }
                 }
-                // Kutuya tıklanınca yazı yeniden buraya
-                MouseArea {
-                    anchors.fill: parent
-                    z: -1
-                    onClicked: input.forceActiveFocus()
+
+                VLine {}
+
+                // ---------- Uyku, yeniden başlat, kapat ----------
+                // Yeniden başlat ve kapat iki kez basınca olur (yanlışlıkla basılmasın)
+                ColumnLayout {
+                    Layout.fillWidth: false
+                    Layout.preferredWidth: 220
+                    Layout.fillHeight: true
+                    spacing: 0
+
+                    PowerKey {
+                        icon: "moon"
+                        label: "Uyku"
+                        onConfirmed: Quickshell.execDetached(["systemctl", "suspend"])
+                    }
+                    HLine {}
+                    PowerKey {
+                        icon: "rotate-ccw"
+                        label: "Yeniden başlat"
+                        needsConfirm: true
+                        onConfirmed: Quickshell.execDetached(["systemctl", "reboot"])
+                    }
+                    HLine {}
+                    PowerKey {
+                        icon: "power"
+                        label: "Kapat"
+                        needsConfirm: true
+                        onConfirmed: Quickshell.execDetached(["systemctl", "poweroff"])
+                    }
                 }
-            }
-
-            // Uyarı satırı: yanlış şifre > Caps Lock (kutunun kırmızı kenarı ve sallanması da söyler)
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                height: 18
-                text: root.lock.failure !== "" ? root.lock.failureText : KeyboardLayout.capsLock ? "Caps Lock açık" : ""
-                color: Colors.lockText
-                font.family: Typography.family
-                font.pixelSize: 13
-                font.weight: Font.Medium
-                layer.enabled: text !== ""
-                layer.effect: TextShadow {}
-            }
-        }
-
-        // ---------- Sağ alt: uyku, yeniden başlat, kapat ----------
-        // Yeniden başlat ve kapat iki kez basınca olur (yanlışlıkla basılmasın)
-        RowLayout {
-            anchors {
-                right: parent.right
-                bottom: parent.bottom
-                margins: 30
-            }
-            spacing: 22
-
-            PowerButton {
-                icon: "moon"
-                label: "Uyku"
-                onConfirmed: Quickshell.execDetached(["systemctl", "suspend"])
-            }
-            PowerButton {
-                icon: "rotate-ccw"
-                label: "Yeniden başlat"
-                needsConfirm: true
-                onConfirmed: Quickshell.execDetached(["systemctl", "reboot"])
-            }
-            PowerButton {
-                icon: "power"
-                label: "Kapat"
-                needsConfirm: true
-                onConfirmed: Quickshell.execDetached(["systemctl", "poweroff"])
             }
         }
     }
@@ -610,44 +631,46 @@ Item {
         Qt.callLater(focusInput);
     }
 
-    // Duvar kâğıdının üstündeki yazılara hafif gölge
-    component TextShadow: MultiEffect {
-        shadowEnabled: true
-        shadowColor: Colors.lockShadow
-        shadowBlur: 0.7
-        shadowVerticalOffset: 1
+    component VLine: Rectangle {
+        Layout.fillHeight: true
+        implicitWidth: 1
+        color: Colors.panelBorder
     }
 
-    component MediaButton: Rectangle {
-        id: mediaButton
+    component HLine: Rectangle {
+        Layout.fillWidth: true
+        implicitHeight: 1
+        color: Colors.panelBorder
+    }
+
+    component MediaKey: Rectangle {
+        id: mediaKey
 
         property string icon
-        property bool filled: false
         signal clicked
 
-        implicitWidth: 32
-        implicitHeight: 32
-        radius: 0
+        implicitWidth: 30
+        implicitHeight: 26
         color: mediaMouse.containsMouse ? Colors.hover : "transparent"
 
         Icon {
             anchors.centerIn: parent
-            name: mediaButton.icon
-            size: mediaButton.filled ? 20 : 17
+            name: mediaKey.icon
+            size: 14
             color: Colors.text
-            fill: mediaButton.filled ? Colors.text : "transparent"
+            fill: Colors.text
         }
         MouseArea {
             id: mediaMouse
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: mediaButton.clicked()
+            onClicked: mediaKey.clicked()
         }
     }
 
-    component PowerButton: ColumnLayout {
-        id: powerButton
+    component PowerKey: Rectangle {
+        id: powerKey
 
         property string icon
         property string label
@@ -655,49 +678,52 @@ Item {
         property bool armed: false
         signal confirmed
 
-        spacing: 6
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        color: armed ? Qt.rgba(Colors.lockError.r, Colors.lockError.g, Colors.lockError.b, 0.22) : powerMouse.containsMouse ? Colors.hover : "transparent"
 
         Timer {
             id: disarm
             interval: 4000
-            onTriggered: powerButton.armed = false
+            onTriggered: powerKey.armed = false
         }
 
-        Rectangle {
-            Layout.alignment: Qt.AlignHCenter
-            implicitWidth: 44
-            implicitHeight: 44
-            radius: 0
-            color: powerButton.armed ? Colors.lockError : powerMouse.containsMouse ? Colors.lockButtonHover : Colors.lockButton
+        Row {
+            anchors {
+                left: parent.left
+                leftMargin: 22
+                verticalCenter: parent.verticalCenter
+            }
+            spacing: 12
 
             Icon {
-                anchors.centerIn: parent
-                name: powerButton.icon
-                size: 19
-                color: Colors.lockText
+                anchors.verticalCenter: parent.verticalCenter
+                name: powerKey.icon
+                size: 15
+                color: powerKey.armed ? Colors.lockError : Colors.text
             }
-            MouseArea {
-                id: powerMouse
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: {
-                    if (!powerButton.needsConfirm || powerButton.armed) {
-                        powerButton.armed = false;
-                        powerButton.confirmed();
-                    } else {
-                        powerButton.armed = true;
-                        disarm.restart();
-                    }
-                }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: powerKey.armed ? "Tekrar bas" : powerKey.label
+                color: Colors.text
+                font.family: Typography.family
+                font.pixelSize: 13
             }
         }
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            text: powerButton.armed ? "Tekrar bas" : powerButton.label
-            color: Colors.lockMuted
-            font.family: Typography.family
-            font.pixelSize: 12
+        MouseArea {
+            id: powerMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: {
+                if (!powerKey.needsConfirm || powerKey.armed) {
+                    powerKey.armed = false;
+                    powerKey.confirmed();
+                } else {
+                    powerKey.armed = true;
+                    disarm.restart();
+                }
+            }
         }
     }
 }

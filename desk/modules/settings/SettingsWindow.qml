@@ -8,7 +8,7 @@ import qs.services
 import qs.settings
 
 // Ayarlar penceresi (Super+Virgül, kontrol merkezindeki çark, aramada "Ayarlar").
-// Solda cam kenar çubuğu (arama ve bölümler), sağda seçili bölümün sayfası. Her değişiklik anında
+// Solda kenar çubuğu (arama ve bölümler), sağda seçili bölümün sayfası. Her değişiklik anında
 // uygulanır ve ~/nixos-config/desk-ayarlar.json'a yazılır (settings/Settings.qml).
 // Hyprland onu ortada yüzer açar (hypr/config/rules.lua → desk-settings). Esc kapatır.
 FloatingWindow {
@@ -34,9 +34,9 @@ FloatingWindow {
     }
 
     readonly property var sections: [
-        { id: "appearance", title: "Görünüm", icon: "palette", group: 0, keywords: "vurgu renk tema saydamlık hareket animasyon duvar kâğıdı" },
-        { id: "windows", title: "Pencereler", icon: "app-window", group: 0, keywords: "boşluk köşe yuvarlak gölge karartma" },
-        { id: "bar", title: "Üst bar", icon: "panel-top", group: 0, keywords: "simge sıra sırala saat tarih gün saniye pil yüzde menü koyu açık" },
+        { id: "appearance", title: "Görünüm", icon: "palette", group: 0, keywords: "vurgu renk tema hareket animasyon duvar kâğıdı" },
+        { id: "windows", title: "Pencereler", icon: "app-window", group: 0, keywords: "boşluk kenarlık karartma alan geçişi animasyon solma kayma" },
+        { id: "bar", title: "Üst bar", icon: "panel-top", group: 0, keywords: "simge sıra sırala saat tarih gün saniye pil yüzde menü çalışma alanı müzik" },
         { id: "dock", title: "Dock", icon: "panel-bottom", group: 0, keywords: "simge boyut gizle rozet nokta sabitle çöp indirilenler" },
         { id: "notifications", title: "Bildirimler", icon: "bell", group: 1, keywords: "rahatsız etme açılır kart süre uygulama takvim hatırlatma sessiz" },
         { id: "display", title: "Ekran", icon: "sun-medium", group: 1, keywords: "parlaklık gece ışığı sıcaklık zamanla monitör çözünürlük hz" },
@@ -114,8 +114,6 @@ FloatingWindow {
             }
             width: Metrics.settingsSidebar
             color: Colors.glass
-
-            GlassEdge {}
 
             // Üst şerit: pencereyi taşımak için tutulur (başlık çubuğu yok)
             MouseArea {

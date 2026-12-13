@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import qs.theme
 import qs.components
 import qs.services
+import qs.settings
 
 Item {
     id: root
@@ -11,7 +12,7 @@ Item {
     readonly property string menuKey: "media"
     readonly property bool open: bar.openMenu === menuKey
 
-    visible: Media.active
+    visible: Media.active && Settings.s.bar.media
     onVisibleChanged: {
         if (!visible && open)
             bar.closeMenus();

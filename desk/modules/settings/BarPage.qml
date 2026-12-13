@@ -326,11 +326,15 @@ SettingsPage {
             subtitle: "Solda, uygulamanın adının yanında"
             setting: "bar.menus"
         }
-        ChoiceRow {
-            title: "Bar"
-            subtitle: Settings.s.appearance.barTone === "auto" ? "Duvar kâğıdının üst kısmına göre koyu ya da açık" : "Her duvar kâğıdında aynı"
-            setting: "appearance.barTone"
-            options: [["auto", "Otomatik"], ["dark", "Koyu"], ["light", "Açık"]]
+        SwitchRow {
+            title: "Çalışma alanları"
+            subtitle: "Solda, numaralı hücreler"
+            setting: "bar.workspaces"
+        }
+        SwitchRow {
+            title: "Müzik"
+            subtitle: "Sağda, çalan şarkı ve ilerleme çizgisi"
+            setting: "bar.media"
         }
     }
 }

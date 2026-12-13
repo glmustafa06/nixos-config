@@ -209,8 +209,12 @@ PanelWindow {
             }
 
             Hairline {}
-            Workspaces {}
-            Hairline {}
+            Workspaces {
+                visible: root.barSettings.workspaces
+            }
+            Hairline {
+                visible: root.barSettings.workspaces
+            }
 
             MenuTitle {
                 id: appTitle

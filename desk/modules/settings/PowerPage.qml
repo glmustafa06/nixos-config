@@ -55,7 +55,7 @@ SettingsPage {
         SwitchRow {
             visible: BatteryStatus.present
             title: "Pilde hafif görünüm"
-            subtitle: "Prizden çıkınca ekran 60 Hz'e iner, bulanıklık ve animasyonlar hafifler"
+            subtitle: "Prizden çıkınca animasyonlar kısalır"
             setting: "power.batteryLite"
         }
     }

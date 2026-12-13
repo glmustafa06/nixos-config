@@ -1,9 +1,17 @@
 {
+  "appearance": {
+    "reduceMotion": true
+  },
+  "windows": {
+    "dimInactive": false,
+    "workspaceAnimation": "slide"
+  },
   "bar": {
     "order": ["tray", "keyboard", "sound", "bluetooth", "wifi", "battery", "search", "controlcenter", "clock"]
   },
   "dock": {
     "pinned": ["kitty", "zen", "code", "spotify", "md.obsidian.Obsidian", "vlc", "onlyoffice-desktopeditors", "com.github.wwmm.easyeffects", "nvidia-settings", "org.kde.dolphin"],
+    "behavior": "autohide",
     "iconSize": 38
   },
   "input": {

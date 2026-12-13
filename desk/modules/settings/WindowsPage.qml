@@ -1,7 +1,7 @@
 import QtQuick
 import qs.settings
 
-// Pencereler: Hyprland'in boşlukları, köşeleri, gölgesi, karartması (services/Theming.qml →
+// Pencereler: Hyprland'in boşlukları, kenarlığı, karartması, alan geçişi (services/Theming.qml →
 // hypr/config/desk.lua → desk.apply_settings). Değişiklik pencerelere hemen yansır.
 SettingsPage {
     title: "Pencereler"
@@ -33,17 +33,19 @@ SettingsPage {
         title: "Görünüm"
 
         SliderRow {
-            title: "Köşe yuvarlaklığı"
-            subtitle: "Ekran görüntüsündeki pencere köşeleri de"
-            setting: "windows.rounding"
-            from: 0
-            to: 20
+            title: "Kenarlık kalınlığı"
+            subtitle: "Odaktaki pencereninki vurgu renginde"
+            setting: "windows.borderSize"
+            from: 1
+            to: 3
             stepSize: 1
             format: v => v + " px"
         }
-        SwitchRow {
-            title: "Gölge"
-            setting: "windows.shadow"
+        ChoiceRow {
+            title: "Alan geçişi"
+            subtitle: "Çalışma alanı değişirken"
+            setting: "windows.workspaceAnimation"
+            options: [["fade", "Solma"], ["slide", "Kayma"]]
         }
         SwitchRow {
             title: "Odakta olmayanları karart"

@@ -50,6 +50,8 @@ hl.config({
         disable_splash_rendering = true,
         force_default_wallpaper = 0,
         focus_on_activate = false,
+        animate_manual_resizes = false,
+        animate_mouse_windowdragging = false,
     },
 })
 hl.config({
@@ -71,9 +73,10 @@ local ANIMATIONS = {
     { leaf = "windows",       speed = 2,   bezier = "smooth" },                      -- taşıma 200 ms
     { leaf = "windowsIn",     speed = 1.8, bezier = "smooth", style = "popin 90%" }, -- açılma 180 ms
     { leaf = "windowsOut",    speed = 1.5, bezier = "linear", style = "popin 90%" }, -- kapanma 150 ms
+    { leaf = "windowsMove",   speed = 1.2, bezier = "smooth" },                      -- taşıma, sütun genişliği 120 ms
     { leaf = "border",        speed = 2,   bezier = "smooth" },
     { leaf = "fade",          speed = 1.5, bezier = "smooth" },
-    { leaf = "workspaces",    speed = 1.8, bezier = "smooth", style = "slide" }, -- alan değişimi 180 ms
+    { leaf = "workspaces",    speed = 1.8, bezier = "smooth", style = "fade" },  -- alan değişimi 180 ms (Ayarlar → Pencereler)
     { leaf = "layers",        speed = 1.3, bezier = "smooth", style = "fade" },
     { leaf = "layersIn",      speed = 1.3, bezier = "smooth", style = "fade" },  -- açılma 130 ms
     { leaf = "layersOut",     speed = 1,   bezier = "linear", style = "fade" },  -- kapanma 100 ms
@@ -84,8 +87,13 @@ local ANIMATIONS = {
 -- scale < 1: animasyonlar kısalır (pilde 0.8; config/desk.lua)
 desk = desk or {}
 function desk.apply_animations(scale)
+    desk.animation_scale = scale
     for _, a in ipairs(ANIMATIONS) do
-        hl.animation({ leaf = a.leaf, enabled = true, speed = a.speed * scale, bezier = a.bezier, style = a.style })
+        local style = a.style
+        if a.leaf == "workspaces" and desk.workspace_style then
+            style = desk.workspace_style
+        end
+        hl.animation({ leaf = a.leaf, enabled = true, speed = a.speed * scale, bezier = a.bezier, style = style })
     end
 end
 
