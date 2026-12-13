@@ -61,6 +61,7 @@ in
     nodejs
     vim 
     vscode
+    claude-code
 
     # --- Terminal araçları
     btop # sistem izleyici (işlemci, bellek, süreçler)
