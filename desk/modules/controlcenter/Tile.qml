@@ -1,7 +1,7 @@
 import QtQuick
 import qs.theme
 
-// Kontrol merkezindeki yarı saydam kutu. İçeriği kendisi yerleştirir (padding).
+// Kontrol merkezindeki ince çizgili kutu. İçeriği kendisi yerleştirir (padding).
 // Tıklanabilir yapılırsa üstüne gelince biraz aydınlanır.
 Rectangle {
     id: root
@@ -17,10 +17,10 @@ Rectangle {
     readonly property Item contentItem: inner.children.length > 0 ? inner.children[0] : null
     implicitWidth: (contentItem?.implicitWidth ?? 0) + padding * 2
     implicitHeight: (contentItem?.implicitHeight ?? 0) + padding * 2
-    radius: 16
-    color: highlighted ? Colors.accent : mouse.containsMouse && clickable ? Colors.tileHover : Colors.tile
+    radius: 0
+    color: highlighted ? Colors.accent : mouse.containsMouse && clickable ? Colors.tile : "transparent"
     border.width: 1
-    border.color: Colors.tileBorder
+    border.color: Colors.panelBorder
 
     Behavior on color {
         ColorAnimation { duration: Metrics.durationFast }

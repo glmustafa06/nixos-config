@@ -69,7 +69,7 @@ SettingsPage {
             width: 64
             height: 64
             anchors.verticalCenter: parent.verticalCenter
-            radius: 16
+            radius: 0
             color: Colors.settingsCard
             border.width: 1
             border.color: Colors.settingsCardBorder

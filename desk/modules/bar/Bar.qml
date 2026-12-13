@@ -11,10 +11,8 @@ import qs.modules.controlcenter
 import qs.modules.notifications
 import qs.settings
 
-// Üst bar: solda Nix logosu (sistem menüsü), uygulama adı ve menüler; ortada ada; sağda tepsi, durum simgeleri ve saat.
+// Üst bar: solda Nix logosu (sistem menüsü), çalışma alanları, uygulama adı ve menüler; sağda müzik, tepsi, durum simgeleri ve saat.
 // Renkleri duvar kâğıdına uyar: açık duvar kâğıdında koyu yazı (Colors.bar*, scripts/bar_tone.py).
-// Pencere bardan uzun, çünkü ada açılınca aşağı taşıyor. Boş kısım saydam ve
-// tıklamaları alttaki pencerelere geçirir (mask). Pencereler yine barın altından başlar.
 PanelWindow {
     id: root
 
@@ -26,23 +24,12 @@ PanelWindow {
         left: true
         right: true
     }
-    implicitHeight: Metrics.barWindowHeight
+    implicitHeight: Metrics.barHeight
     exclusiveZone: Metrics.barHeight
     color: "transparent"
 
     WlrLayershell.namespace: "desk-bar"
     WlrLayershell.layer: WlrLayer.Top
-    // Adada bildirime yanıt yazılırken klavye bara gelir (dışarı tıklanınca bırakılır); yoksa bar klavye almaz
-    WlrLayershell.keyboardFocus: island.replying ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-
-    // Fare yalnızca barın kendisini ve adayı görür
-    mask: Region {
-        item: barArea
-
-        Region {
-            item: island.shape
-        }
-    }
 
     // Buzlu cam: arkadaki her şeyi Hyprland bulanıklaştırır (yalnızca bar şeridi)
     BackgroundEffect.blurRegion: Region {
@@ -136,14 +123,6 @@ PanelWindow {
         onCleared: root.closeMenus()
     }
 
-    // Adada yanıt yazılırken klavye bardadır; başka bir yere tıklanınca yanıt bırakılır
-    // (yoksa klavye barda takılı kalırdı)
-    HyprlandFocusGrab {
-        active: island.replying
-        windows: [root]
-        onCleared: island.replying = false
-    }
-
     SystemClock {
         id: clock
         precision: root.barSettings.seconds ? SystemClock.Seconds : SystemClock.Minutes
@@ -216,7 +195,7 @@ PanelWindow {
                         Rectangle {
                             width: 5
                             height: 5
-                            radius: 2.5
+                            radius: 0
                             color: Colors.barText
                         }
                     }
@@ -228,6 +207,10 @@ PanelWindow {
                     anchorItem: systemTitle
                 }
             }
+
+            Hairline {}
+            Workspaces {}
+            Hairline {}
 
             MenuTitle {
                 id: appTitle
@@ -270,6 +253,11 @@ PanelWindow {
                 menuKey: "layout"
                 visible: root.barSettings.menus
 
+                LayoutIcon {
+                    layout: WindowManager.layout
+                    size: 14
+                    color: Colors.barText
+                }
                 BarText {
                     text: "Düzen"
                 }
@@ -292,6 +280,13 @@ PanelWindow {
                 verticalCenter: parent.verticalCenter
             }
             spacing: Metrics.barItemSpacing
+
+            CaptureChip {}
+
+            MediaSegment {
+                bar: root
+                Layout.rightMargin: Metrics.barGroupGap
+            }
 
             Repeater {
                 model: root.rightItems
@@ -370,6 +365,7 @@ PanelWindow {
         BarItem {
             BarText {
                 text: KeyboardLayout.code
+                font.family: Typography.mono
                 font.pixelSize: Typography.small
                 font.weight: Font.DemiBold
                 font.letterSpacing: 0.4
@@ -420,6 +416,7 @@ PanelWindow {
             BarText {
                 visible: root.barSettings.batteryPercent
                 text: Math.round(BatteryStatus.level * 100) + "%"
+                font.family: Typography.mono
                 font.pixelSize: Typography.small + 1
             }
             BatteryIcon {
@@ -427,7 +424,6 @@ PanelWindow {
                 charging: BatteryStatus.charging
                 color: Colors.barText
                 accentColor: Colors.barAccent
-                warningColor: Colors.barWarning
             }
         }
     }
@@ -482,7 +478,7 @@ PanelWindow {
                 visible: AudioStatus.micInUse
                 implicitWidth: 6
                 implicitHeight: 6
-                radius: 3
+                radius: 0
                 color: Colors.barWarning
             }
             ControlCenterIcon {
@@ -494,35 +490,42 @@ PanelWindow {
     // Tarih ve saat; tıklayınca bildirim merkezi. Rahatsız etme açıkken başında ay.
     Component {
         id: clockItem
-        BarItem {
-            active: root.openMenu === notificationCenter.menuKey
-            onClicked: root.toggleMenu(notificationCenter.menuKey)
+        RowLayout {
+            spacing: 0
 
-            Icon {
-                visible: QuickSettings.doNotDisturb
-                name: "moon"
-                size: Metrics.barIconSize - 2
-                strokeWidth: Metrics.barIconStroke + 0.2
-                color: Colors.barText
-            }
-            BarText {
-                text: clock.date.toLocaleString(Qt.locale("tr_TR"), root.clockFormat)
-                // Saniye görünürken rakamlar eşit genişlikte (saat titremesin)
-                font.features: root.barSettings.seconds ? {
-                    "tnum": 1
-                } : {}
+            Hairline {}
+
+            BarItem {
+                active: root.openMenu === notificationCenter.menuKey
+                onClicked: root.toggleMenu(notificationCenter.menuKey)
+
+                Icon {
+                    visible: QuickSettings.doNotDisturb
+                    name: "moon"
+                    size: Metrics.barIconSize - 2
+                    strokeWidth: Metrics.barIconStroke + 0.2
+                    color: Colors.barText
+                }
+                BarText {
+                    text: clock.date.toLocaleString(Qt.locale("tr_TR"), root.clockFormat)
+                    font.family: Typography.mono
+                    // Saniye görünürken rakamlar eşit genişlikte (saat titremesin)
+                    font.features: root.barSettings.seconds ? {
+                        "tnum": 1
+                    } : {}
+                }
             }
         }
     }
 
-    // ---------- Orta: ada (barın üstünde, açılınca aşağı taşar) ----------
-    // Tam genişlikte durur; şekil ortada büyüyüp küçülür. Böylece maske her karede doğru yerde kalır.
-    Island {
-        id: island
-        anchors {
-            top: parent.top
-            left: parent.left
-            right: parent.right
-        }
+    NoticePopup {
+        screen: root.screen
+        blocked: root.openMenu === controlCenter.menuKey || root.openMenu === notificationCenter.menuKey
+    }
+
+    component Hairline: Rectangle {
+        implicitWidth: 1
+        implicitHeight: Metrics.barHeight
+        color: Colors.barBorder
     }
 }

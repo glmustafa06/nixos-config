@@ -127,7 +127,7 @@ PanelWindow {
 
         RectangularShadow {
             anchors.fill: parent
-            radius: 12
+            radius: 0
             blur: 22
             spread: -2
             offset.y: 4
@@ -136,7 +136,7 @@ PanelWindow {
 
         ClippingRectangle {
             anchors.fill: parent
-            radius: 12
+            radius: 0
             color: Colors.tooltip
             border.width: 1
             border.color: Colors.panelBorder
@@ -157,7 +157,7 @@ PanelWindow {
                 anchors.centerIn: parent
                 width: 40
                 height: 40
-                radius: 20
+                radius: 0
                 color: Colors.previewBadge
 
                 Icon {
@@ -316,7 +316,7 @@ PanelWindow {
 
         width: 26
         height: 26
-        radius: 13
+        radius: 0
         color: buttonMouse.containsMouse ? Colors.previewButtonHover : Colors.previewBadge
 
         Icon {

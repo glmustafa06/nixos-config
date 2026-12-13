@@ -102,7 +102,7 @@ PanelWindow {
         width: parent.width
         height: parent.height
         implicitHeight: Math.min(root.maxHeight, column.implicitHeight + 24)
-        radius: 24
+        radius: 0
         color: Colors.panel
         border.width: 1
         border.color: Colors.panelBorder
@@ -168,14 +168,16 @@ PanelWindow {
                     }
                 }
 
-                // Rahatsız etme açıkken bildirimler adada çıkmaz; burada söylenir
+                // Rahatsız etme açıkken bildirimler açılmaz; burada söylenir
                 Rectangle {
                     id: dndRow
                     Layout.fillWidth: true
                     visible: QuickSettings.doNotDisturb
                     implicitHeight: 36
-                    radius: 12
-                    color: Colors.tile
+                    radius: 0
+                    color: "transparent"
+                    border.width: 1
+                    border.color: Colors.panelBorder
 
                     RowLayout {
                         anchors {
@@ -211,8 +213,10 @@ PanelWindow {
                     Layout.fillWidth: true
                     visible: Notifications.history.length === 0
                     implicitHeight: 84
-                    radius: 16
-                    color: Colors.tile
+                    radius: 0
+                    color: "transparent"
+                    border.width: 1
+                    border.color: Colors.panelBorder
 
                     ColumnLayout {
                         anchors.centerIn: parent
@@ -363,7 +367,7 @@ PanelWindow {
 
         implicitWidth: label.implicitWidth + 16
         implicitHeight: 24
-        radius: 12
+        radius: 0
         color: linkMouse.containsMouse ? Colors.hover : "transparent"
 
         Text {

@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
@@ -9,7 +8,7 @@ import qs.components
 import qs.services
 import qs.settings
 
-// Dock: ekranın altında ortada, menülerle aynı buzlu camdan.
+// Dock: ekranın altında ortada, alt kenara yapışık ince bir şerit; barla ve menülerle aynı panel.
 // Sırayla: sabitlenen uygulamalar | sabitlenmemiş açık uygulamalar | İndirilenler, çöp kutusu.
 //
 // Akıllı gizleme: o alandaki bir pencere dock'un yerine girince kayarak gizlenir;
@@ -137,7 +136,7 @@ PanelWindow {
         dragPoint = Qt.point(point.x - dragGrab.x, point.y - dragGrab.y);
 
         // Sürüklenen simgenin ortası dock'un hangi yuvasında (sabitlenenler soldan eşit aralıkla dizili)
-        const slot = Metrics.dockIconSize + Metrics.dockSpacing;
+        const slot = Metrics.dockCell + Metrics.dockSpacing;
         const local = row.mapFromItem(content, dragPoint.x, 0).x;
         const others = dragOrder.filter(key => key !== dragKey);
         const pinned = DockApps.pinnedKeys.includes(dragKey);
@@ -172,7 +171,7 @@ PanelWindow {
     function slotCenter(key) {
         let x = 0;
         for (const k of keys) {
-            const width = k.startsWith("sep:") ? Metrics.dockSeparatorWidth : Metrics.dockIconSize;
+            const width = k.startsWith("sep:") ? Metrics.dockSeparatorSize : Metrics.dockCell;
             if (k === key)
                 return row.mapToItem(content, x + width / 2, row.height / 2);
             x += width + Metrics.dockSpacing;
@@ -415,29 +414,17 @@ PanelWindow {
             }
         }
 
-        // Altında yumuşak gölge: dock'u duvar kâğıdından hafifçe ayırır (abartısız)
-        RectangularShadow {
-            anchors.fill: panel
-            radius: panel.radius
-            blur: 26
-            spread: -4
-            offset.y: 5
-            color: Colors.dockShadow
-        }
-
         Rectangle {
             id: panel
 
             anchors.horizontalCenter: parent.horizontalCenter
             y: root.shown ? root.height - Metrics.dockMargin - height : root.height + 6
-            width: row.implicitWidth + Metrics.dockPadding * 2
+            width: row.implicitWidth + 2
             height: Metrics.dockHeight
             radius: Metrics.dockRadius
             color: Colors.glass
             border.width: 1
             border.color: Colors.panelBorder
-
-            GlassEdge {}
 
             Behavior on y {
                 NumberAnimation {
@@ -455,7 +442,8 @@ PanelWindow {
             Row {
                 id: row
 
-                anchors.centerIn: parent
+                x: 1
+                y: 1
                 spacing: Metrics.dockSpacing
 
                 // Uygulama açılınca yeni simge belirir, ötekiler kayarak yer açar
@@ -554,7 +542,7 @@ PanelWindow {
             y: panel.y - height - 8
             width: labelText.implicitWidth + 20
             height: 26
-            radius: 8
+            radius: 0
             color: Colors.tooltip
             border.width: 1
             border.color: Colors.panelBorder

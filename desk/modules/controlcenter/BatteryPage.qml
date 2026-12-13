@@ -52,13 +52,13 @@ ColumnLayout {
                 Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 8
-                    radius: 4
+                    radius: 0
                     color: Colors.sliderTrack
 
                     Rectangle {
                         width: parent.width * Math.max(0, Math.min(1, BatteryStatus.level))
                         height: parent.height
-                        radius: 4
+                        radius: 0
                         color: BatteryStatus.charging ? Colors.accent : BatteryStatus.level < 0.15 ? Colors.microphone : Colors.sliderFill
                     }
                 }

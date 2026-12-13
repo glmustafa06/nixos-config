@@ -125,14 +125,24 @@ ColumnLayout {
                 Rectangle {
                     implicitWidth: 40
                     implicitHeight: 40
-                    radius: 20
-                    color: root.connected ? Colors.accent : Colors.circleOff
+                    radius: 0
+                    color: "transparent"
+                    border.width: 1
+                    border.color: Colors.panelBorder
 
                     WifiIcon {
                         anchors.centerIn: parent
                         size: 20
                         strength: root.network?.signalStrength ?? 0
-                        color: root.connected ? Colors.accentForeground : Colors.circleOffIcon
+                        color: Colors.text
+                    }
+                    Lamp {
+                        anchors {
+                            top: parent.top
+                            right: parent.right
+                            margins: 4
+                        }
+                        visible: root.connected
                     }
                 }
 

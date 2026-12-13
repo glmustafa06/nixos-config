@@ -14,8 +14,8 @@ SettingsPage {
         SliderRow {
             title: "Simge boyu"
             setting: "dock.iconSize"
-            from: 36
-            to: 64
+            from: 24
+            to: 48
             stepSize: 2
             format: v => v + " px"
         }
@@ -45,7 +45,7 @@ SettingsPage {
             setting: "dock.badges"
         }
         SwitchRow {
-            title: "Açık uygulamaların noktası"
+            title: "Açık uygulamaların işareti"
             setting: "dock.indicators"
         }
     }

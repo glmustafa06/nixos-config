@@ -1,0 +1,194 @@
+/* desk: scripts/apps_theme.py üretir (duvar kâğıdı değişince); elle değiştirme. */
+@define-color accent_color {{accent}};
+@define-color accent_bg_color {{accent}};
+@define-color accent_fg_color {{accent_fg}};
+@define-color window_bg_color #161514;
+@define-color window_fg_color #ece8e0;
+@define-color view_bg_color #121110;
+@define-color view_fg_color #ece8e0;
+@define-color headerbar_bg_color #161514;
+@define-color headerbar_fg_color #ece8e0;
+@define-color headerbar_border_color #302e2b;
+@define-color headerbar_backdrop_color #151413;
+@define-color headerbar_shade_color #302e2b;
+@define-color card_bg_color #161514;
+@define-color card_fg_color #ece8e0;
+@define-color popover_bg_color #161514;
+@define-color popover_fg_color #ece8e0;
+@define-color dialog_bg_color #161514;
+@define-color dialog_fg_color #ece8e0;
+@define-color sidebar_bg_color #161514;
+@define-color sidebar_fg_color #ece8e0;
+@define-color theme_bg_color #161514;
+@define-color theme_fg_color #ece8e0;
+@define-color theme_base_color #121110;
+@define-color theme_text_color #ece8e0;
+@define-color theme_selected_bg_color #2a2825;
+@define-color theme_selected_fg_color #ece8e0;
+@define-color borders #302e2b;
+
+* {
+    border-radius: 0;
+}
+
+radio {
+    border-radius: 9999px;
+}
+
+window.csd,
+window.solid-csd,
+decoration {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+headerbar,
+.titlebar {
+    background: #161514;
+    border-bottom: 1px solid #302e2b;
+    box-shadow: none;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #302e2b;
+    box-shadow: none;
+}
+
+button:hover {
+    background: #22201d;
+}
+
+button:active,
+button:checked {
+    background: #2a2825;
+}
+
+button.flat,
+headerbar button,
+.path-bar button {
+    border-color: transparent;
+}
+
+.path-bar button:checked {
+    background: transparent;
+    box-shadow: inset 0 -2px @accent_color;
+}
+
+button.suggested-action {
+    background: @accent_bg_color;
+    color: @accent_fg_color;
+    border-color: @accent_bg_color;
+}
+
+button.destructive-action {
+    background: rgba(255, 102, 89, 0.10);
+    color: #ffcdc7;
+    border-color: transparent;
+}
+
+entry,
+spinbutton:not(.vertical) {
+    background: #0f0e0d;
+    border: 1px solid #302e2b;
+    box-shadow: none;
+}
+
+entry:focus,
+spinbutton:focus {
+    border-color: @accent_color;
+}
+
+row:selected,
+flowboxchild:selected,
+iconview:selected,
+.view:selected {
+    background: #2a2825;
+    color: #ece8e0;
+}
+
+row:selected {
+    box-shadow: inset 3px 0 @accent_color;
+}
+
+menu,
+.menu,
+.context-menu,
+popover.background,
+tooltip.background {
+    background: #161514;
+    border: 1px solid #302e2b;
+    box-shadow: none;
+}
+
+menuitem:hover,
+modelbutton:hover {
+    background: #2a2825;
+}
+
+notebook > header tab:checked {
+    box-shadow: inset 0 -2px @accent_color;
+}
+
+scrollbar {
+    background: transparent;
+    border: none;
+}
+
+scrollbar slider {
+    background: #3a3835;
+    border: none;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover {
+    background: #4a4743;
+}
+
+switch {
+    background: transparent;
+    border: 1px solid #302e2b;
+}
+
+switch:checked {
+    background: transparent;
+    border-color: @accent_color;
+}
+
+switch slider {
+    background: #8c877e;
+    border: none;
+    box-shadow: none;
+}
+
+switch:checked slider {
+    background: @accent_color;
+}
+
+check {
+    border: 1px solid #302e2b;
+}
+
+check:checked {
+    background: @accent_bg_color;
+    color: @accent_fg_color;
+}
+
+progressbar trough,
+scale trough {
+    background: #302e2b;
+    border: none;
+}
+
+progressbar progress,
+scale highlight {
+    background: @accent_color;
+    border: none;
+}
+
+scale slider {
+    background: #d3cec5;
+    border: none;
+    box-shadow: none;
+}

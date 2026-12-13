@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 import qs.components
 
-// Küçük yuvarlak köşeli düğme ("Değiştir…", "Sıfırla"). danger: kırmızı yazı (sıfırlama gibi).
+// Küçük düğme ("Değiştir…", "Sıfırla"). danger: kırmızı yazı (sıfırlama gibi).
 Rectangle {
     id: root
 
@@ -13,8 +13,10 @@ Rectangle {
 
     implicitWidth: content.implicitWidth + 24
     implicitHeight: 28
-    radius: 8
-    color: danger ? (mouse.containsMouse ? Colors.dangerFillHover : Colors.dangerFill) : (mouse.containsMouse ? Colors.segmentSelected : Colors.circleOff)
+    radius: 0
+    color: danger ? (mouse.containsMouse ? Colors.dangerFillHover : Colors.dangerFill) : (mouse.containsMouse ? Colors.tile : "transparent")
+    border.width: danger ? 0 : 1
+    border.color: Colors.panelBorder
     opacity: enabled ? 1 : 0.45
 
     Behavior on color {

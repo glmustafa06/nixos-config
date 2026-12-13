@@ -63,7 +63,7 @@ SettingsPage {
                     fill: parent
                     margins: 10
                 }
-                radius: 9
+                radius: 0
                 color: Colors.barDarkBackground
                 border.width: 1
                 border.color: Colors.panelBorder
@@ -98,7 +98,7 @@ SettingsPage {
                                 x: 0
                                 width: glyph.implicitWidth + 16
                                 height: parent.height
-                                radius: 7
+                                radius: 0
                                 color: Colors.segmentSelected
                             }
                             BarGlyph {
@@ -162,7 +162,7 @@ SettingsPage {
                         anchors.fill: parent
                         anchors.margins: 2
                         visible: itemRow.dragging
-                        radius: 10
+                        radius: 0
                         color: Colors.settingsBackground
                         border.width: 1
                         border.color: Colors.panelBorder
@@ -232,7 +232,7 @@ SettingsPage {
                         }
                         width: 30
                         height: 26
-                        radius: 7
+                        radius: 0
                         color: Colors.segment
 
                         BarGlyph {

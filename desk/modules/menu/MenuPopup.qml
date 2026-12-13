@@ -70,7 +70,7 @@ PanelWindow {
     implicitHeight: panel.implicitHeight
 
     // Ekranın sol üst köşesine göre yerleşir; barın ayırdığı alanı yok sayar,
-    // her şeyin üstünde durur (ada dahil), pencereleri itmez.
+    // her şeyin üstünde durur, pencereleri itmez.
     screen: controller?.screen ?? null
     anchors {
         top: true

@@ -28,7 +28,10 @@ Item {
     opacity: enabled ? 1 : 0.42
 
     Rectangle {
-        anchors.fill: parent
+        anchors {
+            fill: parent
+            bottomMargin: 1
+        }
         radius: Metrics.radiusSmall
         color: root.active || mouse.containsMouse ? Colors.barHover : "transparent"
 

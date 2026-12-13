@@ -13,13 +13,13 @@ import qs.settings
 //               alan sürükle, pencereye tıkla ya da bütün ekran; altta araç çubuğu
 //               (görüntü/kayıt, alan/pencere/ekran, bekleme süresi, kayıtta ses)
 //   Shift+Print bütün ekran hemen
-//   Print       kayıt sürerken: kaydı durdurur (adadaki kırmızı noktaya tıklamak da)
+//   Print       kayıt sürerken: kaydı durdurur (bardaki kırmızı noktaya tıklamak da)
 //
 // Görüntü: Resimler/Ekran görüntüleri'ne kaydedilir ve panoya kopyalanır; sağ altta küçük önizleme
 // çıkar (ShotPreview.qml). Önizlemeye tıklayınca Satty'de düzenlenir (ok, yazı, bulanıklaştırma).
 // Pencere görüntüsünün köşeleri saydam yuvarlatılır (pencerenin kendi köşesi gibi).
 // Kayıt: Videolar/Ekran kayıtları'na; gpu-screen-recorder (ekran kartında kodlar, pili az yorar),
-// başlatamazsa wf-recorder. Kayıt sürerken adada kırmızı nokta ve süre.
+// başlatamazsa wf-recorder. Kayıt sürerken barda kırmızı nokta ve süre.
 //
 // Kesip kaydetme scripts/capture.sh'te (grim, ImageMagick, wl-copy).
 Singleton {
@@ -49,7 +49,7 @@ Singleton {
     property string frozen: ""        // donmuş ekranın dosyası
     property int serial: 0
 
-    property int countdown: 0         // bekleme sırasında kalan saniye (adada görünür)
+    property int countdown: 0         // bekleme sırasında kalan saniye (barda görünür)
     // Pencere görüntüsünün köşesi: Hyprland'deki pencere köşesiyle aynı (hypr/config/appearance.lua → rounding)
     // Pencere çekiminde köşeler Hyprland'deki gibi yuvarlak (Ayarlar → Pencereler → Köşeler)
     readonly property int windowRadius: Settings.s.windows.rounding
@@ -63,7 +63,7 @@ Singleton {
 
     // Kayıt
     property real recordStart: 0
-    property int elapsed: 0           // saniye (adada)
+    property int elapsed: 0           // saniye (barda)
     property string recordFile: ""
     property string recorderName: ""  // gpu-screen-recorder ya da wf-recorder
     property var recordArgs: null     // yedeğe geçerken yeniden kullanılır
@@ -218,7 +218,7 @@ Singleton {
             root.countdown -= 1;
             if (root.countdown <= 0) {
                 stop();
-                // Ada bekleme göstergesini bıraksın, sonra çek
+                // Bar bekleme göstergesini bıraksın, sonra çek
                 root.phase = "capturing";
                 goTimer.restart();
             }

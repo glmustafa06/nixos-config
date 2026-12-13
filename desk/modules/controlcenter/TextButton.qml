@@ -16,15 +16,17 @@ Rectangle {
 
     implicitWidth: label.implicitWidth + 26
     implicitHeight: 32
-    radius: 9
+    radius: 0
     opacity: enabled_ ? 1 : 0.45
     color: {
         if (accent)
             return mouse.containsMouse ? Colors.accentHover : Colors.accent;
         if (danger)
             return mouse.containsMouse ? Colors.dangerFillHover : Colors.dangerFill;
-        return mouse.containsMouse ? Colors.buttonHover : Colors.button;
+        return mouse.containsMouse ? Colors.tile : "transparent";
     }
+    border.width: accent || danger ? 0 : 1
+    border.color: Colors.panelBorder
 
     Text {
         id: label

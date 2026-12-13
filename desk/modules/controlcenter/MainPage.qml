@@ -5,13 +5,11 @@ import qs.theme
 import qs.components
 import qs.services
 
-// Kontrol merkezinin ana sayfası (tasarım resmi 3'teki düzen)
+// Kontrol merkezinin ana sayfası: ince çizgili ızgara
 ColumnLayout {
     id: root
 
     required property var center   // ControlCenter: sayfa değiştirmek ve kapatmak için
-
-    readonly property real half: (width - spacing) / 2
 
     spacing: 10
 
@@ -25,7 +23,7 @@ ColumnLayout {
         Rectangle {
             implicitWidth: 7
             implicitHeight: 7
-            radius: 3.5
+            radius: 0
             color: Colors.microphone
         }
         Text {
@@ -45,359 +43,361 @@ ColumnLayout {
         }
     }
 
-    // --- Üst kısım: bağlantılar solda; rahatsız etme, gece ışığı, pano sağda
-    RowLayout {
+    Rectangle {
         Layout.fillWidth: true
-        spacing: 10
+        implicitHeight: grid.implicitHeight + 2
+        color: "transparent"
+        border.width: 1
+        border.color: Colors.panelBorder
 
-        Tile {
-            id: connections
-            Layout.preferredWidth: root.half
+        ColumnLayout {
+            id: grid
 
-            ColumnLayout {
-                width: parent.width
-                spacing: 12
+            anchors {
+                left: parent.left
+                right: parent.right
+                top: parent.top
+                margins: 1
+            }
+            spacing: 0
 
-                ToggleRow {
-                    Layout.fillWidth: true
+            CellRow {
+                Cell {
                     icon: NetworkStatus.wifiEnabled ? "wifi" : "wifi-off"
                     on: NetworkStatus.wifiEnabled
                     title: "Wi-Fi"
                     subtitle: NetworkStatus.summary
-                    onToggled: NetworkStatus.setWifiEnabled(!NetworkStatus.wifiEnabled)
+                    hasDetails: true
+                    onClicked: NetworkStatus.setWifiEnabled(!NetworkStatus.wifiEnabled)
                     onOpened: root.center.show("wifi")
                 }
-                ToggleRow {
-                    Layout.fillWidth: true
+                VLine {}
+                Cell {
                     icon: BluetoothStatus.enabled ? "bluetooth" : "bluetooth-off"
                     on: BluetoothStatus.enabled
                     title: "Bluetooth"
                     subtitle: BluetoothStatus.summary
-                    onToggled: BluetoothStatus.setEnabled(!BluetoothStatus.enabled)
+                    hasDetails: true
+                    onClicked: BluetoothStatus.setEnabled(!BluetoothStatus.enabled)
                     onOpened: root.center.show("bluetooth")
                 }
-                ToggleRow {
-                    Layout.fillWidth: true
+            }
+            HLine {}
+            CellRow {
+                Cell {
                     icon: PowerMode.modes.find(m => m.profile === PowerMode.profile)?.icon ?? "zap"
                     on: PowerMode.profile !== PowerProfile.Balanced
                     title: "Güç modu"
                     subtitle: PowerMode.name
-                    onToggled: root.center.show("battery")
-                    onOpened: root.center.show("battery")
+                    onClicked: root.center.show("battery")
                 }
-            }
-        }
-
-        ColumnLayout {
-            Layout.preferredWidth: root.half
-            Layout.preferredHeight: connections.implicitHeight
-            spacing: 10
-
-            Tile {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-
-                ToggleRow {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: parent.width
+                VLine {}
+                Cell {
                     icon: "moon"
                     on: QuickSettings.doNotDisturb
                     title: "Rahatsız etme"
                     subtitle: QuickSettings.doNotDisturb ? "Açık" : "Kapalı"
-                    onToggled: QuickSettings.setDoNotDisturb(!QuickSettings.doNotDisturb)
-                    onOpened: QuickSettings.setDoNotDisturb(!QuickSettings.doNotDisturb)
+                    onClicked: QuickSettings.setDoNotDisturb(!QuickSettings.doNotDisturb)
                 }
             }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 10
-
-                SmallTile {
+            HLine {}
+            CellRow {
+                Cell {
                     icon: "sun-medium"
-                    label: "Gece ışığı"
                     on: QuickSettings.nightLight
+                    title: "Gece ışığı"
+                    subtitle: QuickSettings.nightLight ? "Açık" : "Kapalı"
                     onClicked: QuickSettings.setNightLight(!QuickSettings.nightLight)
                 }
-                SmallTile {
+                VLine {}
+                Cell {
                     icon: "clipboard-list"
-                    label: "Pano"
+                    lamp: false
+                    title: "Pano"
+                    subtitle: "Super V"
                     onClicked: {
                         root.center.close();
                         Ui.clipboardRequested();
                     }
                 }
             }
-        }
-    }
+            HLine {}
 
-    // --- Ekran parlaklığı
-    Tile {
-        Layout.fillWidth: true
-        visible: Brightness.available
-        padding: 14
-
-        ColumnLayout {
-            width: parent.width
-            spacing: 10
-
-            Text {
-                text: "Ekran"
-                color: Colors.text
-                font.family: Typography.family
-                font.pixelSize: 13
-                font.weight: Font.DemiBold
-            }
-            Slider {
+            // --- Ekran parlaklığı
+            ColumnLayout {
                 Layout.fillWidth: true
-                icon: "sun-medium"
-                value: Brightness.level
-                onMoved: value => Brightness.set(value)
-            }
-        }
-    }
-
-    // --- Ses: başlıkta çıkış aygıtı (tıklayınca aygıt listesi)
-    Tile {
-        Layout.fillWidth: true
-        padding: 14
-
-        ColumnLayout {
-            width: parent.width
-            spacing: 10
-
-            RowLayout {
-                Layout.fillWidth: true
+                Layout.margins: 12
+                visible: Brightness.available
                 spacing: 6
 
-                Text {
+                Legend {
+                    text: "Ekran"
+                }
+                Slider {
                     Layout.fillWidth: true
-                    text: "Ses"
-                    color: Colors.text
-                    font.family: Typography.family
-                    font.pixelSize: 13
-                    font.weight: Font.DemiBold
+                    icon: "sun-medium"
+                    value: Brightness.level
+                    onMoved: value => Brightness.set(value)
+                }
+            }
+            HLine {
+                visible: Brightness.available
+            }
+
+            // --- Ses: başlıkta çıkış aygıtı (tıklayınca aygıt listesi)
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.margins: 12
+                spacing: 6
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 6
+
+                    Legend {
+                        Layout.fillWidth: true
+                        text: "Ses"
+                    }
+
+                    Item {
+                        implicitWidth: outputRow.implicitWidth
+                        implicitHeight: outputRow.implicitHeight
+
+                        RowLayout {
+                            id: outputRow
+                            spacing: 4
+
+                            Icon {
+                                name: /head/i.test(AudioStatus.outputName) ? "headphones" : "speaker"
+                                size: 13
+                                color: outputMouse.containsMouse ? Colors.text : Colors.textMuted
+                            }
+                            Text {
+                                Layout.maximumWidth: 210
+                                text: AudioStatus.outputName
+                                color: outputMouse.containsMouse ? Colors.text : Colors.textMuted
+                                font.family: Typography.family
+                                font.pixelSize: Typography.small
+                                elide: Text.ElideRight
+                            }
+                            Icon {
+                                name: "chevron-right"
+                                size: 13
+                                color: outputMouse.containsMouse ? Colors.text : Colors.textMuted
+                            }
+                        }
+
+                        MouseArea {
+                            id: outputMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.center.show("sound")
+                        }
+                    }
                 }
 
-                Item {
-                    implicitWidth: outputRow.implicitWidth
-                    implicitHeight: outputRow.implicitHeight
+                Slider {
+                    Layout.fillWidth: true
+                    icon: AudioStatus.icon
+                    value: AudioStatus.muted ? 0 : AudioStatus.volume
+                    onMoved: value => AudioStatus.setVolume(value)
+                }
+            }
 
-                    RowLayout {
-                        id: outputRow
-                        spacing: 4
+            // --- Çalan müzik
+            HLine {
+                visible: Media.active
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                visible: Media.active
+                spacing: 0
 
-                        Icon {
-                            name: /head/i.test(AudioStatus.outputName) ? "headphones" : "speaker"
-                            size: 13
-                            color: outputMouse.containsMouse ? Colors.text : Colors.textMuted
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.margins: 8
+                    spacing: 10
+
+                    AlbumArt {
+                        size: 36
+                        source: Media.artUrl
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 1
+
+                        Text {
+                            Layout.fillWidth: true
+                            text: Media.title
+                            color: Colors.text
+                            font.family: Typography.family
+                            font.pixelSize: 13
+                            font.weight: Font.DemiBold
+                            elide: Text.ElideRight
                         }
                         Text {
-                            Layout.maximumWidth: 210
-                            text: AudioStatus.outputName
-                            color: outputMouse.containsMouse ? Colors.text : Colors.textMuted
+                            Layout.fillWidth: true
+                            text: Media.artist
+                            color: Colors.textMuted
                             font.family: Typography.family
                             font.pixelSize: Typography.small
                             elide: Text.ElideRight
                         }
-                        Icon {
-                            name: "chevron-right"
-                            size: 13
-                            color: outputMouse.containsMouse ? Colors.text : Colors.textMuted
+                    }
+                }
+                VLine {}
+                Key {
+                    icon: "skip-back"
+                    filled: true
+                    onClicked: Media.previous()
+                }
+                VLine {}
+                Key {
+                    icon: Media.playing ? "pause" : "play"
+                    filled: true
+                    onClicked: Media.togglePlaying()
+                }
+                VLine {}
+                Key {
+                    icon: "skip-forward"
+                    filled: true
+                    onClicked: Media.next()
+                }
+            }
+
+            // --- Alt satır: pil, duvar kâğıdı, ayarlar, güç
+            HLine {}
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 0
+
+                Item {
+                    Layout.fillWidth: true
+                    implicitHeight: 40
+
+                    Rectangle {
+                        anchors.fill: parent
+                        color: batteryMouse.containsMouse ? Colors.tile : "transparent"
+                    }
+                    RowLayout {
+                        anchors {
+                            left: parent.left
+                            leftMargin: 12
+                            right: parent.right
+                            rightMargin: 8
+                            verticalCenter: parent.verticalCenter
+                        }
+                        spacing: 9
+
+                        BatteryIcon {
+                            visible: BatteryStatus.present
+                            level: BatteryStatus.level
+                            charging: BatteryStatus.charging
+                            color: Colors.text
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            text: BatteryStatus.summary
+                            color: batteryMouse.containsMouse ? Colors.text : Colors.footerText
+                            font.family: Typography.family
+                            font.pixelSize: Typography.small
+                            elide: Text.ElideRight
                         }
                     }
-
                     MouseArea {
-                        id: outputMouse
+                        id: batteryMouse
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: root.center.show("sound")
+                        onClicked: root.center.show("battery")
                     }
                 }
-            }
-
-            Slider {
-                Layout.fillWidth: true
-                icon: AudioStatus.icon
-                value: AudioStatus.muted ? 0 : AudioStatus.volume
-                onMoved: value => AudioStatus.setVolume(value)
-            }
-        }
-    }
-
-    // --- Çalan müzik
-    Tile {
-        Layout.fillWidth: true
-        visible: Media.active
-        padding: 10
-
-        RowLayout {
-            width: parent.width
-            spacing: 12
-
-            AlbumArt {
-                size: 46
-                source: Media.artUrl
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 1
-
-                Text {
-                    Layout.fillWidth: true
-                    text: Media.title
-                    color: Colors.text
-                    font.family: Typography.family
-                    font.pixelSize: Typography.body
-                    font.weight: Font.DemiBold
-                    elide: Text.ElideRight
+                VLine {}
+                Key {
+                    icon: "image"
+                    onClicked: {
+                        root.center.close();
+                        Ui.wallpaperRequested();
+                    }
                 }
-                Text {
-                    Layout.fillWidth: true
-                    text: Media.artist
-                    color: Colors.textMuted
-                    font.family: Typography.family
-                    font.pixelSize: Typography.small
-                    elide: Text.ElideRight
+                VLine {}
+                Key {
+                    icon: "settings"
+                    onClicked: {
+                        root.center.close();
+                        Ui.openSettings("");
+                    }
+                }
+                VLine {}
+                Key {
+                    icon: "power"
+                    onClicked: root.center.show("session")
                 }
             }
-
-            MediaButton {
-                icon: "skip-back"
-                onClicked: Media.previous()
-            }
-            MediaButton {
-                icon: Media.playing ? "pause" : "play"
-                iconSize: 18
-                onClicked: Media.togglePlaying()
-            }
-            MediaButton {
-                icon: "skip-forward"
-                onClicked: Media.next()
-            }
         }
     }
 
-    // --- Alt satır: pil, ayarlar, güç
-    RowLayout {
+    component CellRow: RowLayout {
         Layout.fillWidth: true
-        Layout.leftMargin: 6
-        Layout.rightMargin: 2
-        spacing: 8
-
-        // Tıklayınca pil sayfası
-        Text {
-            Layout.fillWidth: true
-            text: BatteryStatus.summary
-            color: batteryMouse.containsMouse ? Colors.text : Colors.footerText
-            font.family: Typography.family
-            font.pixelSize: Typography.small
-            elide: Text.ElideRight
-
-            MouseArea {
-                id: batteryMouse
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: root.center.show("battery")
-            }
-        }
-        // Duvar kâğıdı seçici
-        CircleButton {
-            icon: "image"
-            size: 32
-            iconSize: 16
-            onClicked: {
-                root.center.close();
-                Ui.wallpaperRequested();
-            }
-        }
-        // Ayarlar penceresi
-        CircleButton {
-            icon: "settings"
-            size: 32
-            iconSize: 16
-            onClicked: {
-                root.center.close();
-                Ui.openSettings("");
-            }
-        }
-        CircleButton {
-            icon: "power"
-            size: 32
-            iconSize: 16
-            onClicked: root.center.show("session")
-        }
+        spacing: 0
     }
 
-    // Küçük kare kutu: simge ve altında kısa yazı (gece ışığı, pano)
-    component SmallTile: Tile {
-        id: tile
+    component Cell: ToggleCell {
+        Layout.fillWidth: true
+        Layout.preferredWidth: 1
+    }
+
+    component HLine: Rectangle {
+        Layout.fillWidth: true
+        implicitHeight: 1
+        color: Colors.panelBorder
+    }
+
+    component VLine: Rectangle {
+        Layout.fillHeight: true
+        implicitWidth: 1
+        color: Colors.panelBorder
+    }
+
+    component Legend: Text {
+        color: Colors.textFaint
+        font.family: Typography.mono
+        font.pixelSize: 11
+        font.letterSpacing: 1.2
+        font.capitalization: Font.AllUppercase
+    }
+
+    component Key: Item {
+        id: key
 
         property string icon
-        property string label
-        property bool on: false
-
-        // İki kutu eşit genişlikte
-        Layout.fillWidth: true
-        Layout.preferredWidth: 50
-        Layout.preferredHeight: 60
-        padding: 0
-        clickable: true
-        highlighted: on
-
-        ColumnLayout {
-            anchors.centerIn: parent
-            spacing: 5
-
-            Icon {
-                Layout.alignment: Qt.AlignHCenter
-                name: tile.icon
-                size: 19
-                strokeWidth: 2.2
-                color: tile.on ? Colors.accentForeground : Colors.text
-            }
-            Text {
-                Layout.alignment: Qt.AlignHCenter
-                text: tile.label
-                color: tile.on ? Colors.accentForeground : Colors.text
-                font.family: Typography.family
-                font.pixelSize: Typography.small
-                font.weight: Font.DemiBold
-            }
-        }
-    }
-
-    // Oynatma düğmesi (dolgulu simge, üstüne gelince hafif zemin)
-    component MediaButton: Rectangle {
-        id: button
-
-        property string icon
-        property real iconSize: 16
+        property bool filled: false
         signal clicked
 
-        implicitWidth: 32
-        implicitHeight: 32
-        radius: 16
-        color: buttonMouse.containsMouse ? Colors.hover : "transparent"
+        Layout.fillHeight: true
+        implicitWidth: 40
+        implicitHeight: 40
 
+        Rectangle {
+            anchors.fill: parent
+            color: keyMouse.containsMouse ? Colors.tile : "transparent"
+        }
         Icon {
             anchors.centerIn: parent
-            name: button.icon
-            size: button.iconSize
+            name: key.icon
+            size: 16
             strokeWidth: 2
             color: Colors.text
-            fill: Colors.text
+            fill: key.filled ? Colors.text : "transparent"
         }
-
         MouseArea {
-            id: buttonMouse
+            id: keyMouse
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: button.clicked()
+            onClicked: key.clicked()
         }
     }
 }

@@ -29,7 +29,7 @@ local INPUT_KEYS = {
 function desk.apply_settings(s)
     local previous = desk.applied or {}
     local config = {
-        general = { gaps_in = s.gaps_in, gaps_out = s.gaps_out },
+        general = { gaps_in = s.gaps_in, gaps_out = s.gaps_out, border_size = s.border_size },
         decoration = {
             rounding = s.rounding,
             dim_inactive = s.dim_inactive,
@@ -63,5 +63,9 @@ function desk.apply_settings(s)
     end
 
     hl.config(config)
+    hl.config({
+        ["general.col.active_border"] = s.active_border,
+        ["general.col.inactive_border"] = s.inactive_border,
+    })
     desk.applied = s
 end

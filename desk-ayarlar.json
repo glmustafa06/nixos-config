@@ -4,7 +4,8 @@
     "batteryPercent": false
   },
   "dock": {
-    "pinned": ["kitty", "zen", "code", "spotify", "md.obsidian.Obsidian", "vlc", "onlyoffice-desktopeditors", "com.github.wwmm.easyeffects", "nvidia-settings", "org.kde.dolphin", "obsidian"]
+    "pinned": ["kitty", "zen", "code", "spotify", "md.obsidian.Obsidian", "vlc", "onlyoffice-desktopeditors", "com.github.wwmm.easyeffects", "nvidia-settings", "org.kde.dolphin"],
+    "iconSize": 38
   },
   "input": {
     "layouts": ["tr", "us"]

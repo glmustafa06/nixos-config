@@ -32,7 +32,7 @@ ColumnLayout {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: 32
-            radius: 9
+            radius: 0
             color: Colors.field
             border.width: 1
             border.color: input.activeFocus ? Colors.accent : Colors.panelBorder
@@ -70,7 +70,7 @@ ColumnLayout {
         Rectangle {
             implicitWidth: label.implicitWidth + 24
             implicitHeight: 32
-            radius: 9
+            radius: 0
             color: input.text.length >= 8 ? Colors.accent : Colors.circleOff
 
             Text {

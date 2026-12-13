@@ -90,7 +90,7 @@ SettingsPage {
 
         Rectangle {
             anchors.fill: parent
-            radius: width / 2
+            radius: 0
             color: "transparent"
             border.width: 2
             border.color: swatch.selected ? Colors.selectionRing : "transparent"
@@ -99,7 +99,7 @@ SettingsPage {
             anchors.centerIn: parent
             width: 18
             height: 18
-            radius: 9
+            radius: 0
             color: swatch.swatchColor
             scale: swatchMouse.containsMouse && !swatch.selected ? 1.1 : 1
 
@@ -138,7 +138,7 @@ SettingsPage {
         z: 10
         width: tipLabel.implicitWidth + 12
         height: tipLabel.implicitHeight + 6
-        radius: 6
+        radius: 0
         color: Colors.tooltip
         border.width: 1
         border.color: Colors.panelBorder

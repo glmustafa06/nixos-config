@@ -188,7 +188,7 @@ PanelWindow {
         y: Math.min(root.height - height - 8, root.selection.y + root.selection.height + 8)
         width: sizeText.implicitWidth + 16
         height: 24
-        radius: 8
+        radius: 0
         color: Colors.tooltip
         border.width: 1
         border.color: Colors.panelBorder
@@ -198,7 +198,7 @@ PanelWindow {
             anchors.centerIn: parent
             text: `${Math.round(root.selection.width)} × ${Math.round(root.selection.height)}`
             color: Colors.text
-            font.family: Typography.family
+            font.family: Typography.mono
             font.pixelSize: Typography.small
             font.weight: Font.Medium
             font.features: {
@@ -292,7 +292,7 @@ PanelWindow {
             Layout.alignment: Qt.AlignHCenter
             implicitWidth: hint.implicitWidth + 20
             implicitHeight: 26
-            radius: 13
+            radius: 0
             color: Colors.tooltip
 
             Text {
@@ -311,12 +311,10 @@ PanelWindow {
             Layout.alignment: Qt.AlignHCenter
             implicitWidth: tools.implicitWidth + 12
             implicitHeight: 48
-            radius: 16
+            radius: 0
             color: Colors.tooltip
             border.width: 1
             border.color: Colors.panelBorder
-
-            GlassEdge {}
 
             // Fare çubuğun üstündeyken seçim başlamasın
             MouseArea {
@@ -405,16 +403,24 @@ PanelWindow {
         property bool primary: false
         signal clicked
 
-        readonly property bool lit: selected || primary
+        readonly property bool lit: primary
         readonly property color foreground: lit ? Colors.accentForeground : Colors.text
 
         implicitHeight: 36
         implicitWidth: content.implicitWidth + (label !== "" ? 22 : 16)
-        radius: 10
-        color: lit ? (buttonMouse.containsMouse ? Colors.accentHover : Colors.accent) : buttonMouse.containsMouse ? Colors.hover : "transparent"
+        radius: 0
+        color: lit ? (buttonMouse.containsMouse ? Colors.accentHover : Colors.accent) : buttonMouse.containsMouse ? Colors.hover : selected ? Colors.tile : "transparent"
 
         Behavior on color {
             ColorAnimation { duration: Metrics.durationFast }
+        }
+
+        Rectangle {
+            visible: button.selected && !button.primary
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 2
+            color: Colors.accent
         }
 
         Row {
@@ -459,7 +465,7 @@ PanelWindow {
             }
             width: tipText.implicitWidth + 16
             height: 24
-            radius: 8
+            radius: 0
             color: Colors.tooltip
             border.width: 1
             border.color: Colors.panelBorder

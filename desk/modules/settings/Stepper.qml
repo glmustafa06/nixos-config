@@ -62,8 +62,10 @@ Row {
 
         width: 26
         height: 26
-        radius: 13
-        color: mouse.containsMouse && active ? Colors.segmentSelected : Colors.segment
+        radius: 0
+        color: mouse.containsMouse && active ? Colors.tile : "transparent"
+        border.width: 1
+        border.color: Colors.panelBorder
         opacity: active ? 1 : 0.4
 
         Icon {

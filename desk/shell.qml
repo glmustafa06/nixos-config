@@ -1,4 +1,4 @@
-//@ pragma IconTheme Colloid-Dark
+//@ pragma IconTheme Colloid-Grey-Gruvbox-Dark
 //@ pragma AppId desk-settings
 // desk — giriş noktası
 // Uygulama simgeleri Colloid temasından (home.nix → colloid-icon-theme). Tema kurulu değilse

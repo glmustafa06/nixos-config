@@ -63,7 +63,7 @@ Item {
         y: flick.visibleArea.yPosition * flick.height
         width: 4
         height: Math.max(24, flick.visibleArea.heightRatio * flick.height)
-        radius: 2
+        radius: 0
         color: Colors.scrollIndicator
         opacity: flick.moving ? 1 : 0.5
 

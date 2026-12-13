@@ -38,7 +38,7 @@ FloatingWindow {
         { id: "windows", title: "Pencereler", icon: "app-window", group: 0, keywords: "boşluk köşe yuvarlak gölge karartma" },
         { id: "bar", title: "Üst bar", icon: "panel-top", group: 0, keywords: "simge sıra sırala saat tarih gün saniye pil yüzde menü koyu açık" },
         { id: "dock", title: "Dock", icon: "panel-bottom", group: 0, keywords: "simge boyut gizle rozet nokta sabitle çöp indirilenler" },
-        { id: "notifications", title: "Bildirimler", icon: "bell", group: 1, keywords: "rahatsız etme ada süre uygulama takvim hatırlatma sessiz" },
+        { id: "notifications", title: "Bildirimler", icon: "bell", group: 1, keywords: "rahatsız etme açılır kart süre uygulama takvim hatırlatma sessiz" },
         { id: "display", title: "Ekran", icon: "sun-medium", group: 1, keywords: "parlaklık gece ışığı sıcaklık zamanla monitör çözünürlük hz" },
         { id: "power", title: "Pil ve güç", icon: "battery-charging", group: 1, keywords: "pil koruma şarj güç modu boşta karart kilit uyku kapak tasarruf performans" },
         { id: "input", title: "Klavye ve fare", icon: "keyboard", group: 2, keywords: "düzen türkçe f q ingilizce tekrar fare işaretçi dokunmatik kaydırma tıklama odak" },
@@ -139,7 +139,7 @@ FloatingWindow {
                 }
                 width: 14
                 height: 14
-                radius: 7
+                radius: 0
                 color: closeMouse.containsMouse ? Colors.recordDot : Colors.circleOff
                 border.width: 1
                 border.color: Colors.panelBorder
@@ -216,8 +216,15 @@ FloatingWindow {
                                     bottom: parent.bottom
                                 }
                                 height: 34
-                                radius: 8
+                                radius: 0
                                 color: entry.selected ? Colors.sidebarSelected : entryMouse.containsMouse ? Colors.settingsRowHover : "transparent"
+
+                                Rectangle {
+                                    visible: entry.selected
+                                    width: 3
+                                    height: parent.height
+                                    color: Colors.accent
+                                }
 
                                 SectionIcon {
                                     id: entryIcon

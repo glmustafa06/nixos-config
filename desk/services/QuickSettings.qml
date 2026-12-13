@@ -46,7 +46,7 @@ Singleton {
     // ---------- Rahatsız etme ----------
     readonly property var notificationSettings: Settings.s.notifications
     readonly property bool quietScheduled: notificationSettings.quietSchedule && inWindow(notificationSettings.quietFrom, notificationSettings.quietTo, minuteOfDay)
-    // Bildirimler adada çıkmaz, merkezde birikir (Notifications.qml)
+    // Bildirimler açılmaz, merkezde birikir (Notifications.qml)
     readonly property bool doNotDisturb: (quietScheduled && nowMs >= store.quietSkipUntil) || store.doNotDisturb
 
     function setDoNotDisturb(on) {

@@ -53,8 +53,10 @@ Rectangle {
     readonly property var marked: Events.markedDays(year, monthIndex)
 
     implicitHeight: column.implicitHeight + 24
-    radius: 16
-    color: Colors.tile
+    radius: 0
+    color: "transparent"
+    border.width: 1
+    border.color: Colors.panelBorder
 
     ColumnLayout {
         id: column
@@ -84,7 +86,7 @@ Rectangle {
                 visible: !root.showingToday || root.selected.toDateString() !== root.today.toDateString()
                 implicitWidth: todayLabel.implicitWidth + 16
                 implicitHeight: 24
-                radius: 12
+                radius: 0
                 color: todayMouse.containsMouse ? Colors.hover : "transparent"
 
                 Text {
@@ -150,22 +152,28 @@ Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 30
 
-                    // Bugün dolu daire; seçili gün halka; üstüne gelince hafif zemin
+                    // Bugün altta vurgu çizgisi; seçili gün hafif zemin; üstüne gelince daha hafif zemin
                     Rectangle {
                         anchors.centerIn: parent
                         width: 28
                         height: 28
-                        radius: 14
-                        color: cell.isToday ? Colors.accent : dayMouse.containsMouse ? Colors.hover : "transparent"
-                        border.width: cell.isSelected && !cell.isToday ? 1.5 : 0
-                        border.color: Colors.accent
+                        radius: 0
+                        color: cell.isSelected ? Colors.hover : dayMouse.containsMouse ? Colors.tile : "transparent"
+
+                        Rectangle {
+                            visible: cell.isToday
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            height: 2
+                            color: Colors.accent
+                        }
                     }
                     Text {
                         anchors.centerIn: parent
                         text: cell.date.getDate()
-                        color: cell.isToday ? Colors.accentForeground : cell.inMonth ? Colors.text : Colors.textFaint
-                        font.family: Typography.family
-                        font.pixelSize: 13
+                        color: cell.inMonth ? Colors.text : Colors.textFaint
+                        font.family: Typography.mono
+                        font.pixelSize: 12
                         font.weight: cell.isToday ? Font.Bold : Font.Normal
                         font.features: {
                             "tnum": 1
@@ -181,8 +189,8 @@ Rectangle {
                         }
                         width: 4
                         height: 4
-                        radius: 2
-                        color: cell.isToday ? Colors.accentForeground : Colors.accent
+                        radius: 0
+                        color: Colors.accent
                     }
                     MouseArea {
                         id: dayMouse
@@ -199,7 +207,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.topMargin: 2
             implicitHeight: 1
-            color: Colors.menuSeparator
+            color: Colors.panelBorder
         }
 
         Agenda {
@@ -218,7 +226,7 @@ Rectangle {
 
         implicitWidth: 26
         implicitHeight: 26
-        radius: 13
+        radius: 0
         color: arrowMouse.containsMouse ? Colors.hover : "transparent"
 
         Icon {

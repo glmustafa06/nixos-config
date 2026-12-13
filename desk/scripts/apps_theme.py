@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uygulamaların renkleri desk'le aynı olsun: kitty ve Dolphin (Kvantum).
+"""Uygulamaların renkleri desk'le aynı olsun: kitty, Dolphin (Kvantum), GTK3 programları, Obsidian ve Zen.
 
     python3 scripts/apps_theme.py            # colors.sh sonunda kendiliğinden çalışır
 
@@ -16,6 +16,13 @@ okunur hâle getirilir (themelib.accent_from). Yazılanlar:
                                         aynı renklerle KDE renk şeması
   ~/.config/kdeglobals                 KDE programlarının stili (kvantum) ve renk şeması (Desk);
                                         dosyadaki başka ayarlara dokunulmaz.
+  ~/.config/gtk-3.0/desk.css           GTK3 programları (theme/gtk/desk.css.in); gtk.css'in başına
+                                        @import satırı eklenir, dosyanın geri kalanına dokunulmaz.
+  <kasa>/.obsidian/snippets/desk.css   Obsidian kasaları (obsidian.json'dakiler; theme/obsidian/desk.css.in).
+                                        Bir kez açılır: Ayarlar → Görünüm → CSS parçacıkları → desk
+  <Zen profili>/chrome/desk.css        Zen (theme/zen/desk.css.in); userChrome.css'in başına @import satırı,
+                                        user.js'e desk bölümü (userChrome'u açar, kenar boşluğu 0, vurgu).
+                                        Zen yeniden açılınca değişir.
 Açık Dolphin yeniden açılınca değişir.
 
 Okunabilirlik scripts/contrast.py'de denetlenir (arkada beyaz sayfa olsa da).
@@ -36,51 +43,60 @@ STATE = Path.home() / ".local/state/desk/colors.json"
 SETTINGS = Path(os.environ.get("DESK_SETTINGS") or Path.home() / "nixos-config/desk-ayarlar.json")
 KITTY = Path.home() / ".config/kitty/desk-colors.conf"
 KVANTUM = Path.home() / ".config/Kvantum/Desk"
+GTK3 = Path.home() / ".config/gtk-3.0"
+GTK_IMPORT = '@import url("desk.css");'
+OBSIDIAN_CONFIGS = [
+    Path.home() / ".config/obsidian/obsidian.json",
+    Path.home() / ".var/app/md.obsidian.Obsidian/config/obsidian/obsidian.json",
+]
+ZEN_ROOTS = [Path.home() / ".zen", Path.home() / ".config/zen"]
+ZEN_BEGIN = "// desk: başlangıç (scripts/apps_theme.py yazar)"
+ZEN_END = "// desk: son"
 TEMPLATES = tl.ROOT / "theme" / "kvantum"
 
 # ---------- kitty ----------
 # Koyu, buzlu cam zemin (Hyprland arkasını bulanıklaştırır; desk camına yakın örtücülük).
 # 16 renk, arkada beyaz bir sayfa varken de okunacak açıklıkta; contrast.py denetler.
-KITTY_OPACITY = 0.80
-KITTY_BACKGROUND = "#121316"
-KITTY_FOREGROUND = "#e6e3dd"
+KITTY_OPACITY = 1.0
+KITTY_BACKGROUND = "#121110"
+KITTY_FOREGROUND = "#e9e5dd"
 KITTY_PALETTE = {
-    "color0": "#2b2e33", "color8": "#9399a1",    # siyah / gri (yorumlar)
+    "color0": "#2b2926", "color8": "#958f85",    # siyah / gri (yorumlar)
     "color1": "#f79595", "color9": "#ffadad",    # kırmızı
     "color2": "#93d68f", "color10": "#aee6aa",   # yeşil
     "color3": "#ecc679", "color11": "#f6d896",   # sarı
     "color4": "#90b8f8", "color12": "#accaff",   # mavi
     "color5": "#d0a9f5", "color13": "#e0c2ff",   # mor
     "color6": "#74d3c8", "color14": "#9ae6dd",   # camgöbeği
-    "color7": "#cfd2d6", "color15": "#f3f1ed",   # beyaz
+    "color7": "#d3cec5", "color15": "#f1ede6",   # beyaz
 }
 
 # ---------- Dolphin (Kvantum) ----------
 # Kenar çubuğu, araç çubuğu ve alt satır pencere zemininde: desk camıyla aynı renk, biraz daha
 # örtücü. Dosya alanı (base) opak.
-KVANTUM_WINDOW = "#1e2024"
-KVANTUM_WINDOW_INACTIVE = "#1b1c20"
-KVANTUM_WINDOW_OPACITY = 0.82
+KVANTUM_WINDOW = "#161514"
+KVANTUM_WINDOW_INACTIVE = "#151413"
+KVANTUM_WINDOW_OPACITY = 1.0
 KVANTUM_COLORS = {
-    "window.color": "#1e2024",
-    "inactive.window.color": "#1b1c20",
-    "base.color": "#17181b",
-    "inactive.base.color": "#151619",
-    "alt.base.color": "#1c1d21",
-    "inactive.alt.base.color": "#1a1b1e",
-    "button.color": "#34373c",
-    "light.color": "#4c5057",
-    "mid.light.color": "#43474d",
-    "dark.color": "#0f1012",
-    "mid.color": "#2c2f34",
-    "tooltip.base.color": "#2a2c30",
-    "text.color": "#f3f1ed",
-    "inactive.text.color": "#e2dfd9",
-    "window.text.color": "#f3f1ed",
-    "inactive.window.text.color": "#e2dfd9",
-    "button.text.color": "#f3f1ed",
-    "disabled.text.color": "#9a9ea5",
-    "tooltip.text.color": "#f3f1ed",
+    "window.color": "#161514",
+    "inactive.window.color": "#151413",
+    "base.color": "#121110",
+    "inactive.base.color": "#121110",
+    "alt.base.color": "#161514",
+    "inactive.alt.base.color": "#151413",
+    "button.color": "#1d1c1a",
+    "light.color": "#46433e",
+    "mid.light.color": "#3d3a36",
+    "dark.color": "#0d0c0b",
+    "mid.color": "#302e2b",
+    "tooltip.base.color": "#161514",
+    "text.color": "#ece8e0",
+    "inactive.text.color": "#ddd8cf",
+    "window.text.color": "#ece8e0",
+    "inactive.window.text.color": "#ddd8cf",
+    "button.text.color": "#ece8e0",
+    "disabled.text.color": "#8c877e",
+    "tooltip.text.color": "#ece8e0",
     # vurgu: aşağıda eklenir (highlight, link)
     "link.visited.color": "#c99ff1",
 }
@@ -114,19 +130,14 @@ def shade(rgb, lightness):
     return colorsys.hls_to_rgb(h, lightness, s)
 
 
-# Seçili dosya, kenar çubuğunda seçili yer, menüde üstüne gelinen satır: vurgunun tonunda, açık
-# yazının okunacağı kadar koyu bir zemin (Finder gibi). Dolphin seçili dosyanın yazısını da normal
-# yazı renginde çizer; açık vurgunun üstünde okunmazdı.
-SELECTION_TEXT = "#f3f1ed"
-SELECTION_CONTRAST = 4.6
+# Seçili dosya, kenar çubuğunda seçili yer, menüde üstüne gelinen satır: vurgudan bağımsız, hafif
+# açık bir zemin (desk'in aramasındaki gibi). Vurgu rengi Kvantum temasındaki ince çizgide durur.
+SELECTION_TEXT = "#ece8e0"
+SELECTION_BACKGROUND = "#2a2825"
 
 
 def selection_from(accent):
-    h, lightness, s = colorsys.rgb_to_hls(*accent[:3])
-    text = tl.parse_hex(SELECTION_TEXT)
-    while lightness > 0.05 and tl.contrast(text, colorsys.hls_to_rgb(h, lightness, s)) < SELECTION_CONTRAST:
-        lightness -= 0.01
-    return colorsys.hls_to_rgb(h, lightness, s)
+    return tl.parse_hex(SELECTION_BACKGROUND)
 
 
 def kitty_text(accent, foreground):
@@ -149,12 +160,12 @@ def kitty_text(accent, foreground):
         f"selection_foreground {fg}",
         f"url_color {a}",
         f"active_border_color {a}",
-        "inactive_border_color #3a3d42",
-        "tab_bar_background #17181b",
+        "inactive_border_color #302e2b",
+        "tab_bar_background #161514",
         f"active_tab_background {a}",
         f"active_tab_foreground {fg}",
-        "inactive_tab_background #2a2c30",
-        "inactive_tab_foreground #a9adb3",
+        "inactive_tab_background #24221f",
+        "inactive_tab_foreground #a8a299",
         f"mark1_background {a}",
     ]
     lines += [f"{name} {value}" for name, value in KITTY_PALETTE.items()]
@@ -338,6 +349,85 @@ def update_ini(path, groups):
     return write_if_changed(path, ini_update(old, groups))
 
 
+def gtk_files(accent, foreground):
+    css = (tl.ROOT / "theme" / "gtk" / "desk.css.in").read_text()
+    css = css.replace("{{accent}}", hexcolor(accent)).replace("{{accent_fg}}", hexcolor(foreground))
+    try:
+        user = (GTK3 / "gtk.css").read_text()
+    except OSError:
+        user = ""
+    if GTK_IMPORT not in user:
+        user = GTK_IMPORT + "\n" + user
+    return css, user
+
+
+def obsidian_vaults():
+    vaults = []
+    for config in OBSIDIAN_CONFIGS:
+        try:
+            data = json.loads(config.read_text())
+        except (OSError, ValueError):
+            continue
+        for vault in (data.get("vaults") or {}).values():
+            path = Path(vault.get("path", ""))
+            if (path / ".obsidian").is_dir() and path not in vaults:
+                vaults.append(path)
+    return vaults
+
+
+def obsidian_css(accent, foreground):
+    h, lightness, s = colorsys.rgb_to_hls(*accent[:3])
+    values = {
+        "accent": hexcolor(accent), "accent_fg": hexcolor(foreground),
+        "accent_h": str(round(h * 360)), "accent_s": str(round(s * 100)), "accent_l": str(round(lightness * 100)),
+    }
+    css = (tl.ROOT / "theme" / "obsidian" / "desk.css.in").read_text()
+    for key, value in values.items():
+        css = css.replace("{{" + key + "}}", value)
+    return css
+
+
+def zen_profiles():
+    profiles = []
+    for root in ZEN_ROOTS:
+        ini = root / "profiles.ini"
+        try:
+            text = ini.read_text()
+        except OSError:
+            continue
+        section = {}
+        for line in text.splitlines() + ["[end]"]:
+            line = line.strip()
+            if line.startswith("["):
+                path = section.get("Path")
+                if path:
+                    full = root / path if section.get("IsRelative", "1") == "1" else Path(path)
+                    if full.is_dir() and full not in profiles:
+                        profiles.append(full)
+                section = {}
+            elif "=" in line:
+                key, value = line.split("=", 1)
+                section[key] = value
+    return profiles
+
+
+def zen_user_js(old, accent):
+    block = "\n".join([
+        ZEN_BEGIN,
+        'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);',
+        'user_pref("zen.theme.content-element-separation", 0);',
+        f'user_pref("zen.theme.accent-color", "{hexcolor(accent)}");',
+        'user_pref("zen.theme.gradient", false);',
+        'user_pref("zen.view.grey-out-inactive-windows", false);',
+        ZEN_END,
+    ])
+    if ZEN_BEGIN in old and ZEN_END in old:
+        start = old.index(ZEN_BEGIN)
+        end = old.index(ZEN_END) + len(ZEN_END)
+        return old[:start] + block + old[end:]
+    return (old.rstrip("\n") + "\n\n" if old.strip() else "") + block + "\n"
+
+
 def main():
     accent, foreground = accents()
 
@@ -355,6 +445,34 @@ def main():
     if changed:
         print(f"Dolphin: {KVANTUM}, {COLOR_SCHEME} ve {KDEGLOBALS} (açık Dolphin yeniden açılınca değişir)",
               file=sys.stderr)
+
+    css, user = gtk_files(accent, foreground)
+    if write_if_changed(GTK3 / "desk.css", css) | write_if_changed(GTK3 / "gtk.css", user):
+        print(f"GTK3: {GTK3 / 'desk.css'} (açık programlar yeniden açılınca değişir)", file=sys.stderr)
+
+    css = obsidian_css(accent, foreground)
+    for vault in obsidian_vaults():
+        if write_if_changed(vault / ".obsidian/snippets/desk.css", css):
+            print(f"Obsidian: {vault}/.obsidian/snippets/desk.css", file=sys.stderr)
+
+    zen = (tl.ROOT / "theme" / "zen" / "desk.css.in").read_text().replace("{{accent}}", hexcolor(accent))
+    for profile in zen_profiles():
+        chrome = profile / "chrome"
+        try:
+            user_chrome = (chrome / "userChrome.css").read_text()
+        except OSError:
+            user_chrome = ""
+        if GTK_IMPORT not in user_chrome:
+            user_chrome = GTK_IMPORT + "\n" + user_chrome
+        try:
+            user_js = (profile / "user.js").read_text()
+        except OSError:
+            user_js = ""
+        changed = write_if_changed(chrome / "desk.css", zen)
+        changed |= write_if_changed(chrome / "userChrome.css", user_chrome)
+        changed |= write_if_changed(profile / "user.js", zen_user_js(user_js, accent))
+        if changed:
+            print(f"Zen: {profile} (Zen yeniden açılınca değişir)", file=sys.stderr)
 
 
 if __name__ == "__main__":

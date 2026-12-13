@@ -365,7 +365,7 @@ Barda `Colors.text` değil `Colors.barText`, `barTextMuted`, `barAccent` kullan�
 | `modules/osd/` | ses ve parlaklık göstergesi |
 | `modules/dock/` | dock: uygulamalar, İndirilenler, çöp kutusu, akıllı gizleme, sıralama, rozet, dosya bırakma |
 | `modules/search/` | arama (Super+Boşluk): uygulamalar, ayarlar, hesap makinesi, dosyalar |
-| `modules/notifications/` | bildirim merkezi: takvim ve etkinlikler, gruplu bildirimler (adadaki hâli `modules/bar/IslandNotice.qml`) |
+| `modules/notifications/` | bildirim merkezi: takvim ve etkinlikler, gruplu bildirimler (barın altındaki hâli `NoticePopup.qml`) |
 | `modules/wallpaper/` | duvar kâğıdı katmanı ve seçici (Super+W) |
 | `modules/screenshot/` | ekran görüntüsü ve kaydı: seçim ekranı, köşedeki önizleme (Print) |
 | `modules/switcher/` | pencere değiştirici (Alt+Tab) |

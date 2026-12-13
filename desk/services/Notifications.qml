@@ -11,7 +11,7 @@ import qs.settings
 // Sistemde tek bildirim sunucusu olabilir: dunst, mako gibi başka biri çalışmamalı (plan: Sorun 63).
 //
 //   history  merkezdeki bildirimler, en yenisi başta (en çok 50; dosyada saklanır)
-//   current  şu an adada gösterilen bildirim; queue sıradakiler
+//   current  şu an açılır kartta gösterilen bildirim; queue sıradakiler
 //
 // Her kayıt düz bir JS nesnesi:
 //   { key, appName, desktopEntry, summary, body, icon (dosya adresi), glyph (çizgi simge adı),
@@ -23,9 +23,9 @@ Singleton {
     id: root
 
     readonly property int maxHistory: 50
-    // Ayarlar → Bildirimler: adada kaç saniye kalır
+    // Ayarlar → Bildirimler: kart kaç saniye kalır
     readonly property int popupTime: Math.max(2, Settings.s.notifications.popupSeconds) * 1000
-    // Ayarlar → Bildirimler → Uygulamalar: adada gösterilmeyenler (merkezde yine görünür)
+    // Ayarlar → Bildirimler → Uygulamalar: kartta gösterilmeyenler (merkezde yine görünür)
     readonly property var hiddenApps: Settings.s.notifications.hiddenApps
 
     // Bildirim göndermiş uygulamalar (Ayarlar'daki liste): merkezdekiler, gizlenenler ve
@@ -45,14 +45,14 @@ Singleton {
             list.push(appName);
         Settings.set("notifications.hiddenApps", list);
     }
-    // Adada sırada en çok bu kadar bildirim bekler; fazlası (en eskiler) yalnızca merkezde kalır.
-    // Bir uygulama art arda 30 bildirim gönderirse ada 2,5 dakika meşgul olmasın.
+    // Kart için sırada en çok bu kadar bildirim bekler; fazlası (en eskiler) yalnızca merkezde kalır.
+    // Bir uygulama art arda 30 bildirim gönderirse kart 2,5 dakika meşgul olmasın.
     readonly property int maxQueue: 3
 
     property var history: []
     property var queue: []
     property var current: null
-    // Fare adanın üstündeyken bildirim kapanmaz
+    // Fare kartın üstündeyken bildirim kapanmaz
     property bool hold: false
 
     // Uygulama adı → bu zamana kadar susturuldu (ms)
@@ -146,7 +146,7 @@ Singleton {
     }
 
     // Uygulama bir bildirimi güncellerse (aynı numarayla yenisini gönderirse) Quickshell yeni
-    // bildirim açmaz, var olanın yazılarını değiştirir: kayıt yerinde güncellenir, ada yeniden açılmaz
+    // bildirim açmaz, var olanın yazılarını değiştirir: kayıt yerinde güncellenir, kart yeniden açılmaz
     // (indirme yüzdesi gibi sık güncellenen bildirimler adayı meşgul etmesin).
     function receive(n) {
         n.tracked = true;
@@ -186,7 +186,7 @@ Singleton {
 
         if (!n.transient)
             add(entry);
-        // Geçici bildirim adada gösterilemiyorsa (rahatsız etme, tam ekran) hemen biter
+        // Geçici bildirim kartta gösterilemiyorsa (rahatsız etme, tam ekran) hemen biter
         if (!present(entry))
             dropTransient(entry);
     }
@@ -302,7 +302,7 @@ Singleton {
             remove(entry);
     }
 
-    // ---------- Adada gösterme ----------
+    // ---------- Kartta gösterme ----------
     function suppressed(entry) {
         if (entry.urgency === 2)
             return false; // acil olanlar her zaman
@@ -316,7 +316,7 @@ Singleton {
         return WindowManager.isFullscreen(WindowManager.window);
     }
 
-    // Adaya çıkar ya da sıraya koy; gösterilmeyecekse false
+    // Kartta göster ya da sıraya koy; gösterilmeyecekse false
     function present(entry) {
         if (entry.removed || entry.live?.lastGeneration || suppressed(entry))
             return false;
@@ -341,7 +341,7 @@ Singleton {
         return true;
     }
 
-    // Geçici bildirim yalnızca adada yaşar: adadan kalkınca ya da hiç çıkamayınca
+    // Geçici bildirim yalnızca kartta yaşar: karttan kalkınca ya da hiç çıkamayınca
     // uygulamaya "süresi doldu" denir. remove() içinden gelindiyse (removed) canlı bildirimle
     // remove'u çağıran ilgilenir (eylem çağrılacak olabilir).
     function dropTransient(entry) {
@@ -353,7 +353,7 @@ Singleton {
         live.expire();
     }
 
-    // Adadaki bildirimi kapat (merkezde kalır). Geçici bildirimse tamamen biter.
+    // Karttaki bildirimi kapat (merkezde kalır). Geçici bildirimse tamamen biter.
     // Sırada bekleyip artık gösterilmeyecek olanlar (susturuldu, rahatsız etme açıldı) atlanır.
     function next() {
         const old = current;
@@ -380,12 +380,12 @@ Singleton {
         id: popupTimer
         onTriggered: root.next()
     }
-    // Fare adadan çıkınca süre baştan başlar
+    // Fare karttan çıkınca süre baştan başlar
     onHoldChanged: restartPopupTimer()
 
     // ---------- Eylemler ----------
     // Kalıcı (resident) bildirim: eylemden sonra da yaşar (müzik çalarınki gibi); merkezde kalır,
-    // yalnızca adadan kalkar. Ötekiler eylemden sonra biter: önce kayıt kaldırılır, çünkü
+    // yalnızca karttan kalkar. Ötekiler eylemden sonra biter: önce kayıt kaldırılır, çünkü
     // Quickshell eylemden hemen sonra bildirimi kendisi kapatır.
     function keepsAfterAction(entry) {
         return entry.live !== null && entry.live !== undefined && entry.live.resident;
@@ -458,7 +458,7 @@ Singleton {
         live.sendInlineReply(text);
     }
 
-    // Uygulamayı 1 saat sustur (adada çıkmaz, merkezde birikir)
+    // Uygulamayı 1 saat sustur (kartta çıkmaz, merkezde birikir)
     function muteApp(appName) {
         const muted = Object.assign({}, mutedUntil);
         muted[appName] = Date.now() + 3600000;
@@ -529,7 +529,7 @@ Singleton {
             return;
         if (BatteryStatus.charging) {
             batteryWarned = 100;
-            // Şarja takılınca pil uyarısı adadan kalkar (merkezde kalır)
+            // Şarja takılınca pil uyarısı karttan kalkar (merkezde kalır)
             queue = queue.filter(e => e.tag !== "battery");
             if (current && current.tag === "battery")
                 next();

@@ -41,7 +41,7 @@ Row {
 
             anchors.verticalCenter: parent.verticalCenter
             width: 3
-            radius: 1.5
+            radius: 0
             height: root.maxHeight * (root.playing ? level : base * 0.45)
             color: root.color
 

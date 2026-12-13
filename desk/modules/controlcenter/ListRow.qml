@@ -22,8 +22,8 @@ Rectangle {
     signal infoClicked
 
     implicitHeight: 44
-    radius: 10
-    color: mouse.containsMouse && selectable ? Colors.hover : "transparent"
+    radius: 0
+    color: mouse.containsMouse && selectable ? Colors.tile : "transparent"
     opacity: selectable ? 1 : 0.45
 
     // Satırın tıklaması; içerikten önce tanımlı ki ⓘ düğmesi kendi tıklamasını alsın
@@ -44,12 +44,25 @@ Rectangle {
         }
         spacing: 10
 
-        // Simge yuvarlak zemin üstünde; etkinse vurgu renginde
+        // Simge ince çizgili kutuda; etkinse köşesinde lamba yanar
         Rectangle {
             implicitWidth: 28
             implicitHeight: 28
-            radius: 14
-            color: root.active ? Colors.accent : Colors.circleOff
+            radius: 0
+            color: "transparent"
+            border.width: 1
+            border.color: Colors.panelBorder
+
+            Lamp {
+                anchors {
+                    top: parent.top
+                    right: parent.right
+                    margins: 3
+                }
+                visible: root.active
+                width: 4
+                height: 4
+            }
 
             // Özel çizim verilmişse o, yoksa adı verilen simge (yalnızca biri kurulur)
             Loader {
@@ -62,7 +75,7 @@ Rectangle {
                     name: root.icon
                     size: 15
                     strokeWidth: 2.2
-                    color: root.active ? Colors.accentForeground : Colors.circleOffIcon
+                    color: Colors.text
                 }
             }
         }
@@ -120,8 +133,8 @@ Rectangle {
             visible: root.showInfo
             implicitWidth: 26
             implicitHeight: 26
-            radius: 13
-            color: infoMouse.containsMouse ? Colors.circleHover : "transparent"
+            radius: 0
+            color: infoMouse.containsMouse ? Colors.tile : "transparent"
 
             Icon {
                 anchors.centerIn: parent

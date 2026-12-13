@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Hyprland
 
 // Hyprland ile konuşan tek yer: etkin alan ve pencere bilgisi, pencere ve düzen komutları.
-// Bar, ada ve menüler bilgiyi buradan okur, komutları buradan gönderir.
+// Bar ve menüler bilgiyi buradan okur, komutları buradan gönderir.
 Singleton {
     id: root
 

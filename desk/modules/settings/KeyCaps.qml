@@ -17,7 +17,7 @@ Row {
 
             width: Math.max(22, label.implicitWidth + 12)
             height: 22
-            radius: 5
+            radius: 0
             color: Colors.keyCap
             border.width: 1
             border.color: Colors.keyCapBorder
@@ -27,9 +27,8 @@ Row {
                 anchors.centerIn: parent
                 text: parent.modelData
                 color: Colors.text
-                font.family: Typography.family
-                font.pixelSize: Typography.small
-                font.weight: Font.Medium
+                font.family: Typography.mono
+                font.pixelSize: 11
             }
         }
     }

@@ -232,7 +232,7 @@ ColumnLayout {
 
                     width: chipText.implicitWidth + 16
                     height: 24
-                    radius: 12
+                    radius: 0
                     color: selected ? Colors.accent : chipMouse.containsMouse ? Colors.buttonHover : Colors.button
 
                     Text {

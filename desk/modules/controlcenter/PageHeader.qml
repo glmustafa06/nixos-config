@@ -22,7 +22,7 @@ RowLayout {
         visible: root.showBack
         implicitWidth: 28
         implicitHeight: 28
-        radius: 14
+        radius: 0
         color: backMouse.containsMouse ? Colors.hover : "transparent"
 
         Icon {

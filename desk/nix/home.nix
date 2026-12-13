@@ -112,7 +112,7 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = runtime ++ (with pkgs; [
       hyprlock # yedek kilit (plan: Sorun 26)
-      colloid-icon-theme # dock'un ve Dolphin'in simgeleri (Colloid-Dark)
+      (colloid-icon-theme.override { schemeVariants = [ "gruvbox" ]; colorVariants = [ "grey" ]; }) # dock'un ve Dolphin'in simgeleri (Colloid-Grey-Gruvbox-Dark)
       qt6Packages.qtstyleplugin-kvantum # Dolphin'in teması (Desk)
       # Dolphin'de önizlemeler (scripts/dolphin_setup.py açar)
       kdePackages.kdegraphics-thumbnailers # PDF, RAW

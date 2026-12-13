@@ -18,7 +18,7 @@ Rectangle {
 
     implicitHeight: 32
     implicitWidth: 200
-    radius: 9
+    radius: 0
     color: Colors.field
     border.width: 1
     border.color: input.activeFocus ? Colors.accent : Colors.panelBorder

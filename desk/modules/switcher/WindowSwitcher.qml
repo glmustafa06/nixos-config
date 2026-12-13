@@ -89,7 +89,7 @@ PanelWindow {
 
         width: row.implicitWidth + 28
         height: row.implicitHeight + label.implicitHeight + 40
-        radius: 24
+        radius: 0
         color: Colors.glass
         border.width: 1
         border.color: Colors.panelBorder
@@ -122,11 +122,19 @@ PanelWindow {
 
                     width: root.cell
                     height: root.cell
-                    radius: Math.round(root.cell * 0.2)
+                    radius: 0
                     color: selected ? Colors.switcherSelected : "transparent"
 
                     Behavior on color {
                         ColorAnimation { duration: 70 }
+                    }
+
+                    Rectangle {
+                        visible: cellItem.selected
+                        anchors.bottom: parent.bottom
+                        width: parent.width
+                        height: 2
+                        color: Colors.accent
                     }
 
                     IconImage {
@@ -144,7 +152,7 @@ PanelWindow {
                         }
                         width: Math.max(height, workspaceText.implicitWidth + 8)
                         height: 17
-                        radius: 8.5
+                        radius: 0
                         color: Colors.tooltip
                         border.width: 1
                         border.color: Colors.panelBorder

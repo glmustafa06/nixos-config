@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Services.Mpris
 
 // Çalan müzik (MPRIS): Spotify, tarayıcıdaki video ve benzerleri.
-// Ada bilgiyi buradan okur.
+// Bar bilgiyi buradan okur.
 Singleton {
     id: root
 
@@ -62,7 +62,7 @@ Singleton {
     }
 
     // Quickshell konumu sürekli yaymıyor (işlemci harcamasın diye).
-    // Ada açıkken saniyede bir "değişti" denir; yalnızca çalarken.
+    // Bardaki müzik bölümü görünürken saniyede bir "değişti" denir; yalnızca çalarken.
     property bool trackPosition: false
     Timer {
         running: root.trackPosition && root.playing

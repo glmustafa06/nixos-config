@@ -46,7 +46,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         visible: row.highlighted && row.selectable
-        radius: 8
+        radius: 0
         color: Colors.accent
     }
 

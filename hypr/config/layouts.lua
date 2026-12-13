@@ -13,7 +13,7 @@ hl.config({
     },
 })
 
--- 1–5 numaralı alanlar boşken de var olsun (adadaki noktalar için)
+-- 1–5 numaralı alanlar boşken de var olsun (bardaki hücreler için)
 for i = 1, 5 do
     hl.workspace_rule({ workspace = tostring(i), persistent = true })
 end
@@ -39,7 +39,7 @@ local function set_layout(layout)
     local keep = ws.id ~= nil and ws.id >= 1 and ws.id <= 5
     hl.workspace_rule({ workspace = selector, layout = layout, persistent = keep or nil })
 
-    -- Bardaki ada, düzen adını yenilesin diye haber ver
+    -- Bardaki Düzen simgesi yenilensin diye haber ver
     hl.dispatch(hl.dsp.event("desk-layout"))
 end
 

@@ -1,0 +1,90 @@
+/* desk: scripts/apps_theme.py üretir (duvar kâğıdı değişince); elle değiştirme. */
+:root {
+    --zen-primary-color: {{accent}} !important;
+    --zen-colors-primary: #22201d !important;
+    --zen-colors-secondary: #161514 !important;
+    --zen-colors-tertiary: #121110 !important;
+    --zen-colors-border: #302e2b !important;
+    --zen-colors-hover-bg: #1d1c1a !important;
+    --zen-main-browser-background: #161514 !important;
+    --zen-themed-toolbar-bg: #161514 !important;
+    --zen-dialog-background: #161514 !important;
+    --zen-border-radius: 0px !important;
+    --zen-native-inner-radius: 0px !important;
+    --zen-element-separation: 0px !important;
+    --toolbar-bgcolor: #161514 !important;
+    --toolbar-color: #ece8e0 !important;
+    --toolbox-bgcolor: #161514 !important;
+    --lwt-accent-color: #161514 !important;
+    --tab-selected-bgcolor: #22201d !important;
+    --toolbar-field-background-color: #0f0e0d !important;
+    --toolbar-field-focus-background-color: #0f0e0d !important;
+    --toolbar-field-border-color: #302e2b !important;
+    --toolbar-field-focus-border-color: {{accent}} !important;
+    --arrowpanel-background: #161514 !important;
+    --arrowpanel-color: #ece8e0 !important;
+    --arrowpanel-border-color: #302e2b !important;
+    --panel-separator-color: #302e2b !important;
+    --border-radius-xsmall: 0px !important;
+    --border-radius-small: 0px !important;
+    --border-radius-medium: 0px !important;
+    --border-radius-large: 0px !important;
+    --border-radius-xlarge: 0px !important;
+    --border-radius-circle: 0px !important;
+    --tab-border-radius: 0px !important;
+    --toolbarbutton-border-radius: 0px !important;
+    --button-border-radius: 0px !important;
+    --urlbar-icon-border-radius: 0px !important;
+    --arrowpanel-border-radius: 0px !important;
+    --panel-border-radius: 0px !important;
+    --panel-menuitem-border-radius: 0px !important;
+    --menuitem-border-radius: 0px !important;
+    --popup-border-radius: 0px !important;
+    --input-text-border-radius: 0px !important;
+    --card-border-radius: 0px !important;
+}
+
+* {
+    border-radius: 0 !important;
+}
+
+#navigator-toolbox,
+#urlbar,
+#tabbrowser-tabs,
+menupopup,
+panel {
+    font-family: "IBM Plex Sans", sans-serif !important;
+}
+
+#tabbrowser-tabbox,
+.browserContainer,
+.browserSidebarContainer {
+    box-shadow: none !important;
+}
+
+.tabbrowser-tab:hover .tab-background {
+    background: #1d1c1a !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+    background: #22201d !important;
+    box-shadow: inset 3px 0 {{accent}} !important;
+}
+
+#urlbar-background {
+    background: #0f0e0d !important;
+    border: 1px solid #302e2b !important;
+    box-shadow: none !important;
+}
+
+#urlbar[focused] #urlbar-background {
+    border-color: {{accent}} !important;
+    outline: none !important;
+}
+
+menupopup,
+panel {
+    --panel-background: #161514 !important;
+    --panel-border-color: #302e2b !important;
+    --panel-shadow: none !important;
+}

@@ -1,7 +1,7 @@
 import QtQuick
 import qs.theme
 
-// Yan yana seçenekler (macOS'taki "segmented control"): seçili olanın zemini kayarak gelir.
+// Yan yana seçenekler ("segmented control"): seçili olanın altındaki vurgu çizgisi kayarak gelir.
 //   options: [[değer, "etiket"], …]   current: seçili değer   picked(değer)
 Rectangle {
     id: root
@@ -15,17 +15,19 @@ Rectangle {
 
     implicitWidth: row.implicitWidth + 4
     implicitHeight: 28
-    radius: 8
-    color: Colors.segment
+    radius: 0
+    color: "transparent"
+    border.width: 1
+    border.color: Colors.panelBorder
 
     Rectangle {
         visible: root.currentItem !== null
         x: (root.currentItem?.x ?? 0) + 2
-        y: 2
+        y: parent.height - 3
         width: root.currentItem?.width ?? 0
-        height: parent.height - 4
-        radius: 6
-        color: Colors.segmentSelected
+        height: 2
+        radius: 0
+        color: Colors.accent
 
         Behavior on x {
             NumberAnimation {

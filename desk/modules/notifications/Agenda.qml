@@ -60,7 +60,7 @@ ColumnLayout {
             visible: !root.busy
             implicitWidth: 26
             implicitHeight: 26
-            radius: 13
+            radius: 0
             color: addMouse.containsMouse ? Colors.hover : "transparent"
 
             Icon {
@@ -121,7 +121,7 @@ ColumnLayout {
 
         Layout.fillWidth: true
         implicitHeight: 42
-        radius: 10
+        radius: 0
         color: rowMouse.containsMouse ? Colors.hover : "transparent"
 
         RowLayout {
@@ -135,7 +135,7 @@ ColumnLayout {
             Rectangle {
                 implicitWidth: 3
                 implicitHeight: 26
-                radius: 1.5
+                radius: 0
                 color: Colors.accent
             }
             ColumnLayout {

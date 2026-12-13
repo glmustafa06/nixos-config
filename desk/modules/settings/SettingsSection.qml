@@ -18,11 +18,11 @@ ColumnLayout {
     Text {
         Layout.leftMargin: 4
         visible: section.title !== ""
-        text: section.title
+        text: section.title.replace(/i/g, "İ").toUpperCase()
         color: Colors.textFaint
-        font.family: Typography.family
-        font.pixelSize: Typography.small
-        font.weight: Font.DemiBold
+        font.family: Typography.mono
+        font.pixelSize: 11
+        font.letterSpacing: 1.2
     }
 
     Rectangle {

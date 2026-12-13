@@ -327,7 +327,7 @@
   # Bir program yalnızca tür isterse ("sans-serif", "monospace") hangi yazı tipi verilsin.
   # Listedeki ilk yazı tipinde olmayan bir harf, sıradakinden alınır.   Kontrol: fc-match sans-serif
   fonts.fontconfig.defaultFonts = {
-    sansSerif = [ "Inter" "Noto Sans" ];
+    sansSerif = [ "IBM Plex Sans" "Noto Sans" ];
     monospace = [ "JetBrains Mono" ];
     emoji = [ "Noto Color Emoji" ];
   };

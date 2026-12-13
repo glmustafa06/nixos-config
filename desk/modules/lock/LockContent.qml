@@ -199,18 +199,19 @@ Item {
 
             anchors.horizontalCenter: parent.horizontalCenter
             y: Math.round(parent.height * 0.12)
-            spacing: -6
+            spacing: 4
 
             layer.enabled: true
             layer.effect: TextShadow {}
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: Qt.locale("tr_TR").toString(clock.date, "dddd, d MMMM")
+                text: Qt.locale("tr_TR").toString(clock.date, "dddd, d MMMM").replace(/i/g, "İ").toUpperCase()
                 color: Colors.lockText
-                font.family: Typography.family
-                font.pixelSize: 26
-                font.weight: Font.DemiBold
+                font.family: Typography.mono
+                font.pixelSize: 18
+                font.weight: Font.Medium
+                font.letterSpacing: 2
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -218,7 +219,7 @@ Item {
                 color: Colors.lockText
                 font.family: Typography.family
                 font.pixelSize: 150
-                font.weight: Font.Bold
+                font.weight: Font.Medium
                 font.features: {
                     "tnum": 1
                 }
@@ -235,7 +236,7 @@ Item {
             visible: Media.active
             width: Metrics.lockMusicWidth
             height: 76
-            radius: 22
+            radius: 0
             color: Colors.glass
             border.width: 1
             border.color: Colors.panelBorder
@@ -302,7 +303,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: 76
                 height: 76
-                radius: 38
+                radius: 0
                 color: Colors.lockField
                 border.width: 1
                 border.color: Colors.lockFieldBorder
@@ -318,7 +319,7 @@ Item {
                 }
                 ClippingRectangle {
                     anchors.fill: parent
-                    radius: 38
+                    radius: 0
                     color: "transparent"
                     visible: face.status === Image.Ready
 
@@ -347,7 +348,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: Metrics.lockFieldWidth
                 height: 40
-                radius: 20
+                radius: 0
                 color: Colors.lockField
                 border.width: 1
                 border.color: root.lock.failure !== "" ? Colors.lockError : Colors.lockFieldBorder
@@ -461,7 +462,7 @@ Item {
                         Rectangle {
                             width: 9
                             height: 9
-                            radius: 4.5
+                            radius: 0
                             color: Colors.lockText
                         }
                     }
@@ -492,7 +493,7 @@ Item {
                             required property int index
                             width: 8
                             height: 8
-                            radius: 4
+                            radius: 0
                             color: Colors.lockText
                             opacity: 0.3
 
@@ -528,7 +529,7 @@ Item {
                     visible: root.lock.password !== "" && !root.lock.busy
                     width: 30
                     height: 30
-                    radius: 15
+                    radius: 0
                     color: submitMouse.containsMouse ? Colors.lockButtonHover : Colors.lockButton
 
                     Icon {
@@ -626,7 +627,7 @@ Item {
 
         implicitWidth: 32
         implicitHeight: 32
-        radius: 16
+        radius: 0
         color: mediaMouse.containsMouse ? Colors.hover : "transparent"
 
         Icon {
@@ -666,7 +667,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             implicitWidth: 44
             implicitHeight: 44
-            radius: 22
+            radius: 0
             color: powerButton.armed ? Colors.lockError : powerMouse.containsMouse ? Colors.lockButtonHover : Colors.lockButton
 
             Icon {

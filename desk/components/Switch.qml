@@ -13,21 +13,23 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: height / 2
-        color: root.checked ? Colors.accent : Colors.circleOff
+        radius: 0
+        color: "transparent"
+        border.width: 1
+        border.color: root.checked ? Colors.accent : Colors.panelBorder
 
-        Behavior on color {
+        Behavior on border.color {
             ColorAnimation { duration: Metrics.durationFast }
         }
     }
 
     Rectangle {
-        width: parent.height - 4
+        width: parent.height - 8
         height: width
-        radius: width / 2
-        y: 2
-        x: root.checked ? parent.width - width - 2 : 2
-        color: "white"
+        radius: 0
+        y: 4
+        x: root.checked ? parent.width - width - 4 : 4
+        color: root.checked ? Colors.accent : Colors.textFaint
 
         Behavior on x {
             NumberAnimation {

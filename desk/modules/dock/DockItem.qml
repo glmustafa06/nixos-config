@@ -54,8 +54,8 @@ Item {
             launching = false;
     }
 
-    implicitWidth: separator ? Metrics.dockSeparatorWidth : Metrics.dockIconSize
-    implicitHeight: Metrics.dockIconSize
+    implicitWidth: separator ? Metrics.dockSeparatorSize : Metrics.dockCell
+    implicitHeight: Metrics.dockCell
     opacity: dragged ? 0 : 1
 
     Component.onDestruction: {
@@ -93,18 +93,14 @@ Item {
         visible: root.separator
         anchors.centerIn: parent
         width: 1
-        height: parent.height * 0.62
-        color: Colors.dockSeparator
+        height: Math.round(parent.height * 0.7)
+        color: Colors.panelBorder
     }
 
     // Üstüne gelince simgenin arkası hafifçe aydınlanır
     Rectangle {
         visible: !root.separator
-        anchors {
-            fill: parent
-            margins: -3
-        }
-        radius: 12
+        anchors.fill: parent
         color: {
             if (root.dropTarget)
                 return Colors.dockDropTarget;
@@ -158,17 +154,16 @@ Item {
         }
     }
 
-    // Açık uygulamanın noktası (simgenin altında). Odaktaki uygulamanınki vurgu renginde kısa bir hap.
+    // Açık uygulamanın işareti (kutunun üst kenarında). Odaktaki uygulamanınki vurgu renginde, kutu boyu.
     Rectangle {
         visible: root.running && Settings.s.dock.indicators
         anchors {
             horizontalCenter: parent.horizontalCenter
-            top: parent.bottom
-            topMargin: 2
+            top: parent.top
         }
-        width: root.focused ? 12 : 4
-        height: 4
-        radius: 2
+        width: root.focused ? parent.width : 8
+        height: 2
+        radius: 0
         color: root.focused ? Colors.dockIndicatorFocused : Colors.dockIndicator
 
         Behavior on width {
@@ -187,12 +182,12 @@ Item {
         anchors {
             top: parent.top
             right: parent.right
-            topMargin: -4
-            rightMargin: -5
+            topMargin: 2
+            rightMargin: 2
         }
-        width: Math.max(height, badgeText.implicitWidth + 10)
-        height: 19
-        radius: height / 2
+        width: Math.max(height, badgeText.implicitWidth + 6)
+        height: 14
+        radius: 0
         color: Colors.badge
         border.width: 1
         border.color: Colors.badgeBorder
@@ -213,8 +208,8 @@ Item {
             property int shown: 0
             text: shown > 99 ? "99+" : shown
             color: Colors.badgeText
-            font.family: Typography.family
-            font.pixelSize: 11
+            font.family: Typography.mono
+            font.pixelSize: 10
             font.weight: Font.Bold
             font.features: {
                 "tnum": 1

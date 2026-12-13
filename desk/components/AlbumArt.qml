@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell.Widgets
 import qs.theme
 
-// Yuvarlak köşeli kapak resmi. Resim yoksa ya da yüklenemezse koyu zemin ve nota simgesi.
+// Kapak resmi. Resim yoksa ya da yüklenemezse koyu zemin ve nota simgesi.
 ClippingRectangle {
     id: root
 
@@ -11,7 +11,7 @@ ClippingRectangle {
 
     implicitWidth: size
     implicitHeight: size
-    radius: size / 4.6 // tasarımdaki oran: 80 px'te 17 px
+    radius: 0
     color: Colors.albumPlaceholder
 
     Icon {
@@ -20,7 +20,7 @@ ClippingRectangle {
         name: "music"
         size: root.size * 0.5
         strokeWidth: 2
-        color: Colors.islandMuted
+        color: Colors.textMuted
     }
 
     Image {

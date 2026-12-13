@@ -96,6 +96,7 @@ in
       fonts.packages = with pkgs; [
         inter # desk'in yazı tipi (giriş ekranı da)
         jetbrains-mono # kitty (theme/kitty/settings.conf)
+        ibm-plex
       ];
     }
 

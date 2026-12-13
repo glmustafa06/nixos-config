@@ -119,7 +119,7 @@ PanelWindow {
         width: parent.width
         height: parent.height
         implicitHeight: pages.implicitHeight + 24
-        radius: 24
+        radius: 0
         color: Colors.panel
         border.width: 1
         border.color: Colors.panelBorder

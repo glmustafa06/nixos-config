@@ -29,9 +29,11 @@ Rectangle {
     readonly property string appName: entry?.appName ?? ""
 
     implicitHeight: content.implicitHeight + 22
-    radius: 16
+    radius: 0
     // Üstüne gelince zemin değişmez (gri yazı açık zeminde okunmaz olurdu); × belirir
-    color: Colors.tile
+    color: "transparent"
+    border.width: 1
+    border.color: Colors.panelBorder
 
     MouseArea {
         id: mouse
@@ -62,8 +64,8 @@ Rectangle {
             ClippingRectangle {
                 anchors.fill: parent
                 visible: (root.live?.image ?? "") !== ""
-                radius: 17
-                color: Colors.circleOff
+                radius: 0
+                color: Colors.tile
 
                 Image {
                     anchors.fill: parent
@@ -81,15 +83,17 @@ Rectangle {
             Rectangle {
                 anchors.fill: parent
                 visible: (root.live?.image ?? "") === "" && (root.entry?.icon ?? "") === ""
-                radius: 9
-                color: Colors.circleOff
+                radius: 0
+                color: "transparent"
+                border.width: 1
+                border.color: Colors.panelBorder
 
                 Icon {
                     anchors.centerIn: parent
                     name: root.entry?.glyph || "bell"
                     size: 18
                     strokeWidth: 2.2
-                    color: root.entry?.urgency === 2 ? Colors.warning : Colors.circleOffIcon
+                    color: root.entry?.urgency === 2 ? Colors.warning : Colors.text
                 }
             }
         }
@@ -143,8 +147,8 @@ Rectangle {
                         visible: mouse.containsMouse || removeMouse.containsMouse
                         width: 20
                         height: 20
-                        radius: 10
-                        color: removeMouse.containsMouse ? Colors.circleHover : Colors.circleOff
+                        radius: 0
+                        color: removeMouse.containsMouse ? Colors.hover : Colors.tile
 
                         Icon {
                             anchors.centerIn: parent

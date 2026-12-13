@@ -87,7 +87,7 @@ def glass_checks(t):
         ("önizlemedeki kayıt süresi (bembeyaz görüntü üstünde)", [t["previewShade"]], [
             ("yazı", t["text"], AA),
         ]),
-        ("ada", [t["island"]], [
+        ("üst bar", [t["barDarkBackground"]], [
             ("kayıt noktası", t["recordDot"], LARGE),
         ]),
         ("yazı kutusu", tile + [t["field"]], [

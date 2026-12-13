@@ -29,7 +29,7 @@ Singleton {
             "wifi-arc2": "M5 12.859a10 10 0 0 1 14 0",
             "wifi-arc3": "M2 8.82a15 15 0 0 1 20 0",
 
-            // Düzen simgeleri (adada)
+            // Düzen simgeleri (barda)
             "layout-dwindle": "M5.6 4h12.8a2.6 2.6 0 0 1 2.6 2.6v10.8a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 17.4V6.6A2.6 2.6 0 0 1 5.6 4z M12 4v16 M12 12h9",
             "layout-monocle": "M5.6 4h12.8a2.6 2.6 0 0 1 2.6 2.6v10.8a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 17.4V6.6A2.6 2.6 0 0 1 5.6 4z",
             "layout-master": "M5.6 4h12.8a2.6 2.6 0 0 1 2.6 2.6v10.8a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 17.4V6.6A2.6 2.6 0 0 1 5.6 4z M10 4v16 M10 12h11",
@@ -81,7 +81,7 @@ Singleton {
             "speaker": "M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M12 6h.01 M8 14a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M12 14h.01",
             "laptop": "M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0l1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16",
 
-            // Müzik (adada). Oynatma düğmeleri dolgulu çizilir (Icon.fill)
+            // Müzik. Oynatma düğmeleri dolgulu çizilir (Icon.fill)
             "music": "M9 18V5l12-2v13 M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0",
             "play": "M6 3l14 9-14 9z",
             "pause": "M15 4h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M7 4h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z",

@@ -217,7 +217,7 @@ PanelWindow {
                     selectionColor: Colors.accent
                     selectedTextColor: Colors.accentForeground
                     font.family: Typography.family
-                    font.pixelSize: 20
+                    font.pixelSize: 22
                     clip: true
                     focus: true
 
@@ -280,8 +280,8 @@ PanelWindow {
                     visible: text !== ""
                     text: root.clipboard ? (root.results[0]?.kind === "clip" ? `${root.results.length} kayıt` : "") : Launcher.fileMode && Launcher.searchingFiles ? "aranıyor…" : ""
                     color: Colors.textFaint
-                    font.family: Typography.family
-                    font.pixelSize: Typography.small
+                    font.family: Typography.mono
+                    font.pixelSize: 11
                 }
             }
 
@@ -290,7 +290,7 @@ PanelWindow {
                 Layout.fillWidth: true
                 visible: root.results.length > 0
                 implicitHeight: 1
-                color: Colors.menuSeparator
+                color: Colors.panelBorder
             }
 
             // Boşken küçük başlık (son kullanılanlar; hiç yoksa dock'taki uygulamalar)
@@ -300,9 +300,9 @@ PanelWindow {
                 visible: input.text === "" && root.results.length > 0 && !root.clipboard
                 text: "Önerilenler"
                 color: Colors.textFaint
-                font.family: Typography.family
-                font.pixelSize: Typography.small
-                font.weight: Font.DemiBold
+                font.family: Typography.mono
+                font.pixelSize: 11
+                font.letterSpacing: 0.6
             }
 
             // ---------- Sonuçlar ----------
@@ -357,7 +357,7 @@ PanelWindow {
             y: resultList.y + resultList.height * root.first / Math.max(1, root.results.length)
             width: 3
             height: resultList.height * root.rows / Math.max(1, root.results.length)
-            radius: 1.5
+            radius: 0
             color: Colors.scrollIndicator
         }
     }
@@ -375,14 +375,21 @@ PanelWindow {
             if (item.entry?.image)
                 Clipboard.requestThumb(item.entry);
         }
-        readonly property color foreground: selected && enabled_ ? Colors.accentForeground : Colors.text
+        readonly property color foreground: Colors.text
 
         signal moved(point position)   // fare satırın üstünde hareket etti (pencereye göre konum)
         signal clicked
 
         implicitHeight: Metrics.searchRowHeight
-        radius: 10
-        color: selected && enabled_ ? Colors.accent : "transparent"
+        radius: 0
+        color: selected && enabled_ ? Colors.tile : "transparent"
+
+        Rectangle {
+            visible: row.selected && row.enabled_
+            width: 3
+            height: parent.height
+            color: Colors.accent
+        }
 
         RowLayout {
             anchors {
@@ -406,8 +413,8 @@ PanelWindow {
                 ClippingRectangle {
                     anchors.fill: parent
                     visible: row.thumb !== ""
-                    radius: 6
-                    color: Colors.circleOff
+                    radius: 0
+                    color: Colors.tile
 
                     Image {
                         anchors.fill: parent
@@ -420,15 +427,17 @@ PanelWindow {
                 Rectangle {
                     anchors.fill: parent
                     visible: (row.item.image ?? "") === "" && row.thumb === ""
-                    radius: 8
-                    color: row.selected && row.enabled_ ? Qt.rgba(row.foreground.r, row.foreground.g, row.foreground.b, 0.14) : Colors.circleOff
+                    radius: 0
+                    color: "transparent"
+                    border.width: 1
+                    border.color: Colors.panelBorder
 
                     Icon {
                         anchors.centerIn: parent
                         name: row.item.icon ?? ""
                         size: 17
                         strokeWidth: 2.2
-                        color: row.selected && row.enabled_ ? row.foreground : Colors.circleOffIcon
+                        color: Colors.text
                     }
                 }
             }
@@ -452,7 +461,7 @@ PanelWindow {
                     visible: text !== ""
                     // Kısayol ipucu yalnızca seçili satırda
                     text: [row.item.subtitle ?? "", row.selected ? (row.item.hint ?? "") : ""].filter(t => t !== "").join(" · ")
-                    color: row.selected && row.enabled_ ? Qt.rgba(row.foreground.r, row.foreground.g, row.foreground.b, 0.75) : Colors.textMuted
+                    color: Colors.textMuted
                     font.family: Typography.family
                     font.pixelSize: Typography.small
                     elide: Text.ElideMiddle
@@ -462,9 +471,9 @@ PanelWindow {
             Text {
                 visible: text !== ""
                 text: row.item.tag ?? ""
-                color: row.selected && row.enabled_ ? Qt.rgba(row.foreground.r, row.foreground.g, row.foreground.b, 0.7) : Colors.textFaint
-                font.family: Typography.family
-                font.pixelSize: Typography.small
+                color: Colors.textFaint
+                font.family: Typography.mono
+                font.pixelSize: 11
             }
         }
 

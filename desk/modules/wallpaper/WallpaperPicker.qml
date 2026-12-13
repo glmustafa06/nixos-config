@@ -90,7 +90,7 @@ PanelWindow {
         id: panel
 
         anchors.fill: parent
-        radius: 24
+        radius: 0
         color: Colors.glass
         border.width: 1
         border.color: Colors.panelBorder
@@ -183,7 +183,7 @@ PanelWindow {
                                 fill: parent
                                 margins: 6
                             }
-                            radius: 12
+                            radius: 0
                             color: Colors.tile
 
                             Image {
@@ -199,9 +199,9 @@ PanelWindow {
                         Rectangle {
                             anchors.fill: thumb
                             anchors.margins: -3
-                            radius: thumb.radius + 3
+                            radius: 0
                             color: "transparent"
-                            border.width: cell.isCurrent || cell.selected || mouse.containsMouse ? 3 : 0
+                            border.width: cell.isCurrent ? 2 : cell.selected || mouse.containsMouse ? 1 : 0
                             border.color: cell.isCurrent ? Colors.accent : Colors.selectionRing
                         }
                         Rectangle {
@@ -213,7 +213,7 @@ PanelWindow {
                             }
                             width: 22
                             height: 22
-                            radius: 11
+                            radius: 0
                             color: Colors.accent
 
                             Icon {
@@ -278,8 +278,10 @@ PanelWindow {
 
         implicitWidth: label.implicitWidth + 18
         implicitHeight: 26
-        radius: 13
-        color: linkMouse.containsMouse ? Colors.buttonHover : Colors.button
+        radius: 0
+        color: linkMouse.containsMouse ? Colors.tile : "transparent"
+        border.width: 1
+        border.color: Colors.panelBorder
 
         Text {
             id: label

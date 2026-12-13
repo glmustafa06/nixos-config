@@ -20,14 +20,14 @@ Item {
     Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width
-        height: 4
-        radius: 2
+        height: 2
+        radius: 0
         color: Colors.sliderTrackThin
 
         Rectangle {
             width: knob.x + knob.width / 2
             height: parent.height
-            radius: 2
+            radius: 0
             color: Colors.accent
         }
     }
@@ -38,7 +38,7 @@ Item {
         x: root.ratio * (root.width - width)
         width: root.knobSize
         height: root.knobSize
-        radius: width / 2
+        radius: 0
         color: Colors.sliderKnob
         border.width: 1
         border.color: Colors.dragShadow

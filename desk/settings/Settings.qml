@@ -29,10 +29,10 @@ Singleton {
             windows: {
                 gapsIn: 5,                  // iki pencere arası bunun iki katı
                 gapsOut: 10,                // ekran kenarına
-                rounding: 8,
+                rounding: 0,
                 dimInactive: true,
                 dimStrength: 0.15,
-                shadow: true
+                shadow: false
             },
             bar: {
                 // Sağdaki öğeler soldan sağa ve gizlenenler (kontrol merkezi ve saat gizlenemez)
@@ -47,14 +47,14 @@ Singleton {
             dock: {
                 pinned: null,               // null: eski dock.json'daki liste (DockApps)
                 behavior: "smart",          // smart (pencere gelince gizlen) · always · autohide
-                iconSize: 48,
+                iconSize: 32,
                 places: true,               // İndirilenler ve çöp kutusu
                 badges: true,
                 indicators: true
             },
             notifications: {
                 popupSeconds: 5,
-                hiddenApps: [],             // adada gösterilmeyenler (merkezde yine görünür)
+                hiddenApps: [],             // kartta gösterilmeyenler (merkezde yine görünür)
                 quietSchedule: false,       // her gün belli saatlerde rahatsız etme
                 quietFrom: 1380,
                 quietTo: 420

@@ -12,6 +12,7 @@ Burada kullanım ayarları var; hepsi aşağıdaki sabitlerde. Dosyalardaki baş
   ~/.local/share/dolphin/view_properties/global/.directory
                                   bütün klasörlerde aynı görünüm (liste, klasörler önce)
   ~/.local/share/user-places.xbel kenar çubuğu: sade yerler, gereksiz gruplar gizli
+  ~/.local/share/kxmlgui5/dolphin/dolphinui.rc  tek şeritli araç çubuğu (theme/dolphin/dolphinui.rc)
                                   (sağ tık → "Gizli Yerleri Göster" ile geri gelir)
 
 Dolphin açıkken çalışmaz: kapanırken kendi ayarlarını yazar ve bunları ezerdi.
@@ -27,9 +28,10 @@ from urllib.parse import quote
 from apps_theme import update_ini, write_if_changed
 
 HOME = Path.home()
+DOLPHIN_UI = Path(__file__).resolve().parent.parent / "theme" / "dolphin" / "dolphinui.rc"
 
 # ---------- Kararlar ----------
-ICON_THEME = "Colloid-Dark"
+ICON_THEME = "Colloid-Grey-Gruvbox-Dark"
 VIEW_MODE = 1            # 0: simgeler, 1: ayrıntılı liste, 2: sıkışık
 SINGLE_CLICK = False     # çift tıkla aç
 TERMINAL = "kitty"
@@ -177,13 +179,15 @@ def main():
             "BrowseThroughArchives": "true",    # zip'in içine klasör gibi girilir
             "UseTabForSwitchingSplitView": "true",
             "ConfirmClosingMultipleTabs": "false",
+            "ShowStatusBar": "FullWidth",
         },
+        "MainWindow": {"MenuBar": "Disabled"},
         "UiSettings": {"ColorScheme": "Desk"},  # renkler: apps_theme.py (Dolphin'in menüsündeki seçimi ezer)
         "PreviewSettings": {"Plugins": ",".join(PREVIEW_PLUGINS), "MaximumRemoteSize": "0"},
         "DetailsMode": {"PreviewSize": "22", "ExpandableFolders": "true"},
         "IconsMode": {"PreviewSize": "80"},
         "PlacesPanel": {"IconSize": "16"},     # kenar çubuğu Finder gibi küçük simgeli
-        "MainWindow][Toolbar mainToolBar": {"ToolButtonStyle": "IconOnly"},  # araç çubuğunda yazı yok
+        "MainWindow][Toolbar mainToolBar": {"ToolButtonStyle": "IconOnly", "IconSize": "16"},  # araç çubuğunda yazı yok
     })
     ini(HOME / ".local/share/dolphin/view_properties/global/.directory", {
         "Dolphin": {
@@ -198,6 +202,9 @@ def main():
     })
     if setup_places():
         changed.append(HOME / ".local/share/user-places.xbel")
+    ui = HOME / ".local/share/kxmlgui5/dolphin/dolphinui.rc"
+    if write_if_changed(ui, DOLPHIN_UI.read_text()):
+        changed.append(ui)
     if changed:
         print("Dolphin ayarlandı (açınca görünür):", *(f"  {p}" for p in changed), sep="\n", file=sys.stderr)
     else:

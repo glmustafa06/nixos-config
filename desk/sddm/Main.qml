@@ -27,8 +27,9 @@ Rectangle {
     readonly property color buttonColor: Qt.rgba(1, 1, 1, 0.14)
     readonly property color buttonHover: Qt.rgba(1, 1, 1, 0.24)
     readonly property color errorColor: "#e5484d"
-    readonly property color menuColor: Qt.rgba(30 / 255, 32 / 255, 36 / 255, 0.92)
-    readonly property string fontFamily: "Inter"
+    readonly property color menuColor: Qt.rgba(22 / 255, 21 / 255, 20 / 255, 1)
+    readonly property string fontFamily: "IBM Plex Sans"
+    readonly property string monoFamily: "IBM Plex Mono"
 
     // ---------- Durum ----------
     property string password: ""
@@ -189,17 +190,18 @@ Rectangle {
     Column {
         anchors.horizontalCenter: parent.horizontalCenter
         y: Math.round(parent.height * 0.12)
-        spacing: -6
+        spacing: 4
         layer.enabled: true
         layer.effect: TextShadow {}
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: root.turkish.toString(root.now, "dddd, d MMMM")
+            text: root.turkish.toString(root.now, "dddd, d MMMM").replace(/i/g, "İ").toUpperCase()
             color: root.textColor
-            font.family: root.fontFamily
-            font.pixelSize: 26
-            font.weight: Font.DemiBold
+            font.family: root.monoFamily
+            font.pixelSize: 18
+            font.weight: Font.Medium
+            font.letterSpacing: 2
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -207,7 +209,7 @@ Rectangle {
             color: root.textColor
             font.family: root.fontFamily
             font.pixelSize: 150
-            font.weight: Font.Bold
+            font.weight: Font.Medium
             font.features: {
                 "tnum": 1
             }
@@ -225,7 +227,7 @@ Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             width: 76
             height: 76
-            radius: 38
+            radius: 0
             color: root.fieldColor
             border.width: 1
             border.color: root.fieldBorder
@@ -263,7 +265,7 @@ Rectangle {
                 layer.enabled: true
                 Rectangle {
                     anchors.fill: parent
-                    radius: 38
+                    radius: 0
                 }
             }
         }
@@ -299,7 +301,7 @@ Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             width: 280
             height: 40
-            radius: 20
+            radius: 0
             color: root.fieldColor
             border.width: 1
             border.color: root.failure !== "" ? root.errorColor : root.fieldBorder
@@ -394,7 +396,7 @@ Rectangle {
                     Rectangle {
                         width: 9
                         height: 9
-                        radius: 4.5
+                        radius: 0
                         color: root.textColor
                     }
                 }
@@ -425,7 +427,7 @@ Rectangle {
                         required property int index
                         width: 8
                         height: 8
-                        radius: 4
+                        radius: 0
                         color: root.textColor
                         opacity: 0.3
 
@@ -461,7 +463,7 @@ Rectangle {
                 visible: root.password !== "" && !root.busy
                 width: 30
                 height: 30
-                radius: 15
+                radius: 0
                 color: submitMouse.containsMouse ? root.buttonHover : root.buttonColor
 
                 Icon {
@@ -518,7 +520,7 @@ Rectangle {
 
             width: sessionRow.implicitWidth + 28
             height: 36
-            radius: 18
+            radius: 0
             color: sessionMouse.containsMouse || sessionMenu.visible ? root.buttonHover : root.buttonColor
 
             RowLayout {
@@ -566,7 +568,7 @@ Rectangle {
             visible: false
             width: Math.max(220, sessionList.implicitWidth + 12)
             height: sessionList.implicitHeight + 12
-            radius: 14
+            radius: 0
             color: root.menuColor
             border.width: 1
             border.color: Qt.rgba(1, 1, 1, 0.11)
@@ -586,7 +588,7 @@ Rectangle {
 
                         width: sessionList.width
                         height: 34
-                        radius: 9
+                        radius: 0
                         color: itemMouse.containsMouse ? Qt.rgba(1, 1, 1, 0.12) : "transparent"
 
                         RowLayout {
@@ -692,7 +694,7 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter
             implicitWidth: 44
             implicitHeight: 44
-            radius: 22
+            radius: 0
             color: powerButton.armed ? root.errorColor : powerMouse.containsMouse ? root.buttonHover : root.buttonColor
 
             Icon {

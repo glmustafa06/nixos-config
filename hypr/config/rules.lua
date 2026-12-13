@@ -57,12 +57,12 @@ hl.window_rule({
     no_focus = true,
 })
 
--- desk: menüler, kontrol merkezi, bildirim merkezi, arama ve duvar kâğıdı seçici hafifçe
+-- desk: menüler, kontrol merkezi, bildirim merkezi, müzik paneli, bildirim kartı, arama ve duvar kâğıdı seçici hafifçe
 -- büyüyerek açılır, solarak kapanır. Hızlar appearance.lua → layersIn / layersOut.
 -- Ses göstergesi (desk-osd) yalnızca solar.
 hl.layer_rule({
     name = "desk-popin",
-    match = { namespace = "^desk-(menu|control-center|notification-center|search|wallpaper-picker)$" },
+    match = { namespace = "^desk-(menu|control-center|notification-center|media|notice|search|wallpaper-picker)$" },
     animation = "popin 92%",
 })
 

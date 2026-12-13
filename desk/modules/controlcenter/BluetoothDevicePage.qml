@@ -56,15 +56,25 @@ ColumnLayout {
                 Rectangle {
                     implicitWidth: 40
                     implicitHeight: 40
-                    radius: 20
-                    color: root.device?.connected ? Colors.accent : Colors.circleOff
+                    radius: 0
+                    color: "transparent"
+                    border.width: 1
+                    border.color: Colors.panelBorder
 
                     Icon {
                         anchors.centerIn: parent
                         name: BluetoothStatus.iconFor(root.device)
                         size: 19
                         strokeWidth: 2.2
-                        color: root.device?.connected ? Colors.accentForeground : Colors.circleOffIcon
+                        color: Colors.text
+                    }
+                    Lamp {
+                        anchors {
+                            top: parent.top
+                            right: parent.right
+                            margins: 4
+                        }
+                        visible: root.device?.connected ?? false
                     }
                 }
 

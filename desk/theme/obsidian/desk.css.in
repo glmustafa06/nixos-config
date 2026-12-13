@@ -1,0 +1,85 @@
+/* desk: scripts/apps_theme.py üretir (duvar kâğıdı değişince); elle değiştirme. */
+body {
+    --accent-h: {{accent_h}};
+    --accent-s: {{accent_s}}%;
+    --accent-l: {{accent_l}}%;
+    --font-interface-theme: "IBM Plex Sans";
+    --font-text-theme: "IBM Plex Sans";
+    --font-monospace-theme: "IBM Plex Mono";
+    --radius-s: 0;
+    --radius-m: 0;
+    --radius-l: 0;
+    --radius-xl: 0;
+    --tab-radius: 0;
+    --tab-radius-active: 0;
+    --checkbox-radius: 0;
+    --callout-radius: 0;
+    --image-radius: 0;
+    --input-radius: 0;
+    --button-radius: 0;
+    --clickable-icon-radius: 0;
+    --code-radius: 0;
+}
+
+.theme-dark {
+    --background-primary: #121110;
+    --background-primary-alt: #161514;
+    --background-secondary: #161514;
+    --background-secondary-alt: #121110;
+    --background-modifier-border: #302e2b;
+    --background-modifier-border-hover: #3d3a36;
+    --background-modifier-border-focus: {{accent}};
+    --background-modifier-hover: rgba(255, 255, 255, 0.06);
+    --background-modifier-active-hover: rgba(255, 255, 255, 0.09);
+    --background-modifier-form-field: #0f0e0d;
+    --text-normal: #ece8e0;
+    --text-muted: #a8a299;
+    --text-faint: #8c877e;
+    --text-on-accent: {{accent_fg}};
+    --divider-color: #302e2b;
+    --tab-container-background: #161514;
+    --titlebar-background: #161514;
+    --titlebar-background-focused: #161514;
+    --ribbon-background: #161514;
+    --ribbon-background-collapsed: #121110;
+    --code-background: #161514;
+    --table-border-color: #302e2b;
+    --hr-color: #302e2b;
+    --nav-item-background-active: #2a2825;
+    --nav-item-background-hover: rgba(255, 255, 255, 0.06);
+    --modal-background: #161514;
+    --modal-border-color: #302e2b;
+    --shadow-s: none;
+    --shadow-l: none;
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+    display: none;
+}
+
+.workspace-tab-header.is-active {
+    box-shadow: inset 0 -2px var(--interactive-accent);
+}
+
+.tree-item-self.is-active,
+.nav-file-title.is-active {
+    box-shadow: inset 3px 0 var(--interactive-accent);
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.HyperMD-header-1,
+.HyperMD-header-2 {
+    border-bottom: 1px solid var(--background-modifier-border);
+    padding-bottom: 4px;
+}
+
+.menu,
+.modal,
+.popover,
+.suggestion-container,
+.prompt {
+    border: 1px solid #302e2b;
+    box-shadow: none;
+}

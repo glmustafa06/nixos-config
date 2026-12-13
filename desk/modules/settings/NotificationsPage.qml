@@ -6,7 +6,7 @@ import qs.components
 import qs.services
 import qs.settings
 
-// Bildirimler: adadaki süre, rahatsız etme (zamanlı), uygulama başına gösterme, takvim hatırlatması
+// Bildirimler: açılır kartın süresi, rahatsız etme (zamanlı), uygulama başına gösterme, takvim hatırlatması
 SettingsPage {
     title: "Bildirimler"
 
@@ -15,10 +15,10 @@ SettingsPage {
     }, (_, i) => i * 30)
 
     SettingsSection {
-        title: "Ada"
+        title: "Açılır bildirim"
 
         StepperRow {
-            title: "Adada kalma süresi"
+            title: "Ekranda kalma süresi"
             subtitle: "Fare üstündeyken kapanmaz"
             setting: "notifications.popupSeconds"
             values: [3, 5, 8, 12, 20]
@@ -28,7 +28,7 @@ SettingsPage {
 
     SettingsSection {
         title: "Rahatsız etme"
-        footer: "Açıkken bildirimler adada çıkmaz, merkezde birikir. Zamanlama sürerken kontrol merkezinden kapatırsan bitişine kadar kapalı kalır."
+        footer: "Açıkken bildirimler açılmaz, merkezde birikir. Zamanlama sürerken kontrol merkezinden kapatırsan bitişine kadar kapalı kalır."
 
         SwitchRow {
             title: "Rahatsız etme"
@@ -60,7 +60,7 @@ SettingsPage {
 
     SettingsSection {
         title: "Uygulamalar"
-        footer: "Kapattığın uygulamaların bildirimleri adada çıkmaz, yalnızca bildirim merkezinde görünür."
+        footer: "Kapattığın uygulamaların bildirimleri açılmaz, yalnızca bildirim merkezinde görünür."
 
         Repeater {
             model: Notifications.knownApps

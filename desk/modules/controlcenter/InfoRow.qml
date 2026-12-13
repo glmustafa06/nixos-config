@@ -26,7 +26,7 @@ RowLayout {
         horizontalAlignment: Text.AlignRight
         text: root.value === "" ? "—" : root.value
         color: Colors.text
-        font.family: Typography.family
+        font.family: Typography.mono
         font.pixelSize: Typography.small
         font.features: {
             "tnum": 1
@@ -39,7 +39,7 @@ RowLayout {
         visible: root.copyable && root.value !== ""
         implicitWidth: 22
         implicitHeight: 22
-        radius: 6
+        radius: 0
         color: copyMouse.containsMouse ? Colors.hover : "transparent"
 
         Icon {

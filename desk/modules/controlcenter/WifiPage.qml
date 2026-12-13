@@ -159,7 +159,7 @@ ColumnLayout {
                     WifiIcon {
                         size: 15
                         strength: entry.modelData.signalStrength
-                        color: entry.modelData.connected ? Colors.accentForeground : Colors.circleOffIcon
+                        color: Colors.text
                     }
                 }
                 onClicked: root.select(entry.modelData)

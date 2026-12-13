@@ -20,7 +20,7 @@ Rectangle {
 
     implicitWidth: 200
     implicitHeight: 30
-    radius: 8
+    radius: 0
     color: Colors.field
     border.width: 1
     border.color: input.activeFocus ? Colors.accent : Colors.panelBorder
@@ -90,7 +90,7 @@ Rectangle {
         Rectangle {
             anchors.fill: parent
             visible: input.text !== ""
-            radius: 9
+            radius: 0
             color: clearMouse.containsMouse ? Colors.segmentSelected : Colors.circleOff
 
             Icon {

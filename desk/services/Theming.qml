@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Services.UPower
 import qs.settings
+import qs.theme
 
 // Hyprland'e çalışırken verilen ayarlar (nixos-config/hypr/config/desk.lua):
 //  - pilde hafif görünüm: ekran 60 Hz, bulanıklık tek geçiş, animasyonlar %20 kısa
@@ -64,6 +65,9 @@ Singleton {
             gaps_in: w.gapsIn,
             gaps_out: w.gapsOut,
             rounding: w.rounding,
+            border_size: 1,
+            active_border: `rgb(${String(Colors.accent).replace("#", "").slice(-6)})`,
+            inactive_border: `rgb(${String(Colors.windowBorder).replace("#", "").slice(-6)})`,
             dim_inactive: w.dimInactive,
             dim_strength: w.dimStrength,
             shadow: w.shadow,

@@ -20,27 +20,29 @@ Singleton {
     // Hepsinin saydamlığı bu tek sayıdan gelir.
     // Bulanıklık ve arka planın karartılması Hyprland'de:
     //   nixos-config/hypr/config/appearance.lua → blur (size, brightness)
-    readonly property real glassOpacity: 0.78
+    readonly property real glassOpacity: 1.0
     // Taban: Hyprland'de blur brightness 0.8 iken bunun altında beyaz zeminde yazılar okunmuyor.
     // glassOpacity bundan düşük yazılırsa taban kullanılır (ve günlüğe uyarı düşer).
     // Daha saydam cam istersen: blur brightness'ı düşür, contrast.py yeni tabanı söyler, buraya yaz.
-    readonly property real glassMinOpacity: 0.78
+    readonly property real glassMinOpacity: 0.93
     // Ayarlar → Görünüm → "Saydamlığı azalt": cam neredeyse örtücü olur.
     // (true * 0.94 = 0.94, false * 0.94 = 0: contrast.py de bu satırı okuyabilsin diye koşulsuz yazıldı)
     readonly property real glassSolidOpacity: 0.94
-    readonly property color glass: Qt.rgba(30 / 255, 32 / 255, 36 / 255, Math.max(glassOpacity, glassMinOpacity, Settings.reduceTransparency * glassSolidOpacity))
+    readonly property color glass: Qt.rgba(22 / 255, 21 / 255, 20 / 255, Math.max(glassOpacity, glassMinOpacity, Settings.reduceTransparency * glassSolidOpacity))
 
     readonly property color panel: glass
-    readonly property color panelBorder: Qt.rgba(1, 1, 1, 0.11)
-    readonly property color glassEdge: Qt.rgba(1, 1, 1, 0.20)        // camın üst kenarındaki ince ışık (GlassEdge)
+    readonly property color panelBorder: "#302e2b"
+    readonly property color windowBorder: "#302e2b"
+    readonly property color glassEdge: Qt.rgba(1, 1, 1, 0.06)        // camın üst kenarındaki ince ışık (GlassEdge)
     readonly property color tile: Qt.rgba(1, 1, 1, 0.08)
     readonly property color tileBorder: Qt.rgba(1, 1, 1, 0.05)      // kutuların iç kenarı
     readonly property color tileHover: Qt.rgba(1, 1, 1, 0.12)       // tıklanabilir kutunun üstüne gelince
     readonly property color hover: Qt.rgba(1, 1, 1, 0.14)           // satırın üstüne gelince
+    readonly property color lampOff: Qt.rgba(1, 1, 1, 0.16)
 
     // --- Düğmeler ve alanlar
     readonly property color circleOff: Qt.rgba(1, 1, 1, 0.11)       // kapalı düğmenin zemini
-    readonly property color circleOffIcon: "#e9e6e0"
+    readonly property color circleOffIcon: "#ece8e0"
     readonly property color circleHover: Qt.rgba(1, 1, 1, 0.18)
     readonly property color button: circleOff
     readonly property color buttonHover: Qt.rgba(1, 1, 1, 0.15)
@@ -48,7 +50,7 @@ Singleton {
     readonly property color sliderTrack: Qt.rgba(1, 1, 1, 0.13)
     readonly property color sliderFill: "#efede8"
     readonly property color sliderIcon: "#55595e"
-    readonly property color footerText: "#d2cfc9"
+    readonly property color footerText: "#cfc9bf"
     // Tehlikeli eylemler (unut, sil)
     readonly property color danger: "#ffcdc7"
     readonly property color dangerFill: Qt.rgba(1, 0.4, 0.35, 0.10)
@@ -78,28 +80,28 @@ Singleton {
     readonly property color previewBadge: Qt.rgba(0, 0, 0, 0.62)        // önizlemedeki yuvarlak düğmeler
     readonly property color previewButtonHover: Qt.rgba(0, 0, 0, 0.8)
     readonly property color previewShade: Qt.rgba(0, 0, 0, 0.62)        // önizlemenin altındaki karartma
-    readonly property color recordDot: "#ff453a"                        // kayıt sürerken adadaki nokta
+    readonly property color recordDot: "#ff453a"                        // kayıt sürerken bardaki nokta
     readonly property color switcherSelected: Qt.rgba(1, 1, 1, 0.16)    // pencere değiştiricide seçili simgenin zemini
     readonly property color dockIndicator: Qt.rgba(233 / 255, 230 / 255, 224 / 255, 0.62) // açık uygulamanın noktası
     readonly property color dockIndicatorFocused: accent                // odaktaki uygulamanınki
     readonly property color dockShadow: Qt.rgba(0, 0, 0, 0.32)         // dock'un altındaki yumuşak gölge
     readonly property color dockSeparator: Qt.rgba(1, 1, 1, 0.14)
     // Ad etiketi: küçük olduğu için bulanıklık yerine neredeyse örtücü
-    readonly property color tooltip: Qt.rgba(30 / 255, 32 / 255, 36 / 255, 0.94)
+    readonly property color tooltip: Qt.rgba(22 / 255, 21 / 255, 20 / 255, 1)
 
     // --- Ayarlar penceresi (modules/settings): kenar çubuğu cam, içerik örtücü
-    readonly property color settingsBackground: "#1c1e22"
-    readonly property color settingsCard: Qt.rgba(1, 1, 1, 0.055)          // ayar kartı
-    readonly property color settingsCardBorder: Qt.rgba(1, 1, 1, 0.06)
-    readonly property color settingsSeparator: Qt.rgba(1, 1, 1, 0.07)      // kartın satırları arası
+    readonly property color settingsBackground: "#121110"
+    readonly property color settingsCard: Qt.rgba(1, 1, 1, 0)          // ayar kartı
+    readonly property color settingsCardBorder: "#302e2b"
+    readonly property color settingsSeparator: "#302e2b"      // kartın satırları arası
     readonly property color settingsRowHover: Qt.rgba(1, 1, 1, 0.04)
     readonly property color sidebarSelected: Qt.rgba(1, 1, 1, 0.13)        // seçili bölüm
     readonly property color segment: Qt.rgba(0, 0, 0, 0.26)                // seçenek düğmelerinin zemini
     readonly property color segmentSelected: Qt.rgba(1, 1, 1, 0.16)
     readonly property color sliderTrackThin: Qt.rgba(1, 1, 1, 0.16)
     readonly property color sliderKnob: "#f3f1ed"
-    readonly property color keyCap: Qt.rgba(1, 1, 1, 0.09)                 // kısayol tuşu
-    readonly property color keyCapBorder: Qt.rgba(1, 1, 1, 0.13)
+    readonly property color keyCap: Qt.rgba(1, 1, 1, 0)                 // kısayol tuşu
+    readonly property color keyCapBorder: "#302e2b"
     readonly property color dragShadow: Qt.rgba(0, 0, 0, 0.45)             // sürüklenen satırın gölgesi
     // Bölüm simgelerinin kareleri (beyaz simge okunsun diye orta-koyu tonlar)
     readonly property var settingsSections: ({
@@ -137,27 +139,15 @@ Singleton {
     readonly property color wallpaperAccent: readableAccent(Qt.color(colorFile.accent))
 
     // --- Yazı
-    readonly property color text: "#f3f1ed"
-    readonly property color textMuted: "#c6cacf"   // ikincil bilgi (alt başlık, ağ adı)
-    readonly property color textFaint: "#a9adb3"   // önemsiz bilgi (süre, ipucu, bölüm başlığı)
+    readonly property color text: "#ece8e0"
+    readonly property color textMuted: "#a8a299"   // ikincil bilgi (alt başlık, ağ adı)
+    readonly property color textFaint: "#8c877e"   // önemsiz bilgi (süre, ipucu, bölüm başlığı)
 
     // --- Durum renkleri
     readonly property color microphone: "#ff9a2a"
     readonly property color camera: "#4cd07d"
     readonly property color warning: "#ffb25e"     // camın üstündeki uyarı yazısı
 
-    // ===== Ada (her zaman siyah; duvar kâğıdından etkilenmez) =====
-    readonly property color island: "#000000"
-    readonly property color islandText: "#cfcbc4"
-    readonly property color islandMuted: "#a7a39c"   // sanatçı
-    readonly property color islandFaint: "#8f8b85"   // süreler
-    readonly property color islandTrack: Qt.rgba(1, 1, 1, 0.15)   // ilerleme çubuğunun boş kısmı
-    readonly property color islandProgress: "#ebe8e2"
-    readonly property color islandButton: Qt.rgba(1, 1, 1, 0.12)  // oynat/duraklat düğmesinin zemini
-    readonly property color islandButtonHover: Qt.rgba(1, 1, 1, 0.08)
-    readonly property color islandButtonActive: Qt.rgba(1, 1, 1, 0.18)  // dolu düğmenin üstüne gelince
-    readonly property color islandDot: Qt.rgba(1, 1, 1, 0.62)     // penceresi olan çalışma alanı
-    readonly property color islandDotEmpty: Qt.rgba(1, 1, 1, 0.22)
     readonly property color albumPlaceholder: "#1d2a2e"
 
     // ===== Kilit ekranı: duvar kâğıdının bulanık hâli üstünde beyaz yazı =====
@@ -188,16 +178,16 @@ Singleton {
     // Ayarlar → Görünüm → Bar: "auto" ölçüme uyar; "dark" ya da "light" sabitler
     readonly property string barToneSetting: Settings.s.appearance.barTone
     readonly property bool barToneForced: barToneSetting === "dark" || barToneSetting === "light"
-    readonly property bool lightBar: barToneForced ? barToneSetting === "light" : colorFile.barTone === "light"
+    readonly property bool lightBar: barToneSetting === "light"
     // Renklerin üretildiği resim (colors.sh); duvar kâğıdı seçilmemişse başlangıç duvar kâğıdı bu olur
     readonly property string source: colorFile.source
 
     // Koyu duvar kâğıdı: açık yazı
-    readonly property color barDarkBackground: Qt.rgba(16 / 255, 18 / 255, 22 / 255, 0.36)
-    readonly property color barDarkBorder: Qt.rgba(1, 1, 1, 0.06)
-    readonly property color barDarkText: "#f3f1ed"
-    readonly property color barDarkTextMuted: "#c6cacf"
-    readonly property color barDarkHover: Qt.rgba(1, 1, 1, 0.17)
+    readonly property color barDarkBackground: Qt.rgba(22 / 255, 21 / 255, 20 / 255, 1)
+    readonly property color barDarkBorder: "#302e2b"
+    readonly property color barDarkText: "#ece8e0"
+    readonly property color barDarkTextMuted: "#a8a299"
+    readonly property color barDarkHover: Qt.rgba(1, 1, 1, 0.08)
     // Açık duvar kâğıdı: koyu yazı
     readonly property color barLightBackground: Qt.rgba(1, 1, 1, 0.30)
     readonly property color barLightBorder: Qt.rgba(0, 0, 0, 0.08)

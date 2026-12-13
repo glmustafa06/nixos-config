@@ -1,17 +1,17 @@
--- Görünüm: köşe 8, pencereler arası 10, ekran kenarına 10; kenarlık yok
+-- Görünüm: köşe 0, pencereler arası 10, ekran kenarına 10; 1 px kenarlık
 
 hl.config({
     general = {
         gaps_in = 5, -- iki pencere arası 2 × 5 = 10 px
         gaps_out = 10,
-        -- Kenarlık yok; odaktaki pencere, ötekiler hafifçe karardığı için belli olur (dim_inactive)
-        border_size = 0,
+        -- 1 px kenarlık: odaktaki pencere vurgu renginde (desk verir); ötekiler ayrıca hafifçe kararır (dim_inactive)
+        border_size = 1,
         resize_on_border = true, -- kenarlık olmasa da kenardan tutup boyutlandırılır
         layout = "dwindle",
     },
 
     decoration = {
-        rounding = 8,
+        rounding = 0,
         rounding_power = 2,
         active_opacity = 1.0,
         inactive_opacity = 1.0,
@@ -20,7 +20,7 @@ hl.config({
         dim_strength = 0.15,
 
         shadow = {
-            enabled = true,
+            enabled = false,
             range = 24,
             render_power = 3,
             color = 0x66000000,
@@ -28,7 +28,7 @@ hl.config({
 
         -- Buzlu cam. Pil için makul değerler (plan: Sorun 29); pilde geçiş 1 (config/desk.lua)
         blur = {
-            enabled = true,
+            enabled = false,
             size = 5,
             passes = 2,
             new_optimizations = true,
@@ -51,6 +51,10 @@ hl.config({
         force_default_wallpaper = 0,
         focus_on_activate = false,
     },
+})
+hl.config({
+    ["general.col.active_border"] = "rgb(a8a299)",
+    ["general.col.inactive_border"] = "rgb(302e2b)",
 })
 
 -- Animasyonlar: Mango'daki hızlar (hız 1 = 100 ms)

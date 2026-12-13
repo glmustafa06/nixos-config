@@ -9,7 +9,7 @@ Text {
     Layout.topMargin: 4
     Layout.bottomMargin: 2
     color: Colors.textFaint
-    font.family: Typography.family
-    font.pixelSize: Typography.small
-    font.weight: Font.DemiBold
+    font.family: Typography.mono
+    font.pixelSize: 11
+    font.letterSpacing: 0.6
 }

@@ -94,7 +94,7 @@ Item {
                 Rectangle {
                     width: 13
                     height: 13
-                    radius: 4
+                    radius: 0
                     color: "transparent"
                     border.width: 1.6
                     border.color: root.color

@@ -80,15 +80,24 @@ Tile {
                 Layout.alignment: Qt.AlignTop
                 implicitWidth: 40
                 implicitHeight: 40
-                radius: 20
-                color: Colors.accent
+                radius: 0
+                color: "transparent"
+                border.width: 1
+                border.color: Colors.panelBorder
 
                 Icon {
                     anchors.centerIn: parent
                     name: BluetoothStatus.iconFor(root.device)
                     size: 19
                     strokeWidth: 2.2
-                    color: Colors.accentForeground
+                    color: Colors.text
+                }
+                Lamp {
+                    anchors {
+                        top: parent.top
+                        right: parent.right
+                        margins: 4
+                    }
                 }
             }
 
