@@ -70,10 +70,6 @@ PanelWindow {
     mask: Region {
         item: panel
     }
-    BackgroundEffect.blurRegion: Region {
-        item: panel
-        radius: panel.radius
-    }
 
     HyprlandFocusGrab {
         active: root.open
@@ -91,11 +87,9 @@ PanelWindow {
 
         anchors.fill: parent
         radius: 0
-        color: Colors.glass
+        color: Colors.panel
         border.width: 1
         border.color: Colors.panelBorder
-
-        GlassEdge {}
 
         Keys.onEscapePressed: root.open = false
 

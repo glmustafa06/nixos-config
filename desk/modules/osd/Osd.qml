@@ -50,11 +50,6 @@ PanelWindow {
     implicitWidth: Metrics.osdWidth
     implicitHeight: panel.implicitHeight
 
-    BackgroundEffect.blurRegion: Region {
-        item: panel
-        radius: panel.radius
-    }
-
     Timer {
         id: hideTimer
         interval: 1500

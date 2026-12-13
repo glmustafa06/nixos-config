@@ -44,4 +44,8 @@ Item {
         cursorShape: Qt.PointingHandCursor
         onClicked: root.toggled()
     }
+    NavTarget {
+        outset: 3
+        onActivated: root.toggled()
+    }
 }

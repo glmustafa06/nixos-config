@@ -16,6 +16,9 @@ Item {
     signal pressed        // menü başlıkları basınca açılır (macOS gibi)
     signal rightClicked
     signal middleClicked
+    // Fare öğenin üstünde gerçekten oynadı. Kısayolla bir panel açılınca Hyprland imlecin altındaki
+    // öğeye yeniden "girdi" diyor; menüler arası geçiş bu yüzden girmeye değil oynamaya bağlı.
+    signal hoverMoved
     // Tekerlek: her tam "çentik" için +1 (yukarı) ya da -1 (aşağı).
     // Dokunmatik yüzey çok küçük adımlar gönderdiği için adımlar biriktirilir;
     // yoksa iki parmakla hafif kaydırmak sesi bir anda sonuna kadar açardı.
@@ -51,6 +54,13 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+
+        property point enteredAt
+        onEntered: enteredAt = Qt.point(mouseX, mouseY)
+        onPositionChanged: event => {
+            if (Math.abs(event.x - enteredAt.x) + Math.abs(event.y - enteredAt.y) > 2)
+                root.hoverMoved();
+        }
         onPressed: event => {
             if (event.button === Qt.LeftButton)
                 root.pressed();

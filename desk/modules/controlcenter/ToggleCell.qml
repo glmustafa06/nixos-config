@@ -99,6 +99,9 @@ Item {
             cursorShape: Qt.PointingHandCursor
             onClicked: root.clicked()
         }
+        NavTarget {
+            onActivated: root.clicked()
+        }
     }
 
     Item {
@@ -133,6 +136,9 @@ Item {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: root.opened()
+        }
+        NavTarget {
+            onActivated: root.opened()
         }
     }
 }

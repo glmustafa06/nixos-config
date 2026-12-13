@@ -21,7 +21,10 @@ Row {
         return Hyprland.workspaces.values.find(ws => ws.id === id) ?? null;
     }
 
+    // Bulunduğun alana tıklamak bir şey yapmaz (yoksa Hyprland önceki alana döner: keybinds.lua)
     function activate(id) {
+        if (Hyprland.focusedWorkspace?.id === id)
+            return;
         const ws = workspace(id);
         if (ws)
             ws.activate();

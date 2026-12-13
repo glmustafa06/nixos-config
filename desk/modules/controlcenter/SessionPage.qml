@@ -86,7 +86,7 @@ ColumnLayout {
             Layout.fillWidth: true
             icon: modelData.icon
             title: modelData.title
-            subtitle: waiting ? "Onaylamak için tekrar tıkla" : ""
+            subtitle: waiting ? "Onaylamak için tekrar bas" : ""
             active: waiting
             onClicked: root.run(modelData)
         }

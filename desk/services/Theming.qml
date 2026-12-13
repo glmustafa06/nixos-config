@@ -8,7 +8,7 @@ import qs.settings
 import qs.theme
 
 // Hyprland'e çalışırken verilen ayarlar (nixos-config/hypr/config/desk.lua):
-//  - pilde hafif görünüm: ekran 60 Hz, bulanıklık tek geçiş, animasyonlar %20 kısa
+//  - pilde hafif görünüm: animasyonlar %20 kısa
 //    (Ayarlar → Pil ve güç'te kapatılabilir)
 //  - Ayarlar penceresindekiler: pencere boşlukları, köşeler, karartma, gölge, animasyonlar,
 //    klavye düzenleri, dokunmatik yüzey … (desk.apply_settings)

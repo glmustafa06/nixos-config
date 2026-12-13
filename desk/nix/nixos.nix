@@ -94,9 +94,8 @@ in
       '';
 
       fonts.packages = with pkgs; [
-        inter # desk'in yazı tipi (giriş ekranı da)
+        ibm-plex # desk'in yazı tipi: arayüz IBM Plex Sans, teknik değerler IBM Plex Mono (giriş ekranı da)
         jetbrains-mono # kitty (theme/kitty/settings.conf)
-        ibm-plex
       ];
     }
 

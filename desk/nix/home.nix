@@ -17,7 +17,7 @@ let
   runtime = with pkgs; [
     quickshell
     matugen # duvar kâğıdından vurgu rengi
-    imagemagick # duvar kâğıdının parlaklığını ölçer (bar, kilit ekranı)
+    imagemagick # giriş ekranının duvar kâğıdı (login_screen.py), ekran görüntüsünde pencere kırpma
     python3 # scripts/*.py
     procps # pgrep, pkill
     cliphist # pano geçmişi (Super+V)

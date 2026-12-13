@@ -1,5 +1,6 @@
 import QtQuick
 import qs.theme
+import qs.components
 
 // Yazılı düğme. Türler: normal, vurgulu (accent), tehlikeli (danger: unut, sil gibi).
 Rectangle {
@@ -45,5 +46,10 @@ Rectangle {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
+    }
+    NavTarget {
+        enabled: root.enabled_
+        outset: root.accent || root.danger ? 3 : 0
+        onActivated: root.clicked()
     }
 }

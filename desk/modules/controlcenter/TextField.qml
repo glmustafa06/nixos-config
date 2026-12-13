@@ -1,5 +1,6 @@
 import QtQuick
 import qs.theme
+import qs.components
 
 // Tek satırlık yazı kutusu (ağ adı, şifre, cihaz adı)
 Rectangle {
@@ -50,5 +51,10 @@ Rectangle {
             color: Colors.textFaint
             font: input.font
         }
+    }
+
+    NavTarget {
+        frame: false
+        field: input
     }
 }

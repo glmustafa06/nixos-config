@@ -15,11 +15,15 @@ PanelWindow {
     readonly property bool open: controller !== null && controller.openMenu === menuKey && Media.active
     readonly property var windows: visible ? [root] : []
 
+    // Esc kapatır. Oklar, Tab, Enter, Boşluk: services/KeyNav.qml; hiçbir şey seçili değilken
+    // Boşluk çalar/duraklatır.
     function handleKey(event) {
         if (event.key === Qt.Key_Escape) {
             controller?.closeMenus();
             return true;
         }
+        if (KeyNav.handle(panel, event, null))
+            return true;
         if (event.key === Qt.Key_Space) {
             Media.togglePlaying();
             return true;
@@ -27,7 +31,10 @@ PanelWindow {
         return false;
     }
 
-    onOpenChanged: controller?.menuOpened(root, open)
+    onOpenChanged: {
+        controller?.menuOpened(root, open);
+        KeyNav.reset();
+    }
 
     readonly property real popupLeft: {
         if (!open || !anchorItem)
@@ -91,6 +98,12 @@ PanelWindow {
 
                     TapHandler {
                         onTapped: {
+                            root.controller?.closeMenus();
+                            Media.raise();
+                        }
+                    }
+                    NavTarget {
+                        onActivated: {
                             root.controller?.closeMenus();
                             Media.raise();
                         }
@@ -164,6 +177,17 @@ PanelWindow {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: mouse => Media.seek(mouse.x / width)
                     }
+                    // Klavye: ←/→ 5 saniye
+                    NavTarget {
+                        anchors.fill: undefined
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        height: 14
+                        enabled: Media.canSeek
+                        horizontal: true
+                        onStepped: delta => Media.seek((Media.position + delta * 5) / Media.length)
+                    }
                 }
 
                 Text {
@@ -235,6 +259,9 @@ PanelWindow {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: button.clicked()
+        }
+        NavTarget {
+            onActivated: button.clicked()
         }
     }
 }

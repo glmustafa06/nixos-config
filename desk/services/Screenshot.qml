@@ -418,7 +418,7 @@ Singleton {
     // Satty'nin ayarı: desk'in yazı tipi ve renkleri (ilk renk kırmızı, ikincisi vurgu rengi)
     function sattyConfig(file) {
         const accent = String(Colors.accent).replace("#", "").slice(-6);
-        return ["[general]", 'resize = { mode = "smart" }', "floating-hack = true", "corner-roundness = 8", 'initial-tool = "arrow"', 'copy-command = "wl-copy"', "annotation-size-factor = 1.4", `output-filename = ${toml(file)}`, "disable-notifications = true", 'actions-on-enter = ["save-to-clipboard", "save-to-file", "exit"]', 'actions-on-escape = ["exit"]', "no-window-decoration = true", "", "[font]", 'family = "Inter"', 'style = "Regular"', "", "[color-palette]", `palette = ["#ff3b30ff", "#${accent}ff", "#ffcc00ff", "#34c759ff", "#0a84ffff", "#ffffffff", "#1c1c1eff"]`, ""].join("\n");
+        return ["[general]", 'resize = { mode = "smart" }', "floating-hack = true", "corner-roundness = 8", 'initial-tool = "arrow"', 'copy-command = "wl-copy"', "annotation-size-factor = 1.4", `output-filename = ${toml(file)}`, "disable-notifications = true", 'actions-on-enter = ["save-to-clipboard", "save-to-file", "exit"]', 'actions-on-escape = ["exit"]', "no-window-decoration = true", "", "[font]", 'family = "IBM Plex Sans"', 'style = "Regular"', "", "[color-palette]", `palette = ["#ff3b30ff", "#${accent}ff", "#ffcc00ff", "#34c759ff", "#0a84ffff", "#ffffffff", "#1c1c1eff"]`, ""].join("\n");
     }
 
     function showInFolder(file) {

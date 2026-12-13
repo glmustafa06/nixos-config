@@ -113,7 +113,7 @@ FloatingWindow {
                 bottom: parent.bottom
             }
             width: Metrics.settingsSidebar
-            color: Colors.glass
+            color: Colors.panel
 
             // Üst şerit: pencereyi taşımak için tutulur (başlık çubuğu yok)
             MouseArea {

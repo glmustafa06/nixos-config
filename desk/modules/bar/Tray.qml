@@ -45,8 +45,8 @@ RowLayout {
             }
             onRightClicked: showMenu()
             onMiddleClicked: modelData.secondaryActivate()
-            onHoveredChanged: {
-                if (hovered && modelData.hasMenu)
+            onHoverMoved: {
+                if (modelData.hasMenu)
                     root.bar.hoverMenu(menuKey);
             }
             onScrolled: steps => modelData.scroll(steps * 120, false)
@@ -65,13 +65,6 @@ RowLayout {
                     Behavior on saturation {
                         NumberAnimation { duration: Metrics.durationFast }
                     }
-                    // Açık barda beyaz (tek renkli) simgeler kaybolmasın: çevresine ince koyu gölge
-                    shadowEnabled: Colors.lightBar
-                    shadowColor: Colors.trayHalo
-                    shadowBlur: 1
-                    blurMax: 6
-                    shadowHorizontalOffset: 0
-                    shadowVerticalOffset: 0
                 }
             }
 

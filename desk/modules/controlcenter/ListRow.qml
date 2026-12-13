@@ -35,6 +35,10 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
     }
+    NavTarget {
+        enabled: root.selectable
+        onActivated: root.clicked()
+    }
 
     RowLayout {
         anchors {
@@ -150,6 +154,9 @@ Rectangle {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: root.infoClicked()
+            }
+            NavTarget {
+                onActivated: root.infoClicked()
             }
         }
     }

@@ -46,11 +46,6 @@ PanelWindow {
             Qt.callLater(() => keys.forceActiveFocus());
     }
 
-    BackgroundEffect.blurRegion: Region {
-        item: panel
-        radius: panel.radius
-    }
-
     Item {
         id: keys
         focus: true
@@ -90,11 +85,9 @@ PanelWindow {
         width: row.implicitWidth + 28
         height: row.implicitHeight + label.implicitHeight + 40
         radius: 0
-        color: Colors.glass
+        color: Colors.panel
         border.width: 1
         border.color: Colors.panelBorder
-
-        GlassEdge {}
 
         Row {
             id: row

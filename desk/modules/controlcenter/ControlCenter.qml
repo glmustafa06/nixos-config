@@ -5,7 +5,7 @@ import qs.theme
 import qs.components
 import qs.services
 
-// Kontrol merkezi: barın altında, sağda açılan buzlu cam panel.
+// Kontrol merkezi: barın altında, sağda açılan opak panel.
 // Bardaki her simge kendi sayfasıyla açar (ses → ses sayfası, Wi-Fi → ağ listesi …);
 // kontrol merkezi simgesi genel sayfayla. Sayfalar üst üste açılır, geri oku bir öncekine döner.
 // Açılıp kapanmasını bar yönetir; menülerle aynı düzen (Bar.qml: openMenu).
@@ -43,6 +43,7 @@ PanelWindow {
     function changePage(newStack, newDirection) {
         direction = newDirection;
         animateNext = open;
+        KeyNav.reset();
         stack = newStack;
     }
 
@@ -72,21 +73,61 @@ PanelWindow {
         controller?.closeMenus();
     }
 
-    // Esc: önceki sayfaya dön; ilk sayfadaysa kapat
+    // Esc: önceki sayfaya dön; ilk sayfadaysa kapat. Oklar, Tab, Enter, Boşluk: services/KeyNav.qml.
+    // Harfler sayfa açar (Esc ana sayfaya döner).
     function handleKey(event) {
-        if (event.key !== Qt.Key_Escape)
+        if (event.key === Qt.Key_Escape) {
+            if (canGoBack)
+                back();
+            else
+                close();
+            return true;
+        }
+        if (KeyNav.handle(panel, event, keySink))
+            return true;
+        const name = letterPage(event);
+        if (name === "")
             return false;
-        if (canGoBack)
-            back();
-        else
-            close();
+        if (page !== name)
+            changePage([
+                {
+                    name: "main",
+                    data: null
+                },
+                {
+                    name: name,
+                    data: null
+                }
+            ], 1);
         return true;
+    }
+
+    // W Wi-Fi, B Bluetooth, A ses, P pil, O oturum
+    function letterPage(event) {
+        if (event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
+            return "";
+        switch (event.key) {
+        case Qt.Key_W:
+            return "wifi";
+        case Qt.Key_B:
+            return "bluetooth";
+        case Qt.Key_A:
+            return "sound";
+        case Qt.Key_P:
+            return "battery";
+        case Qt.Key_O:
+            return "session";
+        }
+        return "";
     }
 
     onOpenChanged: {
         controller?.menuOpened(root, open);
         Ui.controlCenterOpen = open;
         animateNext = false;
+        KeyNav.reset();
+        if (open)
+            Qt.callLater(() => keySink.forceActiveFocus());
     }
 
     visible: open
@@ -100,18 +141,13 @@ PanelWindow {
     margins.top: Metrics.popoutTop
     margins.right: Metrics.popoutRight
     exclusionMode: ExclusionMode.Ignore
-    // Wi-Fi şifresi yazılabilsin diye klavye alabilir (tıklanınca)
-    focusable: true
+    // Açıkken klavye burada: oklarla gezilir, şifre yazılır
+    WlrLayershell.keyboardFocus: open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "desk-control-center"
 
     implicitWidth: Metrics.controlCenterWidth
     implicitHeight: panel.implicitHeight
-
-    BackgroundEffect.blurRegion: Region {
-        item: panel
-        radius: panel.radius
-    }
 
     Rectangle {
         id: panel
@@ -124,12 +160,15 @@ PanelWindow {
         border.width: 1
         border.color: Colors.panelBorder
 
-        GlassEdge {}
-
         FocusScope {
             anchors.fill: parent
             focus: true
             Keys.onPressed: event => event.accepted = root.handleKey(event)
+
+            // Klavye odağı burada durur, tuşlar yukarıdaki Keys'e çıkar (yazı kutusu seçili değilken)
+            Item {
+                id: keySink
+            }
 
             Loader {
                 id: pages

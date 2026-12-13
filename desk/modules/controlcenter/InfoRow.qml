@@ -14,6 +14,11 @@ RowLayout {
 
     spacing: 8
 
+    function copy() {
+        Quickshell.execDetached(["wl-copy", root.value]);
+        copied.restart();
+    }
+
     Text {
         text: root.label
         color: Colors.textMuted
@@ -61,10 +66,10 @@ RowLayout {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: {
-                Quickshell.execDetached(["wl-copy", root.value]);
-                copied.restart();
-            }
+            onClicked: root.copy()
+        }
+        NavTarget {
+            onActivated: root.copy()
         }
     }
 }

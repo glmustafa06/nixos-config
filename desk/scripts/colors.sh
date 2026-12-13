@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Duvar kâğıdından kabuğun renklerini üretir ve ~/.local/state/desk/colors.json'a yazar:
-#   - vurgu rengi (matugen)
-#   - barın görünümü: açık duvar kâğıdında koyu yazı (scripts/bar_tone.py)
+# Duvar kâğıdından kabuğun vurgu rengini üretir (matugen) ve ~/.local/state/desk/colors.json'a yazar.
 # Sonra uygulamaların renkleri (apps_theme.py) ve giriş ekranının duvar kâğıdı (login_screen.py).
 # Shell bu dosyayı izlediği için renkler anında değişir.
 #   Kullanım: scripts/colors.sh <resim>
@@ -23,15 +21,13 @@ matugen image "$image" \
     --prefer saturation \
     --quiet
 
-# Barın görünümü eklenip colors.json'a tek seferde yazılır
-python3 "$root/scripts/bar_tone.py" "$image" \
-    --merge "$state/matugen.json" \
-    --out "$state/colors.json"
+# Yerinde yaz (taşıma değil): kabuk dosyayı izliyor
+cat "$state/matugen.json" > "$state/colors.json"
 
 echo "Colors written: $state/colors.json"
 
 # Aynı renkler kitty'ye ve Dolphin'e (Kvantum); bir sorun olsa da kabuğun renkleri yazıldı
 python3 "$root/scripts/apps_theme.py" || echo "apps_theme.py failed" >&2
 
-# Giriş ekranının (SDDM) bulanık duvar kâğıdı: /var/lib/desk/login.jpg
+# Giriş ekranının (SDDM) duvar kâğıdı: /var/lib/desk/login.jpg
 python3 "$root/scripts/login_screen.py" "$image" || echo "login_screen.py failed" >&2

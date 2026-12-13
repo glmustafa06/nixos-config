@@ -80,6 +80,7 @@ MenuPopup {
             // Hyprland yalnızca yüzen pencereyi sabitleyebiliyor; menü gerekirse önce yüzdürür
             text: "Bütün alanlarda göster",
             icon: "pin",
+            shortcut: "Super ⇧ P",
             checked: WindowManager.isPinned(target),
             enabled: !fullscreen,
             action: () => WindowManager.togglePinned(target)

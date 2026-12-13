@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.theme
+import qs.components
 
 // Wi-Fi şifresi kutusu: yazıp Enter'a basınca bağlanır, Esc vazgeçer
 ColumnLayout {
@@ -65,6 +66,11 @@ ColumnLayout {
                     font: input.font
                 }
             }
+
+            NavTarget {
+                frame: false
+                field: input
+            }
         }
 
         Rectangle {
@@ -87,6 +93,9 @@ ColumnLayout {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 onClicked: root.submit()
+            }
+            NavTarget {
+                onActivated: root.submit()
             }
         }
     }

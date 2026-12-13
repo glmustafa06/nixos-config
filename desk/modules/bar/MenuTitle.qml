@@ -11,8 +11,5 @@ BarItem {
     active: bar.openMenu === menuKey
 
     onPressed: bar.toggleMenu(menuKey)
-    onHoveredChanged: {
-        if (hovered)
-            bar.hoverMenu(menuKey);
-    }
+    onHoverMoved: bar.hoverMenu(menuKey)
 }

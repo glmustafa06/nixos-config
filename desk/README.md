@@ -1,6 +1,18 @@
 # desk
 
-Hyprland 0.57 + Quickshell 0.3 üzerinde, macOS'un üst barından ilham alan kendi masaüstü shell'im.
+Hyprland 0.57 + Quickshell 0.3 üzerinde kendi masaüstü shell'im: atölye cihazı havasında, opak ve keskin.
+
+## Görünüm
+
+- **Yüzeyler opak** (Grafit, `#161514`), köşeler keskin, bölümler 1 piksellik ince çizgilerle ayrılır (`#302e2b`).
+  Bulanıklık ve saydamlık yok.
+- **Vurgu rengi** duvar kâğıdından gelir (matugen) ve yalnızca çizgi ya da lamba olarak görünür: odaktaki pencerenin
+  kenarlığı, açık anahtarın kenarı, seçili öğenin çerçevesi, kontrol merkezindeki lambalar.
+- **Yazı tipleri:** arayüzde IBM Plex Sans, teknik değerlerde (saat, yüzde, kısaltmalar) IBM Plex Mono; kitty'de
+  JetBrains Mono.
+- **Pencereler:** 1 piksellik kenarlık; odaktakininki vurgu renginde. İstenirse odakta olmayanlar hafifçe kararır
+  (Ayarlar → Pencereler).
+- Simgeler çoğunlukla Lucide'den, ince çizgili; uygulama simgeleri Colloid-Grey-Gruvbox-Dark.
 
 ## Kurulum ve çalıştırma
 
@@ -8,11 +20,11 @@ desk `~/nixos-config/desk`'te durur ve Nix modülleriyle kurulur (`nix/`):
 
 - `nix/home.nix` (Home Manager; `home.nix`'te `imports` ve `desk.enable = true`): desk'in kullandığı programlar,
   `~/.config/quickshell/desk` → desk'in klasörü (`desk.source`), pano geçmişi (cliphist), `desk` ve `hypridle`
-  servisleri, ilk kurulum (kitty.conf'a `include`, `scripts/apps_theme.py`, `scripts/dolphin_setup.py`; her
-  updatenix'te eksik olanı tamamlar).
+  servisleri, ilk kurulum (kitty.conf'a `include`, `scripts/apps_theme.py`, `scripts/dolphin_setup.py`,
+  `scripts/login_screen.py`; her updatenix'te eksik olanı tamamlar).
 - `nix/nixos.nix` (`flake.nix` → modules, `configuration.nix`'te `desk.enable = true`): kilit ekranının şifre
   denetimi (PAM), giriş ekranı teması ve `/var/lib/desk`, pil (upower), pil korumanın yazma izni (udev), güç modu,
-  ekran kaydı izni, yazı tipleri (Inter, JetBrains Mono).
+  ekran kaydı izni, yazı tipleri (IBM Plex, JetBrains Mono).
 
 desk grafik oturumla başlayan bir servis; çökerse 2 sn sonra kendini açar. Kod Nix deposuna kopyalanmaz:
 bir `.qml` dosyasını kaydettiğin an desk kendini yeniler.
@@ -34,50 +46,80 @@ DESK_LOCK_TEST=1 qs -p ~/.config/quickshell/desk/lock.qml
 
 Aynı görünüm sıradan bir pencerede açılır; doğru şifre ya da boşken Esc kapatır.
 
+## Kısayollar
+
+Hepsi `~/nixos-config/hypr/config/keybinds.lua` ve `layouts.lua`'da. Açıklamaları Ayarlar → Kısayollar'da
+listelenir (Super+.); panellerin içindeki tuşlar da orada.
+
+| Tuş | İş |
+|---|---|
+| Super+Boşluk | Arama |
+| Super+V | Pano geçmişi |
+| Super+S | Kontrol merkezi |
+| Super+N / Super+Shift+N | Bildirim merkezi ve takvim / Rahatsız etme |
+| Super+P | Müzik paneli (bir şey çalarken) |
+| Super+W | Duvar kâğıdı |
+| Super+, / Super+. | Ayarlar / Kısayol listesi |
+| Super+Esc / Super+Shift+Esc | Kilitle / Oturum (kilitle, uyku, yeniden başlat, kapat) |
+| Super+Enter, Super+E, Super+B | kitty, Dolphin, Zen |
+| Print / Shift+Print / Super+Print | Seçim ekranı / bütün ekran / ekran kaydı (başlat, durdur) |
+| Alt+F4 | Pencereyi kapat |
+| Super+F / Super+M / Super+Shift+F | Tam ekran / büyüt / yüzer ↔ döşeli |
+| Super+Shift+P | Pencereyi bütün alanlarda göster (sabitle) |
+| Super+C | Ortala: yüzen pencere ya da kayan düzende sütun |
+| Alt+Tab / Alt+Shift+Tab | Pencere değiştirici |
+| Super+oklar (hjkl) | Odak; Shift ile taşı, Ctrl ile boyutlandır |
+| Super+1…9 | Alana git; bulunduğun alanın numarası önceki alana döner |
+| Super+Shift+1…9 / Super+Ctrl+1…9 | Pencereyi alana taşı ve git / gönder, burada kal |
+| Super+Tab / Super+Shift+Tab | Sonraki / önceki alan |
+| Super+Z / Super+Shift+Z | Karalama alanı / pencereyi oraya gönder |
+| Super+Alt+N / Super+Alt+D, S, M | Sıradaki düzen / döşeli, kayan, tek pencere |
+| Super+Alt+oklar | Döşeli düzende sıradaki pencere o yanda açılsın (↓: alt alta) |
+| Super+R | Kayan düzende sütun genişliği |
+| Caps Lock | Klavye düzeni (TR ↔ US); büyük harf kilidi Shift+Caps Lock |
+
+**Panellerin içinde** (kontrol merkezi, bildirim merkezi, müzik paneli; `services/KeyNav.qml`): oklar o yöndeki en
+yakın öğeye geçer, Tab sırayla gezer, Enter ya da Boşluk seçer, sürgüde ←/→ değeri değiştirir, Delete seçili
+bildirimi siler, Esc geri döner ya da kapatır. Seçili öğe vurgu renginde ince bir çerçeveyle görünür; ilk ok
+tuşuna kadar hiçbiri seçili değildir. Tıklanabilir her öğenin içinde bir `NavTarget` (`components/NavTarget.qml`) durur.
+Kontrol merkezi açıkken harfler sayfa açar: **W** Wi-Fi, **B** Bluetooth, **A** ses, **P** pil, **O** oturum.
+
 ## Renkler
 
 ```
 scripts/colors.sh ~/Pictures/duvar-kagidi.jpg
 ```
 
-Duvar kâğıdından şunları üretir:
-
-- vurgu rengi (matugen),
-- barın görünümü: duvar kâğıdının üst şeridi açıksa bar koyu yazıya geçer (`scripts/bar_tone.py`, ImageMagick gerekir),
-- kilit ekranında duvar kâğıdının ne kadar karartılacağı (`lockDim`),
-- kitty ve Dolphin'in renkleri (`scripts/apps_theme.py`, aşağıda).
-
-Pencerelerde kenarlık yok; odaktaki pencere, ötekiler hafifçe karardığı için belli olur
-(`hypr/config/appearance.lua` → `dim_inactive`).
-
-Yüzeyler sabit (Grafit). Duvar kâğıdı Super+W ile seçilince betik kendiliğinden çalışır; elle çalıştırmak
-yalnızca başka yoldan değiştirince gerekir.
+Duvar kâğıdından vurgu rengini üretir (matugen → `~/.local/state/desk/colors.json`), sonra uygulamaların renklerini
+(`scripts/apps_theme.py`, aşağıda) ve giriş ekranının duvar kâğıdını (`scripts/login_screen.py`) yazar. Duvar kâğıdı
+Super+W ile seçilince betik kendiliğinden çalışır; elle çalıştırmak yalnızca başka yoldan değiştirince gerekir.
+Vurgu Ayarlar → Görünüm'de sabit bir renge de çevrilebilir.
 
 ## Ayarlar
 
-Super+Virgül, kontrol merkezindeki çark, uygulama menüsündeki "Ayarlar…" ya da aramada "Ayarlar" açar
+Super+Virgül, kontrol merkezindeki çark, Nix logosunun menüsündeki "Ayarlar…" ya da aramada "Ayarlar" açar
 (ayrı bir pencere; Esc kapatır). Her değişiklik anında uygulanır ve `~/nixos-config/desk-ayarlar.json`'a yazılır:
 git'le saklanır, başka bilgisayara taşınır. Dosyada yalnızca varsayılandan farklı olanlar durur; elle de
 değiştirilebilir, desk hemen görür (bozuk dosyada varsayılanlarla devam eder).
 
 | Bölüm | Neler var |
 |---|---|
-| Görünüm | vurgu rengi (duvar kâğıdından ya da sabit; kitty ve Dolphin de geçer), saydamlığı azalt, hareketi azalt, duvar kâğıdı |
-| Pencereler | pencereler arası ve kenar boşluğu, köşe yuvarlaklığı, gölge, odakta olmayanları karartma |
-| Üst bar | sağdaki simgelerin sırası (sürükle) ve görünürlüğü, saat (gün, tarih, saniye), pil yüzdesi, Pencere/Düzen menüleri, barın görünümü (otomatik, koyu, açık) |
-| Dock | simge boyu, gizlenme (akıllı, hep gizli, hep görünür), İndirilenler ve çöp, rozetler, noktalar, sabitlenenler |
-| Bildirimler | adada kalma süresi, rahatsız etme ve zamanlaması, uygulama başına adada gösterme, takvimde varsayılan hatırlatma |
-| Ekran | parlaklık, gece ışığı (sıcaklık, zamanlama), ekranların bilgisi |
+| Görünüm | vurgu rengi (duvar kâğıdından ya da sabit; uygulamalar da geçer), hareketi azalt, duvar kâğıdı |
+| Pencereler | pencereler arası ve kenar boşluğu, kenarlık kalınlığı, alan geçişi (solma, kayma), odakta olmayanları karartma |
+| Üst bar | önizleme, sağdaki simgelerin sırası (sürükle) ve görünürlüğü, saat (gün, tarih, saniye), pil yüzdesi, Pencere ve Düzen menüleri, çalışma alanları, müzik |
+| Dock | simge boyu, gizlenme (akıllı, hep gizli, hep görünür), İndirilenler ve çöp, rozetler, açık uygulama işareti, sabitlenenler |
+| Bildirimler | açılır bildirimin ekranda kalma süresi, rahatsız etme ve zamanlaması, uygulama başına açılır bildirim, takvimde varsayılan hatırlatma |
+| Ekran | parlaklık, gece ışığı (sıcaklık, zamanlama) |
 | Pil ve güç | pil durumu ve sağlığı, pil koruma, güç modu, pilde hafif görünüm, boşta karartma/kilit/uyku (pilde ve prizde), kapak |
 | Klavye ve fare | klavye düzenleri ve geçiş tuşu, tuş tekrarı, işaretçi hızı, odak fareyi izlesin, dokunmatik yüzey |
-| Ekran görüntüsü | köşedeki önizleme süresi, kayıtta kare hızı, imleç, ses |
-| Kısayollar | Hyprland'deki açıklamalı kısayollar (`hyprctl binds -j`; açıklamalar `keybinds.lua`'da) |
-| Hakkında | bilgisayar, sistem ve sürümler, ayarlar dosyası, sıfırlama |
+| Ekran görüntüsü | köşedeki önizleme, kayıt yerleri, kayıtta kare hızı, imleç, ses |
+| Kısayollar | Hyprland'deki açıklamalı kısayollar (`hyprctl binds -j`) ve panellerin tuşları |
+| Hakkında | donanım, sistem ve sürümler, ayarlar dosyası, sıfırlama |
 
 Nasıl uygulanır:
 
 - desk'in kendi ayarları (bar, dock, renkler…) bağlamayla anında değişir (`settings/Settings.qml`, her yerde `Settings.s.…`).
-- Hyprland'inkiler (boşluk, köşe, gölge, karartma, animasyonlar, klavye, fare): `services/Theming.qml` →
+- Hyprland'inkiler (boşluk, kenarlık, karartma, animasyonlar, klavye, fare): `services/Theming.qml` →
   `hyprctl eval 'desk.apply_settings({…})'` (`hypr/config/desk.lua`); `hyprctl reload`'dan sonra yeniden verilir.
   Dosyadaki değerler (`appearance.lua`, `input.lua`) desk açılana kadar geçerli.
 - Boşta kalma süreleri: `services/PowerSettings.qml` → `~/.local/state/desk/hypridle.conf`; hypridle servisi bu dosyayla
@@ -96,25 +138,27 @@ qs ipc -c desk call settings open dock     # bölümle: appearance, windows, bar
 
 ## Bar
 
-- Solda Nix logosu (vurgu renginin iki tonunda; tıklayınca sistem menüsü: Hakkında, Ayarlar, Arama, Uyku, Kilitle,
-  Yeniden başlat / Kapat), uygulamanın adı ve menüleri; ortada ada (çalışma alanı noktaları, düzen simgesi — adı üstüne gelince
-  açılır —, çalarken kapak ve dalga); sağda macOS'taki sırayla, gruplar arasında biraz boşlukla:
-  tepsi · klavye dili · Bluetooth, ses, pil, Wi-Fi · arama, kontrol merkezi · tarih ve saat.
-  Sağdakilerin sırası ve hangilerinin görüneceği Ayarlar → Üst bar'da (kontrol merkezi ve saat hep görünür).
-- Bardaki simgeler tek renk ve aynı kalınlıkta (`Metrics.barIconSize`, `barIconStroke`). Tepsi simgeleri gri tonlu;
-  üstüne gelince ya da menüsü açıkken kendi renkleri. Mikrofon kullanılıyorsa kontrol merkezi simgesinin yanında
-  turuncu nokta.
-- Cam yüzeylerin (menüler, kontrol merkezi, bildirim merkezi, arama, dock) üst kenarında ince bir ışık var
-  (`components/GlassEdge.qml`); yazıların altına girmez.
+Üstte opak bir şerit; öğeler ince dikey çizgilerle ayrılmış sekmeler gibi durur.
+
+- **Solda:** Nix logosu (vurgu renginin iki tonunda; menüsü: Hakkında, Ayarlar, Arama, Uyku, Kilitle, Yeniden başlat /
+  Kapat), numaralı çalışma alanı hücreleri, uygulamanın adı (menüsü: yeni pencere, açık pencereleri, uygulamadan çık;
+  duvar kâğıdı, kontrol merkezi, Ayarlar, kilit, oturum), Pencere ve Düzen menüleri.
+- **Sağda:** geri sayım ya da kayıt süresi (kırmızı noktayla; tıklayınca durur), çalan şarkı ve ilerleme çizgisi
+  (tıklayınca müzik paneli), sistem tepsisi, durum simgeleri (klavye dili, ses, Bluetooth, Wi-Fi, pil), arama,
+  kontrol merkezi, tarih ve saat. Sıra ve görünürlük Ayarlar → Üst bar'da (kontrol merkezi ve saat hep görünür).
+- Pil simgesi bölmeli; mikrofon kullanılıyorsa kontrol merkezi simgesinin yanında turuncu nokta.
+- Bir menü açıkken öbür başlığa gelince o menüye geçilir (macOS gibi). Geçiş farenin gerçekten oynamasına bağlı:
+  kısayolla panel açılınca imlecin altındaki başlık kendiliğinden açılmaz.
 
 ## Dock
 
-- Sabitlenenler `~/.local/state/desk/dock.json` dosyasında; dock'ta sağ tık → **Dock'ta tut** ile değişir.
+- Ekranın altında ortada, alt kenara yapışık ince bir şerit. Sabitlenenler Ayarlar → Dock'ta ve
+  `desk-ayarlar.json`'da; dock'ta sağ tık → **Dock'ta tut** ile de değişir.
+- Gizlenme: **Akıllı** (bu alandaki bir pencere dock'un yerine girince gizlenir), **Hep gizli**, **Hep görünür**
+  (pencereler yer açar). Gizliyken fare ekranın alt kenarına gelince çıkar.
 - Açık bir uygulamaya tıklayınca penceresine gider; birden çok penceresi varsa her tıklamada sıradakine geçer.
   Orta tık her zaman yeni pencere açar. Sağ tıkta pencere listesi, uygulamanın eylemleri ve kapatma var.
-- Bu alandaki bir pencere dock'un yerine girince gizlenir; fare ekranın alt kenarına gelince çıkar.
 - Sağ tık menüsü ve ad etiketi dock'un kendi penceresinde çizilir (ayrı pencerede menüye tıklanamıyordu, plan: Sorun 62).
-- Açık uygulamaların altında nokta; odaktaki uygulamanınki vurgu renginde kısa bir hap. Altında yumuşak bir gölge.
 - **Sıralama:** sabitlenen bir simgeyi sürükle; ötekiler kayarak yer açar, bırakınca sıra kaydedilir. Açık ama
   sabitlenmemiş bir uygulamayı sabitlenenlerin arasına sürüklersen sabitlenir. Dock'un çok üstünde bırakırsan
   vazgeçilir (simge soluklaşır, yerine döner).
@@ -124,8 +168,8 @@ qs ipc -c desk call settings open dock     # bölümle: appearance, windows, bar
   uygulamalar vurgulanır; uwsm `%f`/`%U` alanlarını kendisi doldurur). Çöp kutusuna bırakırsan çöpe taşınır
   (`gio trash`; Dolphin'in çöp kutusundan geri yüklenir). Kaynak dosyaya dokunulmaz (kopyala eylemi). Dock
   gizliyse dosyayı ekranın alt kenarına getir, çıkar.
-- Uygulama simgeleri Colloid temasından (`shell.qml` → `//@ pragma IconTheme Colloid-Dark`;
-  NixOS'ta `home.nix` → `colloid-icon-theme`).
+- Uygulama simgeleri Colloid-Grey-Gruvbox-Dark temasından (`shell.qml` → `//@ pragma IconTheme`;
+  NixOS'ta `nix/home.nix` → `colloid-icon-theme`).
 
 ## Pencere değiştirici
 
@@ -137,6 +181,15 @@ var; seçilenin altında uygulamanın adı ve pencerenin başlığı.
 Hızlı bir Alt+Tab değiştiriciyi göstermeden bir önceki pencereye geçer. Hyprland tarafı `keybinds.lua`'da: Alt+Tab
 desk'e haber verir ve "switcher" tuş takımına girer; Alt'ı bırakmak ya da Esc oradan çıkarır. desk çalışmıyorsa
 Alt+Tab eskisi gibi sıradaki pencereye geçer (`services/Switcher.qml`, `modules/switcher`).
+
+## Kontrol merkezi
+
+Super+S ya da bardaki simge. Barın altında, sağda açılan panel: Wi-Fi, Bluetooth, güç modu, rahatsız etme, gece ışığı,
+pano; parlaklık ve ses sürgüleri (ses başlığında çıkış aygıtı), çalan müzik; altta pil, duvar kâğıdı, Ayarlar ve güç.
+Bardaki her simge kendi sayfasıyla açar (ses → ses sayfası, Wi-Fi → ağ listesi…); sayfalar üst üste açılır, Esc ve geri
+oku bir öncekine döner. Açıkken klavye bu panelde: tuşlar yukarıda (Kısayollar).
+
+Yeniden başlat ve kapat güç sayfasında ikinci basışla onaylanır (Super+Shift+Esc doğrudan bu sayfayı açar).
 
 ## Arama
 
@@ -154,26 +207,27 @@ Super+Boşluk, bardaki büyüteç ya da Nix logosunun menüsündeki "Arama" aça
 desk bir bildirim sunucusudur (`services/Notifications.qml`). Sistemde tek sunucu olabilir: dunst, mako
 gibi başka bir bildirim programı çalışmamalı. Kontrol: `busctl --user status org.freedesktop.Notifications`.
 
-- Bildirim adada ~5 sn görünür; fare üstündeyken bekler. Ardışık gelenler sırayla gösterilir (sırada en çok 3;
-  fazlası yalnızca merkezde kalır), sonra ada müziğe döner.
+- Yeni bildirim barın altında, sağ üstte bir kart olarak açılır (`modules/notifications/NoticePopup.qml`); süresi
+  Ayarlar → Bildirimler'de (varsayılan 5 sn), fare üstündeyken bekler. Ardışık gelenler sırayla gösterilir (sırada en
+  çok 3; fazlası yalnızca merkezde kalır).
 - Tıklayınca uygulamanın kendi eylemi çalışır (yoksa penceresine gidilir). Destekleyen uygulamalarda **Yanıtla**
-  ile yanıt adanın içinde yazılır; Enter gönderir, Esc ya da dışarı tıklamak bırakır. **Sustur** o uygulamayı
-  1 saat adada göstermez (merkezde görünür; merkezde "Susturuldu · aç" ile geri açılır).
+  ile yanıt kartın içinde yazılır; Enter gönderir, Esc ya da dışarı tıklamak bırakır. **Sustur** o uygulamayı
+  1 saat kartta göstermez (merkezde görünür; merkezde "Susturuldu · aç" ile geri açılır).
 - Acil bildirimler kapatılana kadar kalır ve rahatsız etme modunu deler. Rahatsız etme açıkken ya da tam ekran bir
-  pencere odaktayken bildirimler adaya çıkmaz, doğrudan merkeze gider; barda saatin önünde ay görünür.
-- Bildirim merkezi: saate tıkla (ya da `qs ipc -c desk call notifications toggle`). Üstte ay takvimi ve seçili
-  günün etkinlikleri, altında uygulamaya göre gruplu bildirimler. Gruba tıklayınca açılır; tek bildirime tıklayınca
-  uygulamaya gidilir. Üstüne gelince çıkan × siler (kapalı grupta bütün grubu).
+  pencere odaktayken bildirimler kart olarak çıkmaz, doğrudan merkeze gider; barda saatin önünde ay görünür.
+- Bildirim merkezi: Super+N ya da saate tıkla. Üstte ay takvimi ve seçili günün etkinlikleri, altında uygulamaya göre
+  gruplu bildirimler. Gruba tıklayınca açılır; tek bildirime tıklayınca uygulamaya gidilir. × ya da Delete siler
+  (kapalı grupta bütün grubu).
 - Geçmiş `~/.local/state/desk/notifications.json` dosyasında saklanır (son 50); ses yok.
-- Pil %20 ve %10'da uyarır (tıklayınca tasarruf modu), %5'te acil uyarır; şarja takınca uyarı adadan kalkar.
-- Rahatsız etme: kontrol merkezinden ya da `… call notifications dnd`.
+- Pil %20 ve %10'da uyarır (tıklayınca tasarruf modu), %5'te acil uyarır; şarja takınca uyarı kalkar.
+- Rahatsız etme: Super+Shift+N, kontrol merkezi ya da `qs ipc -c desk call notifications dnd`.
 
 ## Takvim
 
-Bildirim merkezindeki takvim (saate tıkla). Etkinlikler yalnızca bu bilgisayarda:
+Bildirim merkezindeki takvim (Super+N ya da saate tıkla). Etkinlikler yalnızca bu bilgisayarda:
 `~/.local/state/desk/calendar.json` (`services/Events.qml`). Telefondaki takvimle bağı yok.
 
-- Bir güne tıkla: altında o günün etkinlikleri. Etkinliği olan günlerin altında nokta var.
+- Bir güne tıkla (ya da oklarla gelip Enter): altında o günün etkinlikleri. Etkinliği olan günlerin altında nokta var.
 - **+** yeni etkinlik: ad, saat (boşsa tüm gün; `14:30`, `1430`, `9` gibi), tarih (`24.11.2026`, `24.11`),
   tekrar (yok, her hafta, her ay, her yıl), hatırlatma (vaktinde, 10 dk, 1 sa, 1 gün önce; tüm gün etkinliğinde
   o gün ya da bir gün önce 09:00). Enter kaydeder, Esc vazgeçer.
@@ -187,15 +241,15 @@ Super+Esc, kapak, uykudan önce ve boşta kalınca. Hepsi `loginctl lock-session
 `lock.qml`'i açar (`~/nixos-config/hypr/hypridle.conf`). Kilit, bar ile dock'un çalıştığı örnekten ayrıdır:
 desk düzenlenirken ya da çökerken etkilenmez, kilitliyken dosya değişikliğiyle yeniden yüklenmez.
 
-- Üstte tarih ve saat, çalıyorsa müzik; altta şifre. Yanlış şifrede kutu sallanır; Caps Lock açıksa yazar.
-- Sağ altta uyku, yeniden başlat ve kapat (son ikisi iki kez basınca).
-- Şifre PAM ile doğrulanır: `/etc/pam.d/desk-lock` (`configuration.nix` → `security.pam.services.desk-lock`);
+- Üstte duvar kâğıdı: net, %30 karartılmış (`Colors.lockDimMin`). Altta opak bir şerit, ince çizgilerle bölünmüş:
+  saat ve tarih · kişi, şifre kutusu ve uyarı satırı · klavye düzeni, ağ, pil ve çalan müzik · uyku, yeniden başlat,
+  kapat (son ikisi iki kez basınca).
+- Yanlış şifrede kutu sallanır ve kenarı kırmızı olur; Caps Lock açıksa uyarı satırı söyler.
+- Şifre PAM ile doğrulanır: `/etc/pam.d/desk-lock` (`nix/nixos.nix` → `security.pam.services.desk-lock`);
   yoksa ya da hata verirse sistemin giriş ayarı (`login`).
-- Arka plan duvar kâğıdının bulanık hâli. Ne kadar karartılacağını `colors.sh` ölçer (beyaz yazılar okunsun
-  diye; `lockDim`), ölçülmemişse bembeyaz duvar kâğıdında bile okunan değer kullanılır.
-- Kişi resmi: `~/.face` (varsa).
-- Boşta (hypridle + `hypr/scripts/idle.sh`): pilde 3 dk karartır, 5 dk kilitler ve ekranı kapatır, 15 dk uyutur;
-  prizde 10 dk karartır, 15 dk kilitler ve ekranı kapatır. Video oynarken hiçbiri olmaz.
+- Kişi resmi: `~/.face` (varsa); yoksa adın baş harfi.
+- Boşta (hypridle + `hypr/scripts/idle.sh`): süreler Ayarlar → Pil ve güç'te (pilde ve prizde ayrı). Video
+  oynarken hiçbiri olmaz.
 - Yazılanlar hep şifre kutusuna gider: pencere etkinleşince ya da kutu odağı kaybedince odak geri verilir.
   Uykudan ve ekran kapanmasından dönünce `idle.sh resume`/`wake` imleci yerinde kıpırdatır; Hyprland klavyeyi
   kilit ekranına yeniden bağlar (tıklamak gerekmez).
@@ -203,13 +257,14 @@ desk düzenlenirken ya da çökerken etkilenmez, kilitliyken dosya değişikliğ
 
 ## Giriş ekranı (SDDM)
 
-Kilit ekranıyla aynı: bulanık duvar kâğıdı, tarih ve saat, kişi ve şifre kutusu, sağ altta uyku/yeniden
-başlat/kapat, sol altta oturum seçici (varsayılan Hyprland (UWSM)), sağ üstte klavye düzeni.
+Kilit ekranıyla aynı düzen: net ve karartılmış duvar kâğıdı, altta şerit (saat ve tarih · kişi ve şifre · klavye
+düzeni ve oturum seçici · uyku, yeniden başlat, kapat). Birden çok kullanıcı varsa ada tıklayınca sıradakine geçilir.
 
-- Tema `sddm/` (Qt 6, kendi başına; desk'in parçalarını kullanamaz). `nix/nixos.nix` kurar
-  (`desk.loginScreen`, varsayılan açık); temanın kendisinde değişiklik updatenix ister.
-- SDDM ev klasörünü okuyamaz: duvar kâğıdının bulanık, karartılmış hâli ve kişi resmi (`~/.face`)
-  `/var/lib/desk`'e konur (`scripts/login_screen.py`; duvar kâğıdı değişince colors.sh, ayrıca her updatenix).
+- Tema `sddm/` (Qt 6, kendi başına; desk'in parçalarını kullanamaz, renkleri kendi içinde yazılı). `nix/nixos.nix`
+  kurar (`desk.loginScreen`, varsayılan açık); temanın kendisinde değişiklik updatenix ister. Vurgu rengini
+  bilemediği için seçili şifre kutusunun kenarı açık gri.
+- SDDM ev klasörünü okuyamaz: duvar kâğıdının karartılmış hâli ve kişi resmi (`~/.face`) `/var/lib/desk`'e konur
+  (`scripts/login_screen.py`; duvar kâğıdı değişince colors.sh, ayrıca her updatenix).
 - Çıkış yapmadan denemek: `sddm-greeter-qt6 --test-mode --theme /run/current-system/sw/share/sddm/themes/desk`
 
 İmleç teması `desk.cursor` (varsayılan Bibata-Modern-Classic, `nix/nixos.nix`); NixOS onu yalnızca Breeze temasında
@@ -218,8 +273,8 @@ imleci göstermiyordu (fare çalışıyor, imleç yok). Klavye düzeni `services
 
 ## Duvar kâğıdı
 
-Super+W (ya da aramada "duvar"): ekranın ortasında bir ızgara. Tıklayınca yumuşak bir geçişle değişir; renkler ve
-barın görünümü kendiliğinden güncellenir (`scripts/colors.sh`).
+Super+W (ya da aramada "duvar"): ekranın ortasında bir ızgara (oklar gezinir, Enter seçer). Seçince yumuşak bir
+geçişle değişir; renkler kendiliğinden güncellenir (`scripts/colors.sh`).
 
 - Seçim `~/.local/state/desk/wallpaper.json` dosyasında. Klasör: oradaki `"directory"` yazılıysa o; yoksa şu anki
   duvar kâğıdının klasörü; o da yoksa Resimler'deki "Duvar Kağıtları" ya da "Wallpapers".
@@ -228,7 +283,7 @@ barın görünümü kendiliğinden güncellenir (`scripts/colors.sh`).
 ## Pano
 
 Super+V aramayı pano geçmişiyle açar (kontrol merkezindeki "Pano" da). Kopyalananları cliphist kaydeder
-(`home.nix` → `services.cliphist`). Yazınca süzülür; Enter kopyalar, Delete siler (imleç yazının sonundayken).
+(`nix/home.nix` → `services.cliphist`). Yazınca süzülür; Enter kopyalar, Delete siler (imleç yazının sonundayken).
 En çok 8 satır görünür, gerisi oklarla ve tekerlekle kayar. Resimlerin küçük hâli `$XDG_RUNTIME_DIR` içinde
 (bellekte; kapanınca silinir).
 
@@ -239,8 +294,8 @@ menüler de çekilebilir. Altta araç çubuğu:
 
 - **Görüntü / Kayıt** (kamera, video).
 - **Alan:** sürükleyerek seç, bırakınca çekilir (boyutu yanında yazar). **Pencere:** üstüne gelinen pencere
-  aydınlanır, tıklayınca çekilir; köşeleri saydam yuvarlatılır. **Ekran:** tıkla ya da Enter.
-- **Bekleme:** Hemen, 3 sn, 10 sn (geri sayım adada; menü açmaya vakit kalır, ekranın o anki hâli çekilir).
+  aydınlanır, tıklayınca çekilir. **Ekran:** tıkla ya da Enter.
+- **Bekleme:** Hemen, 3 sn, 10 sn (geri sayım barda; menü açmaya vakit kalır, ekranın o anki hâli çekilir).
 - Kayıtta **Ses:** bilgisayarın sesi kayda girsin mi (mikrofon değil).
 - Klavye: Boşluk alan ↔ pencere, Enter bütün ekran, Esc vazgeç (ya da Print'e yeniden bas).
 
@@ -249,48 +304,45 @@ slurp ile alan).
 
 Görüntü Resimler/Ekran görüntüleri'ne kaydedilir ve panoya kopyalanır; sağ altta küçük önizleme çıkar:
 
-- Tıkla: **Satty**'de düzenle (ok, kutu, yazı, bulanıklaştırma, kırpma; renkler desk'inkiler). Enter kaydeder
-  (aynı dosyanın üstüne) ve kopyalar, Esc vazgeçer.
+- Tıkla: **Satty**'de düzenle (ok, kutu, yazı, bulanıklaştırma, kırpma; renkler ve yazı tipi desk'inkiler). Enter
+  kaydeder (aynı dosyanın üstüne) ve kopyalar, Esc vazgeçer.
 - Üstüne gel: Düzenle, Klasörde göster, Sil (çöpe). Sürükleyip bir uygulamaya bırakılabilir.
 - 6 sn sonra kendiliğinden gider; fare üstündeyken bekler.
 
-**Kayıt** Videolar/Ekran kayıtları'na (mp4). Kayıt sürerken adada kırmızı nokta ve süre; noktaya tıkla ya da
-Print'e bas, durur. Kayıt `gpu-screen-recorder` ile ekran kartında kodlanır (pili az yorar; ekranı okuma izni
-`nix/nixos.nix` → `programs.gpu-screen-recorder`). Başlayamazsa `wf-recorder`'a geçer (işlemcide kodlar, ses yok).
-Aramada "Ekran görüntüsü" ve "Ekran kaydı" da var. Elle: `qs ipc -c desk call screenshot start|screen|record|stop`.
+**Kayıt** (Super+Print ya da seçim ekranında Kayıt) Videolar/Ekran kayıtları'na (mp4). Kayıt sürerken barda kırmızı
+nokta ve süre; noktaya tıkla, Print ya da Super+Print'e bas, durur. Kayıt `gpu-screen-recorder` ile ekran kartında
+kodlanır (pili az yorar; ekranı okuma izni `nix/nixos.nix` → `programs.gpu-screen-recorder`). Başlayamazsa
+`wf-recorder`'a geçer (işlemcide kodlar, ses yok). Aramada "Ekran görüntüsü" ve "Ekran kaydı" da var.
+Elle: `qs ipc -c desk call screenshot start|screen|record|stop`.
 
-## Uygulamalar: kitty ve Dolphin
+## Uygulamalar
 
-`scripts/apps_theme.py` (colors.sh sonunda çalışır) desk'in görünümünü uygulamalara yazar:
+`scripts/apps_theme.py` (colors.sh sonunda ve her updatenix'te çalışır) desk'in görünümünü uygulamalara yazar;
+ayrıntılar betiğin başında:
 
-- kitty: `~/.config/kitty/desk-colors.conf` (`kitty.conf`'un sonunda `include desk-colors.conf`).
-  - Yazı tipi, boşluklar, imleç, sekmeler: `theme/kitty/settings.conf` (JetBrains Mono 11.5, satır aralığı %110,
-    ince imleç ve kısa iz, üstte sade sekmeler, seçilen yazı orta tıkla yapıştırılır).
-  - Renkler: koyu buzlu cam zemin (%80 örtücü, Hyprland bulanıklaştırır), vurgu imleçte ve seçimde.
-  - Açık pencereler renk değişince kendiliğinden yenilenir; saydamlık ve yazı tipi yeni pencerelerde.
-  - İstem (prompt): Starship (`home.nix` → `programs.starship`): klasör, git, Python ortamı, süre, hata kodu.
-- Dolphin'in görünüşü (renk değişince Dolphin yeniden açılınca güncellenir):
-  - Kvantum teması `~/.config/Kvantum/Desk` (KvMojave'den uyarlandı; şablonlar `theme/kvantum/`); seçili Kvantum
-    teması da Desk yapılır. Finder gibi: kenar çubuğu buzlu cam, dosya alanı opak, seçim vurgunun koyu tonunda
-    (üstündeki yazı her vurguda okunur), köşeler yuvarlak, odak çizgisi yok, klasör okları ince.
-  - Renk şeması `~/.local/share/color-schemes/Desk.colors` ve `~/.config/kdeglobals` (stil `kvantum`, şema Desk;
-    dosyadaki başka ayarlar kalır). Plasma dışında KDE programları stili ve renk şemasını buradan okur, qt6ct'yi
-    dinlemez; yazılı değilse Breeze'e döner.
-- Dolphin'in kullanımı: `scripts/dolphin_setup.py` (updatenix'te kendiliğinden; Dolphin açıksa o sefer atlanır,
-  elle de çalıştırılabilir, tekrar çalıştırmak zararsız).
-  Kararlar betiğin başındaki sabitlerde:
-  - ayrıntılı liste, klasörler önce, klasörler `›` ile yerinde açılır; her klasörde aynı görünüm
-  - Colloid-Dark simgeleri, çift tıkla açma, araç çubuğunda yalnızca simgeler (büyütme: Ctrl + tekerlek)
-  - kenar çubuğu: Ev, Belgeler, İndirilenler, Resimler, Projeler, Veri, Çöp, diskler; Masaüstü, Müzik, Videolar,
-    Ağ, Son kullanılanlar, Arama, Etiketler gizli (sağ tık → "Gizli Yerleri Göster")
-  - önizlemeler: resim, video, PDF, belge, e-kitap (`home.nix`: kdegraphics-thumbnailers, ffmpegthumbs, kimageformats)
-  - Shift+F4: bulunduğun klasörde kitty; zip dosyalarının içine klasör gibi girilir; her açılışta ev klasörü
-- 16 terminal rengi ve Dolphin'in yazıları (seçim dâhil) arkada beyaz sayfa varken de okunur; `scripts/contrast.py` denetler.
+- **kitty:** `~/.config/kitty/desk-colors.conf` (`kitty.conf`'un sonunda `include desk-colors.conf`).
+  Yazı tipi, boşluklar, imleç, sekmeler `theme/kitty/settings.conf`'ta (JetBrains Mono 11.5, ince imleç, üstte sade
+  sekmeler). Zemin opak, vurgu imleçte ve seçimde; açık pencereler renk değişince kendiliğinden yenilenir.
+  İstem (prompt): Starship (`home.nix` → `programs.starship`).
+- **Dolphin:** Kvantum teması `~/.config/Kvantum/Desk` (şablonlar `theme/kvantum/`), renk şeması
+  `~/.local/share/color-schemes/Desk.colors` ve `~/.config/kdeglobals` (stil `kvantum`, şema Desk). Bar gibi tek
+  şeritli araç çubuğu (`theme/dolphin/dolphinui.rc`), seçim vurgunun koyu tonunda. Renk değişince Dolphin yeniden
+  açılınca güncellenir.
+- **Dolphin'in kullanımı:** `scripts/dolphin_setup.py` (updatenix'te kendiliğinden; Dolphin açıksa o sefer atlanır).
+  Ayrıntılı liste, klasörler önce ve `›` ile yerinde açılır; Colloid simgeleri; çift tıkla açma; sade kenar çubuğu;
+  resim, video, PDF önizlemeleri; Shift+F4 bulunduğun klasörde kitty.
+- **GTK3 programları:** `~/.config/gtk-3.0/desk.css` (`theme/gtk/`), temel tema adw-gtk3.
+- **Obsidian:** her kasada `.obsidian/snippets/desk.css` (`theme/obsidian/`); bir kez açılır: Ayarlar → Görünüm →
+  CSS parçacıkları → desk.
+- **Zen:** profildeki `chrome/desk.css` (`theme/zen/`) ve `user.js`'teki desk bölümü; Zen yeniden açılınca değişir.
+
+16 terminal rengi ve Dolphin'in yazıları (seçim dâhil) okunur kalır; `scripts/contrast.py` denetler.
 
 ## Bluetooth eşleşme
 
-Kontrol merkezi → Bluetooth → Yakındaki cihazlar: tıklayınca eşleşir, güvenilir işaretlenir ve bağlanır.
-Cihaz bir şey isterse soru Bluetooth sayfasının üstünde çıkar (kontrol merkezi kapalıysa o sayfada açılır):
+Kontrol merkezi → Bluetooth (ya da kontrol merkezi açıkken B) → Yakındaki cihazlar: seçince eşleşir, güvenilir
+işaretlenir ve bağlanır. Cihaz bir şey isterse soru Bluetooth sayfasının üstünde çıkar (kontrol merkezi kapalıysa
+o sayfada açılır):
 
 - kod onayı ("033 412 · Eşleştir"; telefonda da aynı kod görünmeli), PIN ya da 6 haneli kod yazma,
   klavyede yazılacak kodu gösterme, eşleşme ya da bağlantı izni (eşleşmiş cihazlara sorulmaz).
@@ -302,14 +354,13 @@ Cihaz bir şey isterse soru Bluetooth sayfasının üstünde çıkar (kontrol me
 
 ## Pilde
 
-Fiş çekilince (3 sn bekledikten sonra) ekran 60 Hz'e iner, bulanıklık tek geçişe düşer, animasyonlar %20 kısalır;
-takınca geri gelir (Ayarlar → Pil ve güç → "Pilde hafif görünüm" ile kapatılabilir). desk Hyprland'e söyler (`services/Theming.qml` → `hypr/config/desk.lua` → `desk.set_power`).
-Hz değişirken ekran bir an kararabilir.
+Fiş çekilince (3 sn bekledikten sonra) animasyonlar %20 kısalır; takınca geri gelir (Ayarlar → Pil ve güç →
+"Pilde hafif görünüm" ile kapatılabilir). desk Hyprland'e söyler (`services/Theming.qml` → `hypr/config/desk.lua` →
+`desk.set_power`).
 
 ## Tasarım kuralları
 
-**Okunabilirlik.** Cam yüzeylerin (menüler, kontrol merkezi, ses göstergesi, ileride dock ve arama) arkasında
-en kötü durumda bembeyaz bir sayfa vardır. Yazılar o durumda da okunmalı:
+**Okunabilirlik.**
 
 | Ne | En az kontrast |
 |---|---|
@@ -317,24 +368,19 @@ en kötü durumda bembeyaz bir sayfa vardır. Yazılar o durumda da okunmalı:
 | soluk yazı, simgeler (`textFaint`: süre, ipucu, bölüm başlığı) | 3.0 |
 | üstüne gelince değişen zeminlerde gri yazı | 3.0 |
 
-Bunu sağlayan üç ayar birlikte çalışır:
-
-- `theme/Colors.qml` → `glassOpacity` (camın örtücülüğü; `glassMinOpacity` tabanının altına inemez),
-- `~/nixos-config/hypr/config/appearance.lua` → `blur.brightness` (camın arkasını karartır),
-- yazı renkleri.
-
-Birini değiştirince:
+Bir rengi değiştirince:
 
 ```
 python3 scripts/contrast.py
 ```
 
-Betik en kötü durumu hesaplar, kuralı bozan her şeyi listeler ve 1 ile çıkar. Ayrıca `modules/` ve
-`components/` içinde elle yazılmış renk arar: **bütün renkler `theme/Colors.qml`'den gelmeli**, yoksa denetim onları göremez.
-
-**Bar.** Bar camı değil, duvar kâğıdını görür. Açık duvar kâğıdında koyu yazıya geçer (macOS gibi);
-üst şerit çok karışıksa (yarısı beyaz, yarısı siyah) zemini okunana kadar koyulaşır.
+Betik `theme/Colors.qml`'deki renkleri okuyup bütün yüzeyleri, her vurgu tonunu ve uygulamaların renklerini denetler,
+kuralı bozan her şeyi listeler ve 1 ile çıkar. Ayrıca `modules/` ve `components/` içinde elle yazılmış renk arar:
+**bütün renkler `theme/Colors.qml`'den gelmeli**, yoksa denetim onları göremez (giriş ekranı `sddm/` hariç).
 Barda `Colors.text` değil `Colors.barText`, `barTextMuted`, `barAccent` kullanılır.
+
+**Klavye.** Tıklanabilir her yeni öğeye bir `NavTarget` konur (`onActivated` tıklamayla aynı işi yapar); sürgüde
+`horizontal: true` ve `onStepped`, yazı kutusunda `field`. Panel tuşları `KeyNav.handle(panel, event, sink)`'e verir.
 
 **Akıcılık ve pil.**
 
@@ -346,8 +392,7 @@ Barda `Colors.text` değil `Colors.barText`, `barTextMuted`, `barAccent` kullan�
   (dock menüsünde böyle oldu). Menüler bu yüzden satır sayısını model alır, satırlar yerinde güncellenir.
 - Sıralama sık değişen bir değere (sinyal gücü gibi) göre yapılmaz; kaba düzeylere göre yapılır ki satırlar zıplamasın.
 - Sayfa açılınca yapılacak ağır işler (Wi-Fi taraması, Bluetooth araması, `nmcli`) panel ekrana geldikten sonra başlar.
-- Barda sürekli çalışan animasyon olmaz. Gerekiyorsa düşük kare hızında bir `Timer` (müzik dalgası: saniyede 15 kare)
-  ve yalnızca görünürken.
+- Barda sürekli çalışan animasyon olmaz. Gerekiyorsa düşük kare hızında bir `Timer` ve yalnızca görünürken.
 - Açılış/kapanış animasyonlarını Hyprland yapar (`rules.lua`); QML yalnızca panelin içindeki geçişleri yapar
   (kontrol merkezinde sayfa değişimi, sürgünün kayması).
 
@@ -356,16 +401,16 @@ Barda `Colors.text` değil `Colors.barText`, `barTextMuted`, `barAccent` kullan�
 | Klasör | İçerik |
 |---|---|
 | `shell.qml` | giriş noktası |
-| `theme/` | renkler, ölçüler, yazı tipleri (tek yerden yönetilir) |
-| `components/` | her yerde kullanılan parçalar (simgeler, Nix logosu, kapak resmi, dalga, cam kenarı) |
-| `services/` | sistemden bilgi okuyan tekil nesneler (pil, ağ, ses, Hyprland, müzik) |
-| `modules/bar/` | üst bar, ada, sistem (Nix logosu) / uygulama / Pencere / Düzen menüleri, sistem tepsisi |
-| `modules/menu/` | açılır menü bileşeni (bar, tepsi ve ileride dock kullanır) |
+| `theme/` | renkler, ölçüler, yazı tipleri, simgeler (tek yerden yönetilir); uygulamaların şablonları (kitty, Kvantum, Dolphin, GTK, Obsidian, Zen) |
+| `components/` | her yerde kullanılan parçalar (simgeler, Nix logosu, kapak resmi, sürgü, anahtar, `NavTarget`) |
+| `services/` | sistemden bilgi okuyan ve ortak işleri yapan tekil nesneler (pil, ağ, ses, Hyprland, müzik, `KeyNav`) |
+| `modules/bar/` | üst bar, sistem (Nix logosu) / uygulama / Pencere / Düzen menüleri, müzik paneli, sistem tepsisi |
+| `modules/menu/` | açılır menü bileşeni (bar, tepsi ve dock kullanır) |
 | `modules/controlcenter/` | kontrol merkezi: Wi-Fi, Bluetooth, güç modu, sürgüler, müzik, güç |
 | `modules/osd/` | ses ve parlaklık göstergesi |
 | `modules/dock/` | dock: uygulamalar, İndirilenler, çöp kutusu, akıllı gizleme, sıralama, rozet, dosya bırakma |
 | `modules/search/` | arama (Super+Boşluk): uygulamalar, ayarlar, hesap makinesi, dosyalar |
-| `modules/notifications/` | bildirim merkezi: takvim ve etkinlikler, gruplu bildirimler (barın altındaki hâli `NoticePopup.qml`) |
+| `modules/notifications/` | bildirim merkezi: takvim ve etkinlikler, gruplu bildirimler, açılır bildirim kartı (`NoticePopup.qml`) |
 | `modules/wallpaper/` | duvar kâğıdı katmanı ve seçici (Super+W) |
 | `modules/screenshot/` | ekran görüntüsü ve kaydı: seçim ekranı, köşedeki önizleme (Print) |
 | `modules/switcher/` | pencere değiştirici (Alt+Tab) |
@@ -374,9 +419,8 @@ Barda `Colors.text` değil `Colors.barText`, `barTextMuted`, `barAccent` kullan�
 | `modules/lock/` | kilit ekranı (`lock.qml` ayrı örnek olarak açar) |
 | `lock.qml` | kilit ekranının giriş noktası |
 | `matugen/` | renk üretim ayarı ve şablonu |
-| `theme/kvantum/` | Dolphin'in Kvantum teması için şablonlar (apps_theme.py doldurur) |
 | `nix/` | Home Manager ve NixOS modülleri (programlar, servisler, ilk kurulum, PAM) |
-| `sddm/` | giriş ekranı teması (SDDM, kilit ekranıyla aynı görünüm) |
+| `sddm/` | giriş ekranı teması (SDDM, kilit ekranıyla aynı düzen) |
 | `scripts/` | yardımcı betikler |
 
 Kod İngilizce, açıklamalar Türkçe.
@@ -389,24 +433,26 @@ iki parçaya ayrılır (`scripts/split_nix_logo.py`, `nix/home.nix` → `nixLogo
 
 Bazı parçalar `~/nixos-config/hypr` içindeki ayara dayanıyor:
 
-- `layouts.lua` → `desk.set_layout` ve `desk.cycle_layout` (Düzen menüsü bunları çağırır)
-- `keybinds.lua` → desk'e IPC ile ulaşan kısayollar: Super+Boşluk (`search toggle`), Super+V (`search clipboard`),
-  Super+S (`controlcenter toggle`), Super+W (`wallpaper toggle`), Super+Virgül (`settings toggle`),
-  Super+Shift+Esc (`controlcenter open session`), ses/parlaklık tuşları (`osd …`), Print (`screenshot start`).
-  Kısayolların `description`'ı Ayarlar → Kısayollar'da görünür ("Grup: ne yapar").
-  Bildirim merkezi için kısayol yok (saate tıklanıyor); istersen `… call notifications toggle` bağlanabilir.
-- `autostart.lua` → desk ve hypridle artık burada değil, servis (`nix/home.nix`)
+- `keybinds.lua` → kısayollar (yukarıdaki tablo); desk'e IPC ile ulaşanlar `qs ipc -c desk call …` der:
+  `search toggle|clipboard`, `controlcenter toggle|open <sayfa>`, `notifications toggle|dnd`, `media toggle`,
+  `wallpaper toggle`, `settings toggle|open <bölüm>`, `osd volume|brightness`, `screenshot start|screen|record`,
+  `switcher next|previous|commit|cancel`. Kısayolların `description`'ı Ayarlar → Kısayollar'da görünür
+  ("Grup: ne yapar").
+- `layouts.lua` → düzenler; `desk.set_layout` ve `desk.cycle_layout` (Düzen menüsü bunları çağırır).
+- `autostart.lua` → desk ve hypridle burada değil, servis (`nix/home.nix`).
 - `desk.lua` → desk'in çalışırken çağırdığı: `desk.set_power` (pilde hafif görünüm), `desk.apply_settings` (Ayarlar);
-  `monitors.lua` → `desk.set_refresh`, `appearance.lua` → `desk.apply_animations`. Elle: `hyprctl eval 'desk.set_power(true)'`
+  `appearance.lua` → `desk.apply_animations`. Elle: `hyprctl eval 'desk.set_power(true)'`
+- `input.lua` → klavye ve dokunmatik yüzey; `mouse_refocus = false` (alan değişince odak imlecin altındaki pencereye
+  kendiliğinden geçmez).
 - `hypridle.conf` ve `scripts/idle.sh` → boşta kalınca karartma, kilit, uyku; `loginctl lock-session` gelince kilit.
   Ayarlar'da süre değişince desk `~/.local/state/desk/hypridle.conf` yazar, hypridle onunla başlar.
 - `scripts/lid.sh` → kapak (Ayarlar'daki seçim `~/.local/state/desk/lid.env`'de)
-- `appearance.lua` → `blur.brightness` (okunabilirlik) ve katman animasyonlarının hızı (`layersIn`, `layersOut`)
-- `rules.lua` → `desk-popin`: menüler, kontrol merkezi, bildirim merkezi, arama ve duvar kâğıdı seçici hafifçe
-  büyüyerek açılır; `no-anim-panels`: bar, dock ve duvar kâğıdı animasyonsuz (dock kendisi kayıyor, duvar kâğıdı
-  kendi geçişini yapıyor). Katman adları: `desk-wallpaper`, `desk-bar`, `desk-dock`, `desk-menu`,
-  `desk-control-center`, `desk-notification-center`, `desk-search`, `desk-wallpaper-picker`, `desk-osd`
-  (`hyprctl layers` ile görülebilir).
+- `appearance.lua` → bulanıklık kapalı, köşeler 0, animasyonların hızı.
+- `rules.lua` → `desk-popin`: menüler, kontrol merkezi, bildirim merkezi, müzik paneli, bildirim kartı, arama ve duvar
+  kâğıdı seçici hafifçe büyüyerek açılır; `no-anim-panels`: bar, dock, duvar kâğıdı, ekran görüntüsü ve pencere
+  değiştirici animasyonsuz (dock kendisi kayıyor, duvar kâğıdı kendi geçişini yapıyor). Katman adları
+  `hyprctl layers` ile görülebilir (`desk-bar`, `desk-dock`, `desk-menu`, `desk-control-center` …).
 
-NixOS tarafı: `configuration.nix` → kilit için PAM (`security.pam.services.desk-lock`, yedek `hyprlock`);
-`home.nix` → `services.cliphist` (pano), `imagemagick` (renk ölçümü), `colloid-icon-theme`.
+NixOS tarafı: `nix/nixos.nix` → kilit için PAM (`security.pam.services.desk-lock`, yedek `hyprlock`);
+`nix/home.nix` → `services.cliphist` (pano), `imagemagick` (giriş ekranının duvar kâğıdı, pencere kırpma),
+`colloid-icon-theme`.

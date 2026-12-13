@@ -6,50 +6,30 @@ import Quickshell.Io
 import qs.settings
 
 // Renkler: Grafit (koyu) tema.
-// Yüzeyler sabit ve nötr; vurgu rengi ve barın görünümü duvar kâğıdından gelir.
+// Yüzeyler opak ve nötr; vurgu rengi duvar kâğıdından gelir (çizgi ve lamba olarak).
 //
-// OKUNABİLİRLİK KURALI (18 Kasım): camın arkasında bembeyaz bir sayfa olsa bile
-// yazılar okunmalı. Bu dosyada bir renk ya da saydamlık değiştirince:
+// OKUNABİLİRLİK KURALI: bu dosyada bir renk değiştirince
 //     python3 scripts/contrast.py
-// Betik buradaki değerleri ve Hyprland'in blur ayarını okuyup en kötü durumu hesaplar;
-// kural bozulursa söyler. Modüllerde elle renk yazma: hepsi buradan gelsin ki betik görsün.
+// Betik buradaki değerleri okuyup kontrastı hesaplar; kural bozulursa söyler.
+// Modüllerde elle renk yazma: hepsi buradan gelsin ki betik görsün.
 Singleton {
     id: root
 
-    // ===== Buzlu cam: menüler, kontrol merkezi, ses göstergesi, dock, arama =====
-    // Hepsinin saydamlığı bu tek sayıdan gelir.
-    // Bulanıklık ve arka planın karartılması Hyprland'de:
-    //   nixos-config/hypr/config/appearance.lua → blur (size, brightness)
-    readonly property real glassOpacity: 1.0
-    // Taban: Hyprland'de blur brightness 0.8 iken bunun altında beyaz zeminde yazılar okunmuyor.
-    // glassOpacity bundan düşük yazılırsa taban kullanılır (ve günlüğe uyarı düşer).
-    // Daha saydam cam istersen: blur brightness'ı düşür, contrast.py yeni tabanı söyler, buraya yaz.
-    readonly property real glassMinOpacity: 0.93
-    // Ayarlar → Görünüm → "Saydamlığı azalt": cam neredeyse örtücü olur.
-    // (true * 0.94 = 0.94, false * 0.94 = 0: contrast.py de bu satırı okuyabilsin diye koşulsuz yazıldı)
-    readonly property real glassSolidOpacity: 0.94
-    readonly property color glass: Qt.rgba(22 / 255, 21 / 255, 20 / 255, Math.max(glassOpacity, glassMinOpacity, Settings.reduceTransparency * glassSolidOpacity))
-
-    readonly property color panel: glass
+    // ===== Yüzeyler: menüler, kontrol merkezi, bildirimler, ses göstergesi, dock, arama =====
+    readonly property color panel: "#161514"
     readonly property color panelBorder: "#302e2b"
     readonly property color windowBorder: "#302e2b"
-    readonly property color glassEdge: Qt.rgba(1, 1, 1, 0.06)        // camın üst kenarındaki ince ışık (GlassEdge)
     readonly property color tile: Qt.rgba(1, 1, 1, 0.08)
-    readonly property color tileBorder: Qt.rgba(1, 1, 1, 0.05)      // kutuların iç kenarı
-    readonly property color tileHover: Qt.rgba(1, 1, 1, 0.12)       // tıklanabilir kutunun üstüne gelince
     readonly property color hover: Qt.rgba(1, 1, 1, 0.14)           // satırın üstüne gelince
     readonly property color lampOff: Qt.rgba(1, 1, 1, 0.16)
 
     // --- Düğmeler ve alanlar
     readonly property color circleOff: Qt.rgba(1, 1, 1, 0.11)       // kapalı düğmenin zemini
-    readonly property color circleOffIcon: "#ece8e0"
-    readonly property color circleHover: Qt.rgba(1, 1, 1, 0.18)
     readonly property color button: circleOff
     readonly property color buttonHover: Qt.rgba(1, 1, 1, 0.15)
     readonly property color field: Qt.rgba(0, 0, 0, 0.25)            // yazı kutusu
     readonly property color sliderTrack: Qt.rgba(1, 1, 1, 0.13)
     readonly property color sliderFill: "#efede8"
-    readonly property color sliderIcon: "#55595e"
     readonly property color footerText: "#cfc9bf"
     // Tehlikeli eylemler (unut, sil)
     readonly property color danger: "#ffcdc7"
@@ -62,10 +42,10 @@ Singleton {
     readonly property color selectionRing: Qt.rgba(1, 1, 1, 0.55)
 
     // --- Menüler
-    readonly property color menu: glass
+    readonly property color menu: panel
     readonly property color menuSeparator: Qt.rgba(1, 1, 1, 0.09)
 
-    // --- Dock (zemini de glass)
+    // --- Dock (zemini de panel)
     readonly property color dockHover: Qt.rgba(1, 1, 1, 0.10)        // simgenin üstüne gelince arkası
     readonly property color dockDropTarget: Qt.rgba(accent.r, accent.g, accent.b, 0.32) // üstüne dosya getirilince
     // Bildirim rozeti: beyaz yazıyla okunur kırmızı (kontrast ≥ 4.5; macOS'unkinden biraz koyu)
@@ -85,11 +65,10 @@ Singleton {
     readonly property color dockIndicator: Qt.rgba(233 / 255, 230 / 255, 224 / 255, 0.62) // açık uygulamanın noktası
     readonly property color dockIndicatorFocused: accent                // odaktaki uygulamanınki
     readonly property color dockShadow: Qt.rgba(0, 0, 0, 0.32)         // dock'un altındaki yumuşak gölge
-    readonly property color dockSeparator: Qt.rgba(1, 1, 1, 0.14)
-    // Ad etiketi: küçük olduğu için bulanıklık yerine neredeyse örtücü
+    // Ad etiketi
     readonly property color tooltip: Qt.rgba(22 / 255, 21 / 255, 20 / 255, 1)
 
-    // --- Ayarlar penceresi (modules/settings): kenar çubuğu cam, içerik örtücü
+    // --- Ayarlar penceresi (modules/settings)
     readonly property color settingsBackground: "#121110"
     readonly property color settingsCard: Qt.rgba(1, 1, 1, 0)          // ayar kartı
     readonly property color settingsCardBorder: "#302e2b"
@@ -145,81 +124,32 @@ Singleton {
 
     // --- Durum renkleri
     readonly property color microphone: "#ff9a2a"
-    readonly property color camera: "#4cd07d"
-    readonly property color warning: "#ffb25e"     // camın üstündeki uyarı yazısı
+    readonly property color warning: "#ffb25e"     // panelin üstündeki uyarı yazısı
 
     readonly property color albumPlaceholder: "#1d2a2e"
 
-    // ===== Kilit ekranı: duvar kâğıdının bulanık hâli üstünde beyaz yazı =====
-    // Okunabilirlik scripts/contrast.py'de bembeyaz duvar kâğıdıyla denetlenir.
-    // Karartma duvar kâğıdına göre: colors.sh (bar_tone.py) yazıların durduğu yerleri ölçüp
-    // gereken en az karartmayı colors.json'a "lockDim" olarak yazar. Ölçülmemişse güvenli değer:
-    // bembeyaz duvar kâğıdında bile okunur (contrast.py denetler).
+    // ===== Kilit ekranı: net duvar kâğıdı lockDimMin kadar karartılır, altta opak şerit (panel) =====
     readonly property color lockFallback: "#14171b"                  // duvar kâğıdı yoksa
-    readonly property real lockDimMin: 0.30
-    readonly property real lockDimSafe: 0.45
-    readonly property real lockDim: colorFile.lockDim > 0 ? Math.min(Math.max(colorFile.lockDim, lockDimMin), lockDimSafe) : lockDimSafe
-    readonly property color lockShade: Qt.rgba(0, 0, 0, lockDim)
-    readonly property color lockEdge: Qt.rgba(0, 0, 0, 0.40)         // üst ve alt kenarın ek karartması
-    readonly property color lockText: "#ffffff"
-    readonly property color lockMuted: Qt.rgba(1, 1, 1, 0.82)       // güç düğmelerinin adları
-    readonly property color lockFaint: Qt.rgba(1, 1, 1, 0.62)       // şifre kutusundaki ipucu
-    readonly property color lockShadow: Qt.rgba(0, 0, 0, 0.45)
-    readonly property color lockField: Qt.rgba(1, 1, 1, 0.16)
-    readonly property color lockFieldBorder: Qt.rgba(1, 1, 1, 0.22)
-    readonly property color lockButton: Qt.rgba(1, 1, 1, 0.14)
-    readonly property color lockButtonHover: Qt.rgba(1, 1, 1, 0.24)
+    readonly property real lockDimMin: 0.30                          // scripts/login_screen.py → DIM de aynı
+    readonly property color lockShade: Qt.rgba(0, 0, 0, lockDimMin)   // duvar kâğıdının üstündeki karartma
+    readonly property color lockField: "#0f0e0d"                      // şifre kutusu
     readonly property color lockError: "#e5484d"                      // yanlış şifrede kutunun kenarı
 
-    // ===== Bar: duvar kâğıdına uyar (macOS gibi) =====
-    // scripts/colors.sh duvar kâğıdının üst şeridini ölçer (scripts/bar_tone.py) ve
-    // hangi görünümün daha okunur olduğunu colors.json'a "barTone" olarak yazar.
-    // Yalnızca "Background" ve "Text" değerleri ölçümde kullanılır; değiştirirsen colors.sh'ı yeniden çalıştır.
-    // Ayarlar → Görünüm → Bar: "auto" ölçüme uyar; "dark" ya da "light" sabitler
-    readonly property string barToneSetting: Settings.s.appearance.barTone
-    readonly property bool barToneForced: barToneSetting === "dark" || barToneSetting === "light"
-    readonly property bool lightBar: barToneSetting === "light"
+    // ===== Bar: opak şerit =====
     // Renklerin üretildiği resim (colors.sh); duvar kâğıdı seçilmemişse başlangıç duvar kâğıdı bu olur
     readonly property string source: colorFile.source
-
-    // Koyu duvar kâğıdı: açık yazı
-    readonly property color barDarkBackground: Qt.rgba(22 / 255, 21 / 255, 20 / 255, 1)
-    readonly property color barDarkBorder: "#302e2b"
-    readonly property color barDarkText: "#ece8e0"
-    readonly property color barDarkTextMuted: "#a8a299"
-    readonly property color barDarkHover: Qt.rgba(1, 1, 1, 0.08)
-    // Açık duvar kâğıdı: koyu yazı
-    readonly property color barLightBackground: Qt.rgba(1, 1, 1, 0.30)
-    readonly property color barLightBorder: Qt.rgba(0, 0, 0, 0.08)
-    readonly property color barLightText: "#1b1d20"
-    readonly property color barLightTextMuted: "#55585d"
-    readonly property color barLightHover: Qt.rgba(0, 0, 0, 0.09)
-
-    // Görünüm elle seçilip duvar kâğıdına uymayabileceği için zemin bu kadar örtücü olur
-    // (beyaz duvar kâğıdında koyu bar, siyahta açık bar okunur: contrast.py → "Bar, elle seçilmiş")
-    readonly property real barForcedOpacity: 0.66
-    readonly property real barSolidOpacity: 0.86       // Saydamlığı azalt
-    // Üst şerit karışıksa (yarısı beyaz, yarısı siyah) bar_tone.py zemini koyulaştırır
-    readonly property color barBackground: {
-        const base = lightBar ? barLightBackground : barDarkBackground;
-        let alpha = Math.max(base.a, barToneForced ? barForcedOpacity : colorFile.barOpacity);
-        if (Settings.reduceTransparency)
-            alpha = Math.max(alpha, barSolidOpacity);
-        return Qt.rgba(base.r, base.g, base.b, alpha);
-    }
-    readonly property color barBorder: lightBar ? barLightBorder : barDarkBorder
-    readonly property color barText: lightBar ? barLightText : barDarkText
-    readonly property color barTextMuted: lightBar ? barLightTextMuted : barDarkTextMuted
-    readonly property color barHover: lightBar ? barLightHover : barDarkHover
-    // Açık barda vurgu ve uyarı renkleri koyulaşır (açık zeminde soluk kalmasınlar)
-    readonly property color barAccent: lightBar ? Qt.hsla(accent.hslHue, accent.hslSaturation, 0.36, 1) : accent
-    readonly property color barWarning: lightBar ? "#b85400" : microphone
-    readonly property color trayHalo: Qt.rgba(0, 0, 0, 0.7)    // açık barda tepsi simgelerinin gölgesi
+    readonly property color barBackground: Qt.rgba(22 / 255, 21 / 255, 20 / 255, 1)
+    readonly property color barBorder: "#302e2b"
+    readonly property color barText: "#ece8e0"
+    readonly property color barTextMuted: "#a8a299"
+    readonly property color barHover: Qt.rgba(1, 1, 1, 0.08)
+    readonly property color barAccent: accent
+    readonly property color barWarning: microphone
 
     // ===== Vurgu: matugen'in ürettiği renk =====
     // Çok soluk ya da çok parlak çıkarsa doygunluk ve açıklık sınırlanır
     // (karar: "vurgu duvar kâğıdından, uçlar dengelenir").
-    // Mavi ve mor gibi koyu tonlar ayrıca açılır: camın üstünde simge olarak da okunmalı.
+    // Mavi ve mor gibi koyu tonlar ayrıca açılır: panelin üstünde simge olarak da okunmalı.
     readonly property real accentSaturationMin: 0.35
     readonly property real accentSaturationMax: 0.75
     readonly property real accentLightnessMin: 0.55
@@ -264,11 +194,6 @@ Singleton {
         return c;
     }
 
-    Component.onCompleted: {
-        if (glassOpacity < glassMinOpacity)
-            console.warn(`Colors: glassOpacity ${glassOpacity} tabanın (${glassMinOpacity}) altında; taban kullanılıyor. Bkz. scripts/contrast.py`);
-    }
-
     // scripts/colors.sh bu dosyayı yazar; değişince renk anında güncellenir
     FileView {
         path: Quickshell.env("HOME") + "/.local/state/desk/colors.json"
@@ -281,9 +206,6 @@ Singleton {
             property string accent: "#5DBFAE" // dosya yoksa resimlerdeki yeşil
             property string accentForeground: "#0b1714"
             property string source: ""
-            property string barTone: "dark" // "dark" ya da "light" (scripts/bar_tone.py)
-            property real barOpacity: 0     // 0: yukarıdaki değer
-            property real lockDim: 0        // 0: ölçülmedi (kilit ekranı lockDimSafe kullanır)
         }
     }
 }

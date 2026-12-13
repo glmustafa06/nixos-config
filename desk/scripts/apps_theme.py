@@ -10,7 +10,7 @@ okunur hâle getirilir (themelib.accent_from). Yazılanlar:
                                         Yazı tipi, boşluklar, imleç (theme/kitty/settings.conf)
                                         ve renkler. Açık kitty pencereleri SIGUSR1 ile yenilenir.
   ~/.config/Kvantum/Desk/              Kvantum teması (KvMojave'den uyarlandı): Grafit renkler,
-                                        Finder gibi saydam kenar çubuğu, opak dosya alanı.
+                                        opak kenar çubuğu ve dosya alanı.
                                         kvantum.kvconfig'te seçili tema da Desk yapılır.
   ~/.local/share/color-schemes/Desk.colors
                                         aynı renklerle KDE renk şeması
@@ -72,8 +72,8 @@ KITTY_PALETTE = {
 }
 
 # ---------- Dolphin (Kvantum) ----------
-# Kenar çubuğu, araç çubuğu ve alt satır pencere zemininde: desk camıyla aynı renk, biraz daha
-# örtücü. Dosya alanı (base) opak.
+# Kenar çubuğu, araç çubuğu ve alt satır pencere zemininde: desk'in panelleriyle aynı renk.
+# Dosya alanı (base) daha koyu.
 KVANTUM_WINDOW = "#161514"
 KVANTUM_WINDOW_INACTIVE = "#151413"
 KVANTUM_WINDOW_OPACITY = 1.0

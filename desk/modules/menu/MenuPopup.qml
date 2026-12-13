@@ -5,7 +5,7 @@ import Quickshell.Wayland
 import qs.theme
 import qs.components
 
-// Açılır menü: buzlu cam panel, satırlar ve alt menüler.
+// Açılır menü: opak panel, satırlar ve alt menüler.
 // Bar menüleri, sistem tepsisi ve dock bunu kullanır.
 //
 // entries dizisindeki her satır bir JS nesnesi:
@@ -22,9 +22,7 @@ import qs.components
 //   trayMenu    sistem tepsisinden gelen alt menü
 //   action      seçilince çağrılan fonksiyon
 //
-// Menü, bar gibi ayrı bir katman penceresi. Barın açılır penceresi (PopupWindow) olsaydı
-// Hyprland onu ayrı bir kural olmadan bulanıklaştırmıyordu; katman penceresinde
-// bulanık bölgeyi bar gibi kendisi bildiriyor.
+// Menü, bar gibi ayrı bir katman penceresi (Hyprland açılışını rules.lua → desk-popin ile canlandırır).
 PanelWindow {
     id: root
 
@@ -114,12 +112,6 @@ PanelWindow {
         const top = y + anchorItem.height + (Metrics.barHeight - Metrics.barItemHeight) / 2 + Metrics.menuOffset;
         const left = Math.min(x, screenWidth - implicitWidth - 4);
         return Qt.point(Math.round(Math.max(4, left)), Math.round(top));
-    }
-
-    // Buzlu cam yalnızca yuvarlak panelin içinde (barınki gibi)
-    BackgroundEffect.blurRegion: Region {
-        item: panel
-        radius: Metrics.menuRadius
     }
 
     onVisibleChanged: {
@@ -255,8 +247,6 @@ PanelWindow {
         color: Colors.menu
         border.width: 1
         border.color: Colors.panelBorder
-
-        GlassEdge {}
 
         // Tuşları yakalar (pencere klavye odağını aldığında)
         Item {

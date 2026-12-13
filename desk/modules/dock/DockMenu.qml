@@ -199,9 +199,7 @@ Rectangle {
     border.width: 1
     border.color: Colors.panelBorder
 
-    GlassEdge {}
-
-    // Açılırken içerik hafifçe yukarı kayarak belirir (cam hemen gelir)
+    // Açılırken içerik hafifçe yukarı kayarak belirir (panel hemen gelir)
     onVisibleChanged: {
         if (visible)
             appear.restart();

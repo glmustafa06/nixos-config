@@ -42,6 +42,13 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
     }
+    // Delete: bildirimi siler (× gibi)
+    NavTarget {
+        id: cardNav
+        deletable: true
+        onActivated: root.clicked()
+        onDeleted: root.removed()
+    }
 
     RowLayout {
         id: content
@@ -144,7 +151,7 @@ Rectangle {
                             right: parent.right
                             verticalCenter: parent.verticalCenter
                         }
-                        visible: mouse.containsMouse || removeMouse.containsMouse
+                        visible: mouse.containsMouse || removeMouse.containsMouse || cardNav.selected || removeNav.selected
                         width: 20
                         height: 20
                         radius: 0
@@ -163,6 +170,10 @@ Rectangle {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: root.removed()
+                        }
+                        NavTarget {
+                            id: removeNav
+                            onActivated: root.removed()
                         }
                     }
                 }
@@ -206,6 +217,9 @@ Rectangle {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: root.unmute()
+                    }
+                    NavTarget {
+                        onActivated: root.unmute()
                     }
                 }
             }

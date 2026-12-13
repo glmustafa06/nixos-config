@@ -73,7 +73,7 @@ SettingsPage {
     // Bağlı ekranlar (yalnızca bilgi; ölçek ve çözünürlük hypr/config/monitors.lua'da)
     SettingsSection {
         title: Hyprland.monitors.values.length > 1 ? "Ekranlar" : "Ekran"
-        footer: "Çözünürlük ve ölçek nixos-config/hypr/config/monitors.lua'da. Pildeyken 60 Hz'e iner (Pil ve güç)."
+        footer: "Çözünürlük ve ölçek nixos-config/hypr/config/monitors.lua'da."
 
         Repeater {
             model: Hyprland.monitors.values

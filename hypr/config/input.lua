@@ -7,6 +7,9 @@ hl.config({
         repeat_delay = 300,
         numlock_by_default = true,
         follow_mouse = 1,
+        -- Alan değişince odak imlecin altındaki pencereye kendiliğinden geçmesin (boş alana geçişte
+        -- kayma animasyonu takılıp kesiliyordu); fareyi oynatınca odak yine geçer
+        mouse_refocus = false,
 
         touchpad = {
             tap_to_click = true,

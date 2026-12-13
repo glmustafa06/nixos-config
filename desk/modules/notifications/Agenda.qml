@@ -77,6 +77,9 @@ ColumnLayout {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: root.startNew()
             }
+            NavTarget {
+                onActivated: root.startNew()
+            }
         }
     }
 
@@ -208,6 +211,9 @@ ColumnLayout {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: root.edit(row.event)
+        }
+        NavTarget {
+            onActivated: root.edit(row.event)
         }
     }
 }

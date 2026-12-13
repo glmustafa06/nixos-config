@@ -390,7 +390,7 @@ Singleton {
     function keepsAfterAction(entry) {
         return entry.live !== null && entry.live !== undefined && entry.live.resident;
     }
-    function leaveIsland(entry) {
+    function leaveNotice(entry) {
         if (current === entry)
             next();
         queue = queue.filter(e => e !== entry);
@@ -405,7 +405,7 @@ Singleton {
         const live = entry.live;
         const action = actionList(live).find(a => a.identifier === "default") ?? null;
         if (action && keepsAfterAction(entry)) {
-            leaveIsland(entry);
+            leaveNotice(entry);
             action.invoke();
             return;
         }
@@ -437,7 +437,7 @@ Singleton {
 
     function invoke(entry, action) {
         if (keepsAfterAction(entry))
-            leaveIsland(entry);
+            leaveNotice(entry);
         else
             remove(entry, false);
         action.invoke();
@@ -452,7 +452,7 @@ Singleton {
             return;
         const live = entry.live;
         if (keepsAfterAction(entry))
-            leaveIsland(entry);
+            leaveNotice(entry);
         else
             remove(entry, false);
         live.sendInlineReply(text);

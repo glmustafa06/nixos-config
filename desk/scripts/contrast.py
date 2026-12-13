@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Okunabilirlik denetimi. Renk ya da saydamlık değiştirdikten sonra çalıştır:
+"""Okunabilirlik denetimi. Renk değiştirdikten sonra çalıştır:
 
     python3 scripts/contrast.py
 
-Cam yüzeylerin (menüler, kontrol merkezi, ses göstergesi…) arkasında en kötü
-durumda bembeyaz bir sayfa vardır. Bu betik theme/Colors.qml'deki renkleri ve
-Hyprland'in blur ayarını okuyup o durumdaki kontrastı hesaplar.
+Yüzeyler (menüler, kontrol merkezi, ses göstergesi…) opak; üstüne gelince, düğme gibi yarı saydam
+katmanlar onların üstüne biner. Yarı saydam yüzeylerin (ekran görüntüsü önizlemesindeki düğmeler)
+arkasında en kötü durumda bembeyaz bir görüntü vardır. Bu betik theme/Colors.qml'deki renkleri okuyup
+kontrastı hesaplar.
 
 Kural (README → Tasarım kuralları):
   yazı ve gri yazı ≥ 4.5   (WCAG AA)
@@ -27,12 +28,12 @@ import themelib as tl
 AA, LARGE = 4.5, 3.0
 
 
-def glass_checks(t):
+def surface_checks(t):
     """(yüzey adı, alttan üste katmanlar, [(ön plan adı, renk, eşik)])"""
-    glass = t["glass"]
-    tile = [glass, t["tile"]]
+    panel = t["panel"]
+    tile = [panel, t["tile"]]
     return [
-        ("cam (menü, panel)", [glass], [
+        ("panel (menü, kontrol merkezi)", [panel], [
             ("yazı", t["text"], AA),
             ("gri yazı", t["textMuted"], AA),
             ("soluk yazı", t["textFaint"], LARGE),
@@ -45,25 +46,17 @@ def glass_checks(t):
             ("soluk yazı", t["textFaint"], LARGE),
             ("tehlike", t["danger"], AA),
         ]),
-        ("kutu, üstüne gelince", [glass, t["tileHover"]], [
-            ("yazı", t["text"], AA),
-        ]),
         ("kutudaki satır, üstüne gelince", tile + [t["hover"]], [
             ("yazı", t["text"], AA),
             ("gri yazı", t["textMuted"], LARGE),
         ]),
         ("düğme", tile + [t["button"]], [
             ("yazı", t["text"], AA),
-            ("simge", t["circleOffIcon"], LARGE),
             ("gri yazı", t["textMuted"], LARGE),
             ("uyarı simgesi", t["warning"], LARGE),   # acil bildirimin simgesi (merkez)
         ]),
         ("düğme, üstüne gelince", tile + [t["buttonHover"]], [
             ("yazı", t["text"], AA),
-            ("simge", t["circleOffIcon"], LARGE),
-        ]),
-        ("yuvarlak düğme, üstüne gelince", tile + [t["circleHover"]], [
-            ("simge", t["circleOffIcon"], LARGE),
         ]),
         ("tehlikeli düğme", tile + [t["dangerFillHover"]], [
             ("yazı", t["danger"], AA),
@@ -71,7 +64,7 @@ def glass_checks(t):
         ("dock'taki ad etiketi", [t["tooltip"]], [
             ("yazı", t["text"], AA),
         ]),
-        ("dock", [glass], [
+        ("dock", [panel], [
             ("açık uygulama noktası", t["dockIndicator"], LARGE),
         ]),
         ("dock'taki bildirim rozeti", [t["badge"]], [
@@ -87,22 +80,27 @@ def glass_checks(t):
         ("önizlemedeki kayıt süresi (bembeyaz görüntü üstünde)", [t["previewShade"]], [
             ("yazı", t["text"], AA),
         ]),
-        ("üst bar", [t["barDarkBackground"]], [
+        ("üst bar", [t["barBackground"]], [
+            ("yazı", t["barText"], AA),
+            ("gri yazı", t["barTextMuted"], AA),
             ("kayıt noktası", t["recordDot"], LARGE),
+        ]),
+        ("kilit ekranı: şifre kutusu", [t["lockField"]], [
+            ("nokta, yazı", t["text"], AA),
+            ("ipucu", t["textFaint"], LARGE),
         ]),
         ("yazı kutusu", tile + [t["field"]], [
             ("yazı", t["text"], AA),
             ("ipucu", t["textFaint"], LARGE),
         ]),
-        # Ayarlar penceresi: kenar çubuğu cam, sayfa örtücü (arkası önemsiz)
-        ("Ayarlar: kenar çubuğunda seçili bölüm", [glass, t["sidebarSelected"]], [
+        ("Ayarlar: kenar çubuğunda seçili bölüm", [panel, t["sidebarSelected"]], [
             ("yazı", t["text"], AA),
         ]),
-        ("Ayarlar: kenar çubuğu, üstüne gelince", [glass, t["settingsRowHover"]], [
+        ("Ayarlar: kenar çubuğu, üstüne gelince", [panel, t["settingsRowHover"]], [
             ("yazı", t["text"], AA),
             ("gri yazı", t["textMuted"], AA),
         ]),
-        ("Ayarlar: kenar çubuğundaki arama", [glass, t["field"]], [
+        ("Ayarlar: kenar çubuğundaki arama", [panel, t["field"]], [
             ("yazı", t["text"], AA),
             ("ipucu", t["textFaint"], LARGE),
         ]),
@@ -137,11 +135,10 @@ def glass_checks(t):
     ]
 
 
-def run_glass(t, blur, verbose=True):
+def run_surfaces(t, verbose=True):
     failures = []
-    behind = tl.backdrop(tl.WHITE, blur)
-    for surface, layers, pairs in glass_checks(t):
-        bg = tl.stack(layers, behind)
+    for surface, layers, pairs in surface_checks(t):
+        bg = tl.stack(layers, tl.WHITE)
         if verbose:
             print(f"  {surface}  ({tl.hexcolor(bg)})")
         for name, fg, minimum in pairs:
@@ -154,11 +151,10 @@ def run_glass(t, blur, verbose=True):
     return failures
 
 
-def run_accent(t, blur, verbose=True):
+def run_accent(t, verbose=True):
     """Vurgu rengi her tonda okunur mu: vurgu zemin üstündeki yazı, kutu üstündeki vurgu simgesi."""
     failures = []
-    behind = tl.backdrop(tl.WHITE, blur)
-    tile = tl.stack([t["glass"], t["tile"]], behind)
+    tile = tl.stack([t["panel"], t["tile"]], tl.WHITE)
     worst_icon = worst_label = (99, None)
     for hue, raw, accent, foreground in tl.sample_accents(t):
         icon = tl.contrast(accent, tile)
@@ -175,61 +171,11 @@ def run_accent(t, blur, verbose=True):
     return failures
 
 
-def bar_report(t, blur):
-    """Barın iki görünümü hangi duvar kâğıdı parlaklıklarında okunur (bilgi amaçlı)."""
-    for tone in ("Dark", "Light"):
-        fg, bg = t[f"bar{tone}Text"], t[f"bar{tone}Background"]
-        ok = []
-        for i in range(0, 101, 5):
-            v = i / 100
-            surface = tl.over(bg, tl.backdrop((v, v, v), blur))
-            if tl.contrast(fg, surface) >= AA:
-                ok.append(v)
-        span = f"{min(ok):.2f}–{max(ok):.2f}" if ok else "hiçbiri"
-        name = "koyu duvar kâğıdı (açık yazı)" if tone == "Dark" else "açık duvar kâğıdı (koyu yazı)"
-        print(f"    {name}: arkası {span} gri düzeyindeyken ≥ {AA}")
-
-
-def run_bar_forced(t, blur, verbose=True):
-    """Ayarlarda bar görünümü elle seçilince (koyu ya da açık) zemin barForcedOpacity kadar örtücü:
-    o zaman her duvar kâğıdında okunmalı (en kötü durum: koyu barın arkası beyaz, açığınki siyah)."""
-    failures = []
-    alpha = t["barForcedOpacity"]
-    for tone, name in (("Dark", "koyu bar"), ("Light", "açık bar")):
-        base = t[f"bar{tone}Background"]
-        bg = (base[0], base[1], base[2], max(base[3], alpha))
-        for role, key, need in (("yazı", "Text", AA), ("soluk simge", "TextMuted", 3.0)):
-            fg = t[f"bar{tone}{key}"]
-            worst = min(tl.contrast(fg, tl.over(bg, tl.backdrop((v / 100,) * 3, blur))) for v in range(0, 101, 5))
-            mark = "✓" if worst >= need else "✗"
-            if verbose:
-                print(f"    {mark} {name}, {role}: {worst:.1f}  (en az {need})")
-            if worst < need:
-                failures.append(f"elle seçilmiş {name} → {role}: {worst:.1f} < {need} (barForcedOpacity)")
-    return failures
-
-
-def run_lock(t, verbose=True):
-    """Kilit ekranı: ölçülmemiş duvar kâğıdında kullanılan güvenli karartma (lockDimSafe),
-    bembeyaz bir duvar kâğıdında bile bütün yazıları okutmalı."""
-    failures = []
-    m = tl.read_colors(tl.METRICS_QML)
-    columns, rows = 16, 9
-    white = [tl.WHITE] * (columns * rows)
-    for name, ratio, minimum in tl.lock_worst(t["lockDimSafe"], white, columns, rows, t, m):
-        ok = ratio >= minimum
-        if verbose:
-            print(f"    {'✓' if ok else '✗'} {name:<18} {ratio:4.1f}  (en az {minimum})")
-        if not ok:
-            failures.append(f"kilit ekranı → {name}: {ratio:.1f} < {minimum} (lockDimSafe {t['lockDimSafe']:.2f})")
-    return failures
-
-
-def run_apps(t, blur, verbose=True):
+def run_apps(t, verbose=True):
     """kitty ve Dolphin (Kvantum): arkada beyaz sayfa varken de okunur mu (scripts/apps_theme.py)."""
     import apps_theme as at
     failures = []
-    behind = tl.backdrop(tl.WHITE, blur)
+    behind = tl.WHITE
     hexrgb = tl.parse_hex
 
     kitty_bg = tl.over(hexrgb(at.KITTY_BACKGROUND)[:3] + (at.KITTY_OPACITY,), behind)
@@ -264,17 +210,6 @@ def run_apps(t, blur, verbose=True):
     if not ok:
         failures.append(f"Dolphin seçim → yazı: {worst[0]:.1f} < {AA}")
     return failures
-
-
-def minimum_opacity(t, blur):
-    """Kuralların hepsini geçen en düşük cam saydamlığı."""
-    base = t["glass"]
-    for step in range(0, 101):
-        alpha = step / 100
-        trial = dict(t, glass=base[:3] + (alpha,))
-        if not run_glass(trial, blur, verbose=False):
-            return alpha
-    return None
 
 
 HARDCODED = re.compile(r'Qt\.rgba\(\s*[\d.]|Qt\.hsla\(\s*[\d.]|Qt\.(lighter|darker)\(|"#[0-9a-fA-F]{6,8}"')
@@ -314,36 +249,17 @@ def lint():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--hypr", help="appearance.lua yolu (varsayılan ~/.config/hypr/config/appearance.lua)")
-    args = parser.parse_args()
+    parser.parse_args()
 
     t = tl.read_colors()
-    blur = tl.read_blur(args.hypr or tl.HYPR_APPEARANCE)
-    if not blur["found"]:
-        print(f"! {blur['path']} okunamadı; Hyprland varsayılanları kullanılıyor.")
-    print(f"Hyprland blur: brightness {blur['brightness']}, contrast {blur['contrast']}")
-    print(f"Cam saydamlığı: {t['glassOpacity']:.2f} (taban {t['glassMinOpacity']:.2f})")
-    print(f"Arkada beyaz sayfa varken cam bu renge iner: {tl.hexcolor(tl.stack([t['glass']], tl.backdrop(tl.WHITE, blur)))}\n")
-
-    print("Cam yüzeyler (en kötü durum: arkası beyaz)")
-    failures = run_glass(t, blur)
+    print("Yüzeyler")
+    failures = run_surfaces(t)
     print("\nVurgu rengi (bütün tonlar)")
-    failures += run_accent(t, blur)
-    print("\nBar (duvar kâğıdına göre görünüm seçilir: scripts/bar_tone.py)")
-    bar_report(t, blur)
-    print(f"  Görünüm Ayarlar'da elle seçilince (zemin {t['barForcedOpacity']:.2f}, her duvar kâğıdında)")
-    failures += run_bar_forced(t, blur)
-    print(f"\nKilit ekranı (bembeyaz duvar kâğıdı, karartma {t['lockDimSafe']:.2f})")
-    failures += run_lock(t)
+    failures += run_accent(t)
     print("\nUygulamalar (kitty, Dolphin; scripts/apps_theme.py)")
-    failures += run_apps(t, blur)
+    failures += run_apps(t)
     print("\nAyarlar'daki bölüm simgeleri (beyaz simge, renkli kare)")
     failures += run_section_icons()
-
-    lowest = minimum_opacity(t, blur)
-    print(f"\nBu ayarlarla en düşük güvenli cam saydamlığı: {lowest}")
-    if lowest is not None and t["glassMinOpacity"] < lowest:
-        failures.append(f"Colors.qml → glassMinOpacity {t['glassMinOpacity']:.2f}, en az {lowest:.2f} olmalı")
 
     hardcoded = lint()
     if hardcoded:

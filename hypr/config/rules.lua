@@ -1,10 +1,7 @@
 -- Pencere ve katman kuralları
 
--- Ayar pencereleri ortada, yüzer açılsın (Mango'daki liste)
+-- Ayar pencereleri ortada, yüzer açılsın
 local FLOATING = {
-    "nm-connection-editor",
-    "blueman-manager",
-    "com.saivert.pwvucontrol",
     "org.pulseaudio.pavucontrol",
 }
 

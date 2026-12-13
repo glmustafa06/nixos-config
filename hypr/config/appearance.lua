@@ -26,18 +26,9 @@ hl.config({
             color = 0x66000000,
         },
 
-        -- Buzlu cam. Pil için makul değerler (plan: Sorun 29); pilde geçiş 1 (config/desk.lua)
+        -- Bulanıklık kapalı: desk'in yüzeyleri opak
         blur = {
             enabled = false,
-            size = 5,
-            passes = 2,
-            new_optimizations = true,
-            vibrancy = 0.17,
-            -- Camın arkasını biraz karartır: arkada beyaz bir sayfa olsa da yazılar okunur.
-            -- desk/theme/Colors.qml'deki cam saydamlığıyla birlikte hesaplandı;
-            -- değiştirirsen desk'te `python3 scripts/contrast.py` çalıştır.
-            brightness = 0.8,
-            popups = true,
         },
     },
 

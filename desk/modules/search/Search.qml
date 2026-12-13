@@ -160,11 +160,6 @@ PanelWindow {
         item: panel
     }
 
-    BackgroundEffect.blurRegion: Region {
-        item: panel
-        radius: Metrics.searchRadius
-    }
-
     HyprlandFocusGrab {
         active: root.open
         windows: [root]
@@ -182,11 +177,9 @@ PanelWindow {
         width: parent.width
         height: column.implicitHeight
         radius: Metrics.searchRadius
-        color: Colors.glass
+        color: Colors.panel
         border.width: 1
         border.color: Colors.panelBorder
-
-        GlassEdge {}
 
         ColumnLayout {
             id: column

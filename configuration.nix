@@ -58,11 +58,11 @@
 
   # Linux çekirdeği. boot.kernelPackages yalnızca çekirdeği değil, ona göre derlenen modülleri de
   # (NVIDIA sürücüsü gibi) seçer.
-  # pkgs.linuxPackages: nixpkgs'in varsayılanı, uzun süre desteklenen (LTS) sürüm.
-  # Neden en yenisi (linuxPackages_latest) değil: NVIDIA sürücüsü kapalı kaynak olduğu için Nix'in
-  # hazır paket önbelleğinde yok, her çekirdek güncellemesinde bu bilgisayarda yeniden derleniyor.
-  # En yeni çekirdeğe büyük sürüm geldiğinde sürücü bazen birkaç gün derlenmiyor ve updatenix hata
-  # veriyor. LTS'te bu nadir; bu donanıma (Ryzen 4000, RTX 2060) en yeni çekirdeğin getirdiği bir şey yok.
+  # pkgs.linuxPackages_latest: en yeni kararlı çekirdek.
+  # Dikkat: NVIDIA sürücüsü kapalı kaynak olduğu için Nix'in hazır paket önbelleğinde yok, her çekirdek
+  # güncellemesinde bu bilgisayarda yeniden derleniyor. En yeni çekirdeğe büyük sürüm geldiğinde sürücü
+  # bazen birkaç gün derlenmiyor ve updatenix hata veriyor. O zaman uzun süre desteklenen (LTS) sürüme
+  # dön: pkgs.linuxPackages.
   # Ne zaman: bir sonraki açılışta.   Kontrol: uname -r
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
@@ -146,7 +146,7 @@
   # desk/nix/nixos.nix'i açar. Getirdikleri (burada ayrıca yazmaya gerek yok):
   #   - kilit ekranlarının şifre denetimi (PAM: desk-lock, yedek olarak hyprlock)
   #   - upower (pil bilgisi) ve power-profiles-daemon (güç modu: Dengeli / Performans / Tasarruf)
-  #   - Inter ve JetBrains Mono yazı tipleri
+  #   - IBM Plex (desk'in yazı tipi) ve JetBrains Mono (kitty) yazı tipleri
   #   - ekran kaydı izni (gpu-screen-recorder) ve pil koruma dosyalarına yazma izni (udev kuralı)
   #   - giriş ekranı: desk teması, onu çizen KWin, Bibata imleci, ilk açılışta seçili oturum
   # Kullanıcı tarafı (desk'in programları, desk ve hypridle servisleri) ayrı: home.nix → desk.enable.
@@ -316,8 +316,8 @@
   # ---------------------------------------------------------------
   # Yazı tipleri
   # ---------------------------------------------------------------
-  # Kurulu yazı tipleri; programlar onları fontconfig üzerinden bulur. desk Inter ve JetBrains Mono'yu
-  # kendisi ekliyor (desk/nix/nixos.nix).   Kontrol: fc-list | grep -i inter
+  # Kurulu yazı tipleri; programlar onları fontconfig üzerinden bulur. desk IBM Plex'i ve JetBrains
+  # Mono'yu kendisi ekliyor (desk/nix/nixos.nix).   Kontrol: fc-list | grep -i plex
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono # simgeli JetBrains Mono: terminaldeki simgeler (starship, eza, yazi)
     noto-fonts # neredeyse bütün dillerin harfleri

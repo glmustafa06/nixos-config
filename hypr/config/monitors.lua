@@ -3,7 +3,7 @@
 -- desk'in çalışırken çağırdığı işler bu tabloda (hyprctl eval 'desk.…'); dosyalar ekler
 desk = desk or {}
 
--- Dizüstü ekranı: 1080p, 144 Hz; pilde 60 Hz (desk.set_power → config/desk.lua)
+-- Dizüstü ekranı: 1080p, 144 Hz
 desk.laptop = { output = "eDP-1", size = "1920x1080", refresh = 144, position = "0x0", scale = 1 }
 
 function desk.set_refresh(hz)

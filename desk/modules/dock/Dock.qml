@@ -29,8 +29,7 @@ import qs.settings
 // İki pencere var:
 //  - dock penceresi: tam genişlikte; dock, ad etiketi ve sağ tık menüsü bunun içinde.
 //    Yalnızca dock'un kendisi (ve açıkken menü) tıklama alır; gerisi saydam ve tıklamaları
-//    alttaki pencerelere geçirir (mask). Dock gizlenince kayma bitince pencere de kapanır:
-//    açık kalsaydı Hyprland boş kalan bulanık bölgeyi bütün pencereye uyguluyordu (Sorun 59).
+//    alttaki pencerelere geçirir (mask). Dock gizlenince kayma bitince pencere de kapanır.
 //  - alt kenar şeridi: 2 piksellik görünmez pencere, hep açık; fare gelince dock'u çıkarır.
 PanelWindow {
     id: root
@@ -63,16 +62,6 @@ PanelWindow {
         }
         Region {
             item: menu.open ? menu : null
-        }
-    }
-
-    BackgroundEffect.blurRegion: Region {
-        item: panel
-        radius: Metrics.dockRadius
-
-        Region {
-            item: menu.open ? menu : null
-            radius: Metrics.menuRadius
         }
     }
 
@@ -422,7 +411,7 @@ PanelWindow {
             width: row.implicitWidth + 2
             height: Metrics.dockHeight
             radius: Metrics.dockRadius
-            color: Colors.glass
+            color: Colors.panel
             border.width: 1
             border.color: Colors.panelBorder
 

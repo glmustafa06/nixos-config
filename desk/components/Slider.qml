@@ -105,4 +105,10 @@ Item {
             root.moved(Math.max(0, Math.min(1, root.value + steps * root.wheelStep)));
         }
     }
+
+    // Klavye: ←/→ tekerleğin bir çentiği kadar
+    NavTarget {
+        horizontal: true
+        onStepped: delta => root.moved(Math.max(0, Math.min(1, root.value + delta * root.wheelStep)))
+    }
 }

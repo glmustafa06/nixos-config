@@ -251,6 +251,10 @@ ColumnLayout {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: choice.picked(chip.modelData[0])
                     }
+                    NavTarget {
+                        outset: chip.selected ? 3 : 0
+                        onActivated: choice.picked(chip.modelData[0])
+                    }
                 }
             }
         }

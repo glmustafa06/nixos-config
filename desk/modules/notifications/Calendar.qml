@@ -104,6 +104,9 @@ Rectangle {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: root.select(root.today)
                 }
+                NavTarget {
+                    onActivated: root.select(root.today)
+                }
             }
             ArrowButton {
                 icon: "chevron-left"
@@ -199,6 +202,13 @@ Rectangle {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: root.select(cell.date)
                     }
+                    NavTarget {
+                        anchors.fill: undefined
+                        anchors.centerIn: parent
+                        width: 28
+                        height: 28
+                        onActivated: root.select(cell.date)
+                    }
                 }
             }
         }
@@ -242,6 +252,9 @@ Rectangle {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: button.clicked()
+        }
+        NavTarget {
+            onActivated: button.clicked()
         }
     }
 }

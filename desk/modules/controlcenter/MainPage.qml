@@ -194,6 +194,9 @@ ColumnLayout {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: root.center.show("sound")
                         }
+                        NavTarget {
+                            onActivated: root.center.show("sound")
+                        }
                     }
                 }
 
@@ -313,6 +316,9 @@ ColumnLayout {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: root.center.show("battery")
                     }
+                    NavTarget {
+                        onActivated: root.center.show("battery")
+                    }
                 }
                 VLine {}
                 Key {
@@ -398,6 +404,9 @@ ColumnLayout {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: key.clicked()
+        }
+        NavTarget {
+            onActivated: key.clicked()
         }
     }
 }

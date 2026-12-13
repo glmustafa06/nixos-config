@@ -39,7 +39,7 @@ MenuPopup {
             },
             {
                 text: "Sonraki düzen",
-                shortcut: "Super N",
+                shortcut: "Super Alt N",
                 action: () => WindowManager.cycleLayout()
             }
         ];

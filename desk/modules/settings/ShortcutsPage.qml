@@ -28,6 +28,24 @@ SettingsPage {
                 })).filter(group => group.rows.length > 0);
     }
 
+    // Panellerin içindeki tuşlar: Hyprland'de değil, desk'te (services/KeyNav.qml, ControlCenter.qml)
+    function row(text, combos) {
+        return {
+            text: text,
+            combos: combos
+        };
+    }
+    readonly property var panelGroups: [
+        {
+            name: "Paneller (kontrol merkezi, bildirimler, müzik)",
+            rows: [row("Öğeler arasında gez", [["↑ ↓ ← →"], ["Tab"]]), row("Geri gez", [["Shift", "Tab"]]), row("Seç", [["Enter"], ["Boşluk"]]), row("Sürgüyü değiştir", [["← →"]]), row("Bildirimi sil", [["Delete"]]), row("Geri dön ya da kapat", [["Esc"]])]
+        },
+        {
+            name: "Kontrol merkezi açıkken",
+            rows: [row("Wi-Fi", [["W"]]), row("Bluetooth", [["B"]]), row("Ses", [["A"]]), row("Pil ve güç modu", [["P"]]), row("Oturum (kilitle, kapat …)", [["O"]])]
+        }
+    ]
+
     // ---------- Tuş adları ----------
     readonly property var keyNames: ({
             "return": "Enter",
@@ -126,7 +144,7 @@ SettingsPage {
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
-                    page.groups = page.build(JSON.parse(text));
+                    page.groups = page.build(JSON.parse(text)).concat(page.panelGroups);
                     page.failed = false;
                 } catch (e) {
                     page.failed = true;

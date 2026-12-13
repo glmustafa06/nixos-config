@@ -47,10 +47,11 @@ PanelWindow {
     function showDay(day) {
         calendar.select(Events.parseDay(day));
     }
-    // Esc: önce açık etkinlik düzenleyicisi kapanır, sonra merkez
+    // Esc: önce açık etkinlik düzenleyicisi kapanır, sonra merkez.
+    // Oklar, Tab, Enter, Boşluk, Delete: services/KeyNav.qml
     function handleKey(event) {
         if (event.key !== Qt.Key_Escape)
-            return false;
+            return KeyNav.handle(panel, event, keySink);
         if (calendar.editing)
             calendar.closeEditor();
         else
@@ -61,6 +62,7 @@ PanelWindow {
     onOpenChanged: {
         controller?.menuOpened(root, open);
         Ui.notificationCenterOpen = open;
+        KeyNav.reset();
         if (open) {
             calendar.reset();
             list.contentY = 0;
@@ -81,7 +83,8 @@ PanelWindow {
     margins.top: Metrics.popoutTop
     margins.right: Metrics.popoutRight
     exclusionMode: ExclusionMode.Ignore
-    focusable: true
+    // Açıkken klavye burada: oklarla gezilir, etkinlik yazılır
+    WlrLayershell.keyboardFocus: open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "desk-notification-center"
 
@@ -90,11 +93,6 @@ PanelWindow {
 
     implicitWidth: Metrics.controlCenterWidth
     implicitHeight: panel.implicitHeight
-
-    BackgroundEffect.blurRegion: Region {
-        item: panel
-        radius: panel.radius
-    }
 
     Rectangle {
         id: panel
@@ -106,8 +104,6 @@ PanelWindow {
         color: Colors.panel
         border.width: 1
         border.color: Colors.panelBorder
-
-        GlassEdge {}
 
         FocusScope {
             id: keyScope
@@ -384,6 +380,9 @@ PanelWindow {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: link.clicked()
+        }
+        NavTarget {
+            onActivated: link.clicked()
         }
     }
 }

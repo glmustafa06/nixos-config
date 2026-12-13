@@ -26,12 +26,6 @@ Singleton {
     readonly property int popoutTop: 31      // ekranın üstünden (bar 32 - 1: kenar çizgileri üst üste)
     readonly property int popoutRight: 0
     readonly property int sliderHeight: 28
-    // Kilit ekranı. Kenarların koyulaşması ekran yüksekliğinin oranı olarak (contrast.py de okur)
-    readonly property int lockMusicWidth: 400
-    readonly property int lockFieldWidth: 280
-    readonly property real lockUserTop: 0.70     // kişi ve şifre kutusunun başladığı yer
-    readonly property real lockEdgeTop: 0.22     // üst koyulaşma burada biter
-    readonly property real lockEdgeBottom: 0.50  // alt koyulaşma burada başlar
     // Duvar kâğıdı seçici (ekranın ortasında)
     readonly property int wallpaperPickerWidth: 880
     readonly property int wallpaperPickerHeight: 560
@@ -82,14 +76,6 @@ Singleton {
 
     // --- Köşe yarıçapları
     readonly property int radiusSmall: 0   // bar öğesi, menü satırı
-    readonly property int radiusWindow: 0 // pencereler (Hyprland'de de 0)
-    readonly property int radiusTile: 0   // kontrol merkezi kutucukları, dock simgeleri
-    readonly property int radiusPanel: 0  // paneller
-    readonly property int radiusDock: 0
-
-    // --- Boşluklar
-    readonly property int gap: 10          // pencereler arası ve kenarlar
-    readonly property int spacing: 8
 
     // --- Hareket süreleri (ms). Ayarlar → Görünüm → "Hareketi azalt" hepsini yarıya indirir.
     readonly property real motion: Settings.reduceMotion ? 0.5 : 1

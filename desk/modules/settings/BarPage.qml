@@ -64,7 +64,7 @@ SettingsPage {
                     margins: 10
                 }
                 radius: 0
-                color: Colors.barDarkBackground
+                color: Colors.barBackground
                 border.width: 1
                 border.color: Colors.panelBorder
 
@@ -107,7 +107,7 @@ SettingsPage {
                                 anchors.verticalCenter: parent.verticalCenter
                                 itemId: previewItem.modelData
                                 clockText: page.clockText
-                                color: Colors.barDarkText
+                                color: Colors.barText
                             }
                         }
                     }

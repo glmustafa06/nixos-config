@@ -1,5 +1,6 @@
 import QtQuick
 import qs.theme
+import qs.components
 
 // Kontrol merkezindeki ince çizgili kutu. İçeriği kendisi yerleştirir (padding).
 // Tıklanabilir yapılırsa üstüne gelince biraz aydınlanır.
@@ -33,6 +34,10 @@ Rectangle {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
+    }
+    NavTarget {
+        enabled: root.clickable
+        onActivated: root.clicked()
     }
 
     Item {

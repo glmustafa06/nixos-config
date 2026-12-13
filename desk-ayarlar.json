@@ -1,7 +1,4 @@
 {
-  "appearance": {
-    "reduceMotion": true
-  },
   "windows": {
     "dimInactive": false,
     "workspaceAnimation": "slide"

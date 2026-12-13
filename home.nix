@@ -39,7 +39,6 @@ in
     qt6Packages.qt6ct # Qt programlarının görünüm ayarları penceresi (configuration.nix → QT_QPA_PLATFORMTHEME)
     kdePackages.breeze # KDE'nin Qt stili: Kvantum yüklenemezse KDE programları bunu kullanır
     kdePackages.breeze-icons # KDE programlarının yedek simgeleri (Colloid'de bulunmayanlar)
-    papirus-icon-theme # simge teması (desk ve Dolphin Colloid kullanıyor)
     adw-gtk3 # GTK3 programlarına GNOME'un yeni (libadwaita) görünümü
     nwg-look # GTK temasını, simgeleri, imleci seçen pencere (~/.config/gtk-3.0 ve gsettings'e yazar)
 
@@ -56,6 +55,7 @@ in
     pavucontrol # ses aygıtlarını ve programların sesini ayrıntılı ayarlama penceresi
     vlc
     ytmdesktop
+    inputs.claude-desktop.packages.${system}.claude-desktop
 
     # --- Geliştirme
     nodejs
@@ -137,16 +137,11 @@ in
   # ~/.local/share/icons'a bağlar; programlar imleci buradan bulur. Giriş ekranındaki imleç ayrı:
   # desk/nix/nixos.nix → desk.cursor (aynı tema, aynı boy olmalı). Hyprland'in kendi değişkenleri
   # hypr/config/env.lua'da.
-  #   gtk.enable: Home Manager GTK ayar dosyalarını yazsaydı imleci de oraya koyardı; o yazma kapalı
-  #               (gtk.enable yok), bu yüzden şu an bir şey değiştirmiyor.
-  #   x11.enable: ~/.Xresources'a yazar; yalnızca X oturumları okur.
   home.pointerCursor = {
     enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
     size = 24;
-    gtk.enable = true;
-    x11.enable = true;
   };
 
   # Koyu tema tercihi: GTK4/libadwaita programları ve tarayıcıların "koyu mod"u buna bakar

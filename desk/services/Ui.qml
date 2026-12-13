@@ -27,6 +27,9 @@ Singleton {
     // (takvim hatırlatmasına tıklanınca)
     signal calendarRequested(string day)
 
+    // Müzik panelini aç/kapa (Super+P)
+    signal mediaRequested
+
     // Aramayı pano geçmişiyle aç (Super+V)
     signal clipboardRequested
 

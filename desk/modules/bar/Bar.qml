@@ -12,7 +12,7 @@ import qs.modules.notifications
 import qs.settings
 
 // Üst bar: solda Nix logosu (sistem menüsü), çalışma alanları, uygulama adı ve menüler; sağda müzik, tepsi, durum simgeleri ve saat.
-// Renkleri duvar kâğıdına uyar: açık duvar kâğıdında koyu yazı (Colors.bar*, scripts/bar_tone.py).
+// Opak bir şerit; renkleri Colors.bar*.
 PanelWindow {
     id: root
 
@@ -30,11 +30,6 @@ PanelWindow {
 
     WlrLayershell.namespace: "desk-bar"
     WlrLayershell.layer: WlrLayer.Top
-
-    // Buzlu cam: arkadaki her şeyi Hyprland bulanıklaştırır (yalnızca bar şeridi)
-    BackgroundEffect.blurRegion: Region {
-        item: background
-    }
 
     // --- Menüler: aynı anda en fazla biri açık (kontrol merkezi ve bildirim merkezi de bunlardan).
     // Anahtarlar: "app", "window", "layout", "tray:<id>", "control-center", "notifications"
@@ -102,6 +97,10 @@ PanelWindow {
         function onControlCenterOpenRequested(page) {
             if (root.onFocusedScreen())
                 root.openControlCenter(page);
+        }
+        function onMediaRequested() {
+            if (root.onFocusedScreen() && Media.active && root.barSettings.media)
+                root.toggleMenu("media");
         }
         function onNotificationCenterRequested() {
             if (root.onFocusedScreen())

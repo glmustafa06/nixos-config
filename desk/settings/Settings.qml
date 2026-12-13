@@ -22,8 +22,6 @@ Singleton {
     readonly property var defaults: ({
             appearance: {
                 accent: "",                 // "" duvar kâğıdından; "#rrggbb" sabit renk
-                barTone: "auto",            // auto (duvar kâğıdına göre) · dark · light
-                reduceTransparency: false,  // cam daha koyu, bar daha örtücü
                 reduceMotion: false         // pencere animasyonları kapalı, desk'inkiler kısa
             },
             windows: {
@@ -83,7 +81,7 @@ Singleton {
             },
             input: {
                 layouts: ["tr"],
-                layoutSwitch: "grp:alt_shift_toggle",
+                layoutSwitch: "grp:caps_toggle",
                 repeatRate: 40,
                 repeatDelay: 300,
                 followMouse: true,
@@ -112,7 +110,6 @@ Singleton {
     property bool ready: false
 
     // Sık kullanılanlar
-    readonly property bool reduceTransparency: s.appearance.reduceTransparency
     readonly property bool reduceMotion: s.appearance.reduceMotion
 
     // ---------- Bardaki öğeler ----------

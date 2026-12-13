@@ -5,5 +5,5 @@
 
 [templates.desk]
 input_path = "./colors.json"
-# Ara dosya: colors.sh buna barın görünümünü ekleyip colors.json'a yazar
+# Ara dosya: colors.sh bunu colors.json'a kopyalar (kabuk o dosyayı izliyor)
 output_path = "~/.local/state/desk/matugen.json"

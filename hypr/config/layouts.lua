@@ -43,7 +43,7 @@ local function set_layout(layout)
     hl.dispatch(hl.dsp.event("desk-layout"))
 end
 
--- Super+N: dwindle → scrolling → monocle → dwindle
+-- Super+Alt+N: dwindle → scrolling → monocle → dwindle
 local LAYOUT_CYCLE = { "dwindle", "scrolling", "monocle" }
 
 local function cycle_layout()
@@ -61,7 +61,7 @@ local function cycle_layout()
     set_layout(next_layout)
 end
 
-hl.bind("SUPER + N", cycle_layout, { description = "Düzen: Sıradaki düzen" })
+hl.bind("SUPER + ALT + N", cycle_layout, { description = "Düzen: Sıradaki düzen" })
 
 -- desk'in Düzen menüsü bu ikisini çağırır:
 --   hyprctl dispatch 'function() desk.set_layout("scrolling") end'
@@ -83,10 +83,34 @@ hl.bind("SUPER + R", function()
     end
 end, { description = "Düzen: Sütun genişliği (kayan düzende)" })
 
--- Super+C: scrolling'de odaktaki sütunu ekranın ortasına getir (Pencere menüsündeki "Sütunu ortala")
+-- Super+C: yüzen pencereyi ekranın ortasına, scrolling'de odaktaki sütunu ortaya getir
+-- (Pencere menüsündeki "Sütunu ortala")
 hl.bind("SUPER + C", function()
+    local window = hl.get_active_window()
+    if window and window.floating then
+        hl.dispatch(hl.dsp.window.center())
+        return
+    end
     local ws = hl.get_active_workspace()
     if ws and ws.tiled_layout == "scrolling" then
         hl.dispatch(hl.dsp.layout("center"))
     end
-end, { description = "Düzen: Sütunu ortala (kayan düzende)" })
+end, { description = "Düzen: Ortala (yüzen pencere ya da kayan düzende sütun)" })
+
+-- Super+Alt+oklar: dwindle'da sıradaki pencere odaktakinin o yanında açılsın (bir kerelik)
+local PRESELECT = {
+    { "left", "l", "solda" },
+    { "right", "r", "sağda" },
+    { "up", "u", "üstte" },
+    { "down", "d", "altta" },
+}
+
+for _, p in ipairs(PRESELECT) do
+    local key, dir, word = p[1], p[2], p[3]
+    hl.bind("SUPER + ALT + " .. key, function()
+        local ws = hl.get_active_workspace()
+        if ws and ws.tiled_layout == "dwindle" then
+            hl.dispatch(hl.dsp.layout("preselect " .. dir))
+        end
+    end, { description = "Düzen: Sıradaki pencere " .. word .. " açılsın (döşeli düzende)" })
+end

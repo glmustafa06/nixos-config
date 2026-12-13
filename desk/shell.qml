@@ -113,7 +113,17 @@ ShellRoot {
         }
     }
 
-    // qs ipc -c desk call notifications toggle
+    // Super+P: qs ipc -c desk call media toggle
+    IpcHandler {
+        target: "media"
+
+        function toggle(): void {
+            Ui.mediaRequested();
+        }
+    }
+
+    // Super+N:       qs ipc -c desk call notifications toggle
+    // Super+Shift+N: … notifications dnd
     IpcHandler {
         target: "notifications"
 

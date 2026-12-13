@@ -88,7 +88,7 @@ Item {
         }
         Rectangle {
             anchors.fill: parent
-            color: Qt.rgba(0, 0, 0, Colors.lockDimMin)
+            color: Colors.lockShade
         }
     }
 
@@ -252,7 +252,7 @@ Item {
                             Layout.fillWidth: true
                             Layout.maximumWidth: 420
                             implicitHeight: 36
-                            color: "#0f0e0d"
+                            color: Colors.lockField
                             border.width: 1
                             border.color: root.lock.failure !== "" ? Colors.lockError : input.activeFocus ? Colors.accent : Colors.panelBorder
 

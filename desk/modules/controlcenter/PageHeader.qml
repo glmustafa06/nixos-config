@@ -39,6 +39,9 @@ RowLayout {
             cursorShape: Qt.PointingHandCursor
             onClicked: root.back()
         }
+        NavTarget {
+            onActivated: root.back()
+        }
     }
 
     Text {
