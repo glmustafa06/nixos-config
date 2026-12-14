@@ -4,7 +4,7 @@
 
 { config, pkgs, inputs, ... }:
 # config: Home Manager'ın birleşmiş ayar ağacı; pkgs: sistemle aynı nixpkgs;
-# inputs: flake.nix'teki girişler (zen-browser için).
+# inputs: flake.nix'teki girişler (zen-browser ve claude-desktop için).
 
 let
   # Nix'in dışında, git'te duran klasörleri ~/.config'e bağlar (mkOutOfStoreSymlink).
@@ -55,7 +55,7 @@ in
     pavucontrol # ses aygıtlarını ve programların sesini ayrıntılı ayarlama penceresi
     vlc
     ytmdesktop
-    inputs.claude-desktop.packages.${system}.claude-desktop
+    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
 
     # --- Geliştirme
     nodejs

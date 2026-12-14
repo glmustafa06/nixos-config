@@ -50,9 +50,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Claude Desktop nixpkgs'te yok; bu flake'ten geliyor (home.nix → inputs.claude-desktop…).
     claude-desktop = {
-        url = "github:k3d3/claude-desktop-linux-flake";
-        inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:aaddrick/claude-desktop-debian";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -79,7 +80,7 @@
             useGlobalPkgs = true;
             # home.packages /etc/profiles/per-user/mustafa'ya kurulur (~/.nix-profile yerine).
             useUserPackages = true;
-            # home.nix'e de "inputs" ver (zen-browser için).
+            # home.nix'e de "inputs" ver (zen-browser ve claude-desktop için).
             extraSpecialArgs = { inherit inputs; };
             users.mustafa = import ./home.nix;
             # Home Manager var olan bir dosyanın üstüne yazacaksa eskisini .backup uzantısıyla saklar.
