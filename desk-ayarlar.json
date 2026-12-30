@@ -1,4 +1,7 @@
 {
+  "appearance": {
+    "accent": "#9aa3ad"
+  },
   "windows": {
     "dimInactive": false,
     "workspaceAnimation": "slide"

@@ -171,6 +171,9 @@
   # udisks2: USB bellek gibi diskleri root şifresi sormadan bağlar. Dolphin'in kenar çubuğu bunu kullanır.
   services.udisks2.enable = true;
 
+  # libmtp'nin udev kuralları: telefon/tablet gibi MTP aygıtlarını etiketler; Dolphin tableti bu sayede tanır.
+  services.udev.packages = [ pkgs.libmtp ];
+
   # ---------------------------------------------------------------
   # Ses
   # ---------------------------------------------------------------

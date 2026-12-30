@@ -44,7 +44,7 @@ in
 
     # --- Uygulamalar
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default # Zen (flake.nix → inputs)
-    firefox # Zen'in yanında yedek tarayıcı; kullanmıyorsan silinebilir
+    firefox
     kitty # terminal; ayarı ~/.config/kitty/kitty.conf (Nix dışında, en alttaki nota bak)
     kdePackages.dolphin # dosya yöneticisi
     kdePackages.kio-extras # Dolphin'in ek yetenekleri: önizlemeler, arşivlerin içi, ağ (sftp, smb)
@@ -54,7 +54,7 @@ in
     onlyoffice-desktopeditors
     pavucontrol # ses aygıtlarını ve programların sesini ayrıntılı ayarlama penceresi
     vlc
-    ytmdesktop
+    # ytmdesktop # github reposu bozuk, başka bir zaman eklemeyi dene
     inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
 
     # --- Geliştirme
@@ -64,7 +64,7 @@ in
     claude-code
 
     # --- Terminal araçları
-    btop # sistem izleyici (işlemci, bellek, süreçler)
+    btop # sistem izleyici
     fastfetch # sistem özeti
     ripgrep # rg: dosyaların içinde hızlı arama
     fd # dosya adıyla hızlı arama (desk de kuruyor; terminalde kendin kullandığın için burada da)
